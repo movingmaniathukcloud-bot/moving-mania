@@ -1,317 +1,120 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Compass, Heart, Users, Sparkles } from "lucide-react";
 
-interface TravelStyle {
-  id: string;
-  title: string;
-  tagline: string;
-  description: string;
-  vibe: string;
-  pace: string;
-  groupSize: string;
-  image: string;
-}
-
-const TRAVEL_STYLES: TravelStyle[] = [
+const TRAVEL_CATEGORIES = [
   {
-    id: "01",
     title: "SOLO",
-    tagline: "For the curious ones.",
-    description:
-      "Move entirely on your own rhythm. Take the detour, linger at sunset, and turn strangers into campfire friends without having to check anyone else's schedule.",
-    vibe: "Autonomous & Reflective",
-    pace: "Yours to Decide",
-    groupSize: "1 Explorer",
+    tagline: "Meet people. Make memories.",
+    description: "Break out of your comfort zone, find your tribe, and explore the wild with total freedom.",
     image:
-      "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80",
+    icon: Compass,
+    accentColor: "bg-[#0A7C86]",
+    tagBg: "bg-[#B9E6EA] text-[#014D5B]",
   },
   {
-    id: "02",
-    title: "WITH SOMEONE",
+    title: "COUPLES",
     tagline: "Two tickets. One story.",
-    description:
-      "Shared horizons, quiet mornings with coffee in remote valleys, and inside jokes born on bumpy mountain buses. Built for partners, siblings, or ride-or-dies.",
-    vibe: "Intimate & Memorable",
-    pace: "Balanced Harmony",
-    groupSize: "2 Explorers",
+    description: "Unforgettable sunsets, scenic mountain hideaways, and shared adventures crafted for two.",
     image:
-      "https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80",
+    icon: Heart,
+    accentColor: "bg-[#FF6B00]",
+    tagBg: "bg-[#FFF2E6] text-[#FF6B00]",
   },
   {
-    id: "03",
-    title: "WITH FRIENDS",
+    title: "FRIENDS",
     tagline: "More people. More chaos.",
-    description:
-      "The stories you'll repeat at dinners for the next twenty years. Private villa takeovers, chartered wooden boats, and spontaneous swims in uncharted coves.",
-    vibe: "High Energy & Spontaneous",
-    pace: "Vibrant & Playful",
-    groupSize: "4 — 8 Friends",
+    description: "Squad goals turned reality with epic road trips, campfire jamming, and zero boring moments.",
     image:
-      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    id: "04",
-    title: "WITH A CREW",
-    tagline: "Find your kind of people.",
-    description:
-      "Join a curated micro-group of like-minded explorers. Strangers at the arrival gate on day one; lifelong expedition crew sharing route maps by day ten.",
-    vibe: "Community & Camaraderie",
-    pace: "Curated & Immersive",
-    groupSize: "8 — 14 Travelers",
-    image:
-      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=800&q=80",
+    icon: Users,
+    accentColor: "bg-[#014D5B]",
+    tagBg: "bg-[#FFF7E6] text-[#014D5B]",
   },
 ];
 
 export function TravelStyles() {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const activeStyle = TRAVEL_STYLES[activeIndex];
-
   return (
     <section
       id="travel-styles"
-      aria-label="Travel Styles"
-      className="relative w-full border-t border-border/70 bg-background py-16 sm:py-24 lg:py-32"
+      aria-label="Trips for All Styles"
+      className="w-full bg-[#FFF7E6] py-14 sm:py-20 border-y border-[#FFC247]/30"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Masthead */}
-        <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-border/70 pb-4 text-xs sm:mb-16">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent">
-              MM / STYLE / 02
-            </span>
-            <span className="text-border/80" aria-hidden="true">
-              /
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Ways to Move
-            </span>
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#014D5B] shadow-xs border border-[#FFC247]/40 mb-3">
+            <Sparkles className="size-3.5 text-[#FF6B00]" />
+            <span>FIND YOUR TRAVEL VIBE</span>
           </div>
 
-          <div className="flex items-center gap-4 text-muted-foreground">
-            <span className="font-mono text-[11px] uppercase tracking-[0.18em]">
-              PACE / YOURS
-            </span>
-            <span
-              className="hidden font-mono text-[11px] text-border/80 sm:inline"
-              aria-hidden="true"
-            >
-              •
-            </span>
-            <span className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/70 sm:inline">
-              4 TRAVEL FORMATS
-            </span>
-          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#014D5B] leading-[1.12]">
+            Solo, Couple or Friends —<br />
+            <span className="text-[#FF6B00]">We Have Trips for All</span>
+          </h2>
+
+          <p className="mt-3 text-sm sm:text-base text-[#4B6368] max-w-xl mx-auto leading-relaxed">
+            Travel your way. Meet new people, make unforgettable memories, and find a journey that fits your exact vibe.
+          </p>
         </div>
 
-        {/* Asymmetric Composition: Left Dominant Image Frame, Right Editorial Content */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
-          {/* Left Column (Desktop 5 cols): Dominant Cinematic Image Frame */}
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28 overflow-hidden rounded-2xl border border-border/80 bg-card p-3 shadow-xs">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-muted">
-                {TRAVEL_STYLES.map((style, i) => (
-                  <Image
-                    key={style.id}
-                    src={style.image}
-                    alt={`${style.title} travel format experience`}
-                    fill
-                    priority={i === 0}
-                    sizes="460px"
-                    className={`object-cover transition-all duration-700 ease-out ${
-                      activeIndex === i
-                        ? "scale-100 opacity-100"
-                        : "scale-105 opacity-0 pointer-events-none"
-                    }`}
-                  />
-                ))}
-
-                {/* Gradient Overlay for Inset Details */}
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Top Inset Chip */}
-                <div className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/40 px-3.5 py-1 font-mono text-[10px] tracking-widest uppercase text-white backdrop-blur-xs">
-                  FORMAT {activeStyle.id}
-                </div>
-
-                {/* Bottom Inset Details */}
-                <div className="absolute right-5 bottom-5 left-5 text-white">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-brand-accent">
-                    {activeStyle.vibe}
-                  </span>
-                  <h3 className="font-heading text-3xl font-normal tracking-tight text-white mt-1">
-                    {activeStyle.title}
-                  </h3>
-                  <p className="mt-1 text-xs text-white/80 font-normal">
-                    {activeStyle.tagline}
-                  </p>
-
-                  <div className="mt-3 flex items-center justify-between border-t border-white/20 pt-2 font-mono text-[10px] tracking-wider text-white/80">
-                    <span>PACE: {activeStyle.pace}</span>
-                    <span>SIZE: {activeStyle.groupSize}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bottom Card Footer */}
-              <div className="mt-3 flex items-center justify-between px-2 py-1 font-mono text-[11px] text-muted-foreground">
-                <span className="uppercase tracking-wider">
-                  Curated Travel Pace
-                </span>
-                <span className="text-foreground">Moving Mania Format</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column (Desktop 7 cols): Heading & Interactive Travel Modes */}
-          <div className="flex flex-col lg:col-span-7">
-            {/* Editorial Heading */}
-            <div className="mb-8 lg:mb-12">
-              <h2 className="font-heading text-4xl font-normal leading-[1.02] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-                HOW DO YOU
-                <br />
-                WANT TO <span className="italic text-brand-accent">MOVE?</span>
-              </h2>
-              <p className="mt-4 max-w-lg text-base font-normal leading-relaxed text-foreground/75 sm:text-lg">
-                Different people. Different pace. Same need to get moving.
-              </p>
-            </div>
-
-            {/* Interactive Travel Modes Accordion/List */}
-            <div
-              role="tablist"
-              aria-label="Travel Modes"
-              className="divide-y divide-border/70 border-y border-border/70"
+        {/* 3 Large Rounded Travel Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {TRAVEL_CATEGORIES.map((item) => (
+            <Link
+              key={item.title}
+              href="#journeys"
+              className="group relative flex flex-col h-[420px] sm:h-[460px] rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5"
             >
-              {TRAVEL_STYLES.map((style, index) => {
-                const isActive = activeIndex === index;
+              {/* Background Travel Image */}
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-108"
+              />
 
-                return (
-                  <div
-                    key={style.id}
-                    className="transition-colors group"
-                  >
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-controls={`travel-style-panel-${style.id}`}
-                      id={`travel-style-tab-${style.id}`}
-                      onClick={() => setActiveIndex(index)}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onFocus={() => setActiveIndex(index)}
-                      className="w-full py-6 sm:py-8 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
-                    >
-                      <div className="flex items-baseline justify-between gap-4">
-                        {/* Index & Title */}
-                        <div className="flex items-baseline gap-4 sm:gap-6">
-                          <span
-                            className={`font-mono text-xs transition-colors sm:text-sm ${
-                              isActive
-                                ? "text-brand-accent font-semibold"
-                                : "text-muted-foreground group-hover:text-foreground"
-                            }`}
-                          >
-                            {style.id}
-                          </span>
+              {/* Gradient Overlay for Contrast */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"
+              />
 
-                          <div>
-                            <h3
-                              className={`font-heading text-2xl sm:text-4xl lg:text-5xl font-normal tracking-tight transition-all duration-300 ${
-                                isActive
-                                  ? "text-foreground translate-x-1 sm:translate-x-2"
-                                  : "text-foreground/45 group-hover:text-foreground/80"
-                              }`}
-                            >
-                              {style.title}
-                            </h3>
-                            <p className="font-mono text-xs text-muted-foreground tracking-wide mt-1">
-                              {style.tagline}
-                            </p>
-                          </div>
-                        </div>
+              {/* Top Tag Pill */}
+              <div className="absolute top-4 left-4 z-10">
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wider uppercase shadow-xs ${item.tagBg}`}
+                >
+                  <item.icon className="size-3.5" />
+                  <span>{item.title}</span>
+                </span>
+              </div>
 
-                        {/* Arrow Action Indicator */}
-                        <div
-                          className={`flex size-8 shrink-0 items-center justify-center rounded-full border transition-all ${
-                            isActive
-                              ? "border-brand-accent bg-brand-accent text-white"
-                              : "border-border/80 text-muted-foreground group-hover:border-foreground group-hover:text-foreground"
-                          }`}
-                        >
-                          <ArrowUpRight className="size-4" />
-                        </div>
-                      </div>
+              {/* Bottom Card Content */}
+              <div className="absolute bottom-0 inset-x-0 p-6 z-10 text-white flex flex-col justify-end">
+                <span className="text-xl sm:text-2xl font-black text-white group-hover:text-[#FFC247] transition-colors leading-tight">
+                  {item.tagline}
+                </span>
 
-                      {/* Expanded Narrative Context (Desktop & Mobile) */}
-                      {isActive && (
-                        <div
-                          id={`travel-style-panel-${style.id}`}
-                          role="tabpanel"
-                          aria-labelledby={`travel-style-tab-${style.id}`}
-                          className="mt-4 pl-8 sm:pl-12 pt-2 pr-4 transition-all duration-300 animate-in fade-in"
-                        >
-                          <p className="text-sm sm:text-base font-normal leading-relaxed text-foreground/80 max-w-xl">
-                            {style.description}
-                          </p>
+                <p className="mt-2 text-xs sm:text-sm text-white/85 leading-relaxed line-clamp-2">
+                  {item.description}
+                </p>
 
-                          <div className="mt-4 flex flex-wrap gap-4 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                            <span>Vibe: <strong className="text-foreground font-medium">{style.vibe}</strong></span>
-                            <span>•</span>
-                            <span>Group: <strong className="text-foreground font-medium">{style.groupSize}</strong></span>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Mobile Inline Image Strip */}
-                      <div className="mt-4 overflow-hidden rounded-xl border border-border/80 lg:hidden">
-                        <div className="relative aspect-[16/9] w-full">
-                          <Image
-                            src={style.image}
-                            alt={`${style.title} travel journey`}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 450px"
-                            className="object-cover"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                          <div className="absolute bottom-3 left-3 text-white">
-                            <span className="font-mono text-[10px] uppercase tracking-widest text-brand-accent">
-                              {style.pace}
-                            </span>
-                            <p className="font-heading text-lg font-normal">{style.title}</p>
-                          </div>
-                          <div className="absolute bottom-3 right-3 font-mono text-[10px] text-white/80">
-                            {style.groupSize}
-                          </div>
-                        </div>
-                      </div>
-                    </button>
+                {/* Explore Button Bar */}
+                <div className="mt-4 pt-3 border-t border-white/20 flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#FFC247]">
+                    Explore Trips
+                  </span>
+                  <div className="size-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-[#FF6B00] group-hover:translate-x-1 transition-all">
+                    <ArrowRight className="size-4" />
                   </div>
-                );
-              })}
-            </div>
-
-            {/* Bottom Section Link */}
-            <div className="mt-8 flex items-center justify-between pt-2 text-muted-foreground sm:mt-10">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
-                EVERY TRIP CAN BE ADAPTED TO YOUR STYLE
-              </span>
-              <Link
-                href="#plan"
-                className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-colors hover:text-brand-accent"
-              >
-                <span>Find Your Match</span>
-                <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </div>
-          </div>
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
     </section>

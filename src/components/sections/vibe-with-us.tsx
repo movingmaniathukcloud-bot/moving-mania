@@ -1,0 +1,120 @@
+import Image from "next/image";
+import { MapPin } from "lucide-react";
+import { InstagramIcon } from "@/components/ui/social-icons";
+
+const VIBE_ITEMS = [
+  {
+    title: "Himalayan Ridge",
+    location: "Spiti Valley",
+    tag: "High Altitude",
+    image:
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Sunset Shore",
+    location: "Bali",
+    tag: "Beach Vibes",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Campfire Evenings",
+    location: "Meghalaya",
+    tag: "Squad Tribe",
+    image:
+      "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Ancient Pathways",
+    location: "Georgia",
+    tag: "Heritage",
+    image:
+      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Wild Mountain Trek",
+    location: "Ladakh",
+    tag: "Trekking",
+    image:
+      "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    title: "Coastline Cruiser",
+    location: "Vietnam",
+    tag: "Road Trip",
+    image:
+      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+  },
+];
+
+export function VibeWithUs() {
+  return (
+    <section
+      aria-label="Vibe With Us"
+      className="w-full bg-white py-12 sm:py-16 overflow-hidden"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Heading */}
+        <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#FF6B00] block mb-1">
+            Community Dispatches
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#014D5B]">
+            Vibe With Us
+          </h2>
+          <p className="mt-2 text-xs sm:text-sm text-[#4B6368]">
+            See where the Moving Mania community is going.
+          </p>
+        </div>
+
+        {/* Horizontal Row of Vertical Tall Portrait Cards */}
+        <div className="overflow-x-auto pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-4 sm:gap-6 min-w-max px-1">
+            {VIBE_ITEMS.map((item) => (
+              <div
+                key={item.title}
+                className="group relative w-52 sm:w-60 md:w-64 h-[350px] sm:h-[420px] rounded-[22px] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer"
+              >
+                {/* Background Image with hover scale and brightness */}
+                <Image
+                  src={item.image}
+                  alt={`${item.title} in ${item.location}`}
+                  fill
+                  sizes="(max-width: 768px) 240px, 280px"
+                  className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:brightness-105"
+                />
+
+                {/* Subtle dark gradient overlay */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 transition-opacity group-hover:opacity-90"
+                />
+
+                {/* Top Tag & Instagram social indicator */}
+                <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between z-10">
+                  <span className="rounded-full bg-white/25 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider border border-white/30">
+                    {item.tag}
+                  </span>
+                  <div className="size-7 rounded-full bg-black/40 backdrop-blur-md flex items-center justify-center text-white/90 group-hover:text-[#FFC247] transition-colors">
+                    <InstagramIcon className="size-3.5" />
+                  </div>
+                </div>
+
+                {/* Bottom Details: location and title near bottom */}
+                <div className="absolute bottom-4 left-4 right-4 z-10 text-white">
+                  <div className="flex items-center gap-1 text-xs text-white/80 mb-1">
+                    <MapPin className="size-3 text-[#FF6B00]" />
+                    <span>{item.location}</span>
+                  </div>
+                  <h3 className="text-base font-bold leading-tight group-hover:text-[#FFC247] transition-colors">
+                    {item.title}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

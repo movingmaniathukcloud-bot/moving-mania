@@ -1,283 +1,277 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, Clock, Calendar, Sparkles, MapPin, Star } from "lucide-react";
 
-interface Journey {
-  number: string;
-  code: string;
-  destination: string;
+interface Trip {
+  id: string;
   title: string;
-  description: string;
+  destination: string;
+  location: string;
   duration: string;
-  style: string;
   price: string;
-  date: string;
+  originalPrice: string;
+  discount: string;
+  dates: string;
+  badge: string;
   image: string;
-  aspectRatio: string;
-  imagePosition: "left" | "right";
 }
 
-const JOURNEYS: Journey[] = [
+const TRIPS: Trip[] = [
   {
-    number: "01",
-    code: "MM / 024",
-    destination: "VIETNAM",
-    title: "North to South",
-    description:
-      "From lantern-lit alleyways in Hoi An to overnight sleeper trains, mist-covered mountain passes, and kayaking through secluded limestone bays.",
-    duration: "12 DAYS",
-    style: "SMALL GROUP",
-    price: "FROM ₹48,900",
-    date: "SEP — OCT 2026",
+    id: "vietnam-8d",
+    title: "Vietnam 8 Days Tour",
+    destination: "Vietnam",
+    location: "Hanoi, Ha Long Bay & Da Nang",
+    duration: "7N / 8D",
+    price: "₹49,999",
+    originalPrice: "₹54,999",
+    discount: "₹5,000 Off",
+    dates: "12 Apr, 26 Apr, 10 May",
+    badge: "Free Goodies ✨",
     image:
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=80",
-    aspectRatio: "aspect-[16/10] lg:aspect-[16/11]",
-    imagePosition: "left",
+      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
   },
   {
-    number: "02",
-    code: "MM / 031",
-    destination: "NEPAL",
-    title: "Annapurna Sanctuary",
-    description:
-      "Glacial river crossings, ancient rhododendron forests, and quiet tea-house mornings waking up surrounded by 8,000-metre snow peaks.",
-    duration: "14 DAYS",
-    style: "EXPEDITION CREW",
-    price: "FROM ₹54,500",
-    date: "OCT — NOV 2026",
+    id: "sri-lanka-explorer",
+    title: "Sri Lanka Explorer",
+    destination: "Sri Lanka",
+    location: "Ella, Mirissa, Sigiriya",
+    duration: "7N / 8D",
+    price: "₹52,999",
+    originalPrice: "₹57,999",
+    discount: "₹5,000 Off",
+    dates: "15 Apr, 29 Apr, 14 May",
+    badge: "Free Goodies ✨",
     image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80",
-    aspectRatio: "aspect-[16/10] lg:aspect-[4/3]",
-    imagePosition: "right",
+      "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=800&q=80",
   },
   {
-    number: "03",
-    code: "MM / 018",
-    destination: "BALI & BEYOND",
-    title: "Coast to Volcano",
-    description:
-      "Black-sand surf breaks, remote bamboo eco-dwellings, sunrise ridge treks above cloud inversions, and boat crossings to untamed Nusa Penida.",
-    duration: "09 DAYS",
-    style: "SOLO & DUO",
-    price: "FROM ₹42,000",
-    date: "JUL — AUG 2026",
+    id: "bali-escape",
+    title: "Bali Escape",
+    destination: "Bali",
+    location: "Ubud, Nusa Penida, Seminyak",
+    duration: "6N / 7D",
+    price: "₹46,999",
+    originalPrice: "₹51,999",
+    discount: "₹5,000 Off",
+    dates: "05 May, 18 May, 01 Jun",
+    badge: "Top Seller 🔥",
     image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80",
-    aspectRatio: "aspect-[16/10] lg:aspect-[16/10]",
-    imagePosition: "left",
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80",
   },
   {
-    number: "04",
-    code: "MM / 042",
-    destination: "JAPAN",
-    title: "Kyoto to the Alps",
-    description:
-      "Walking ancient stone-paved Nakasendo post trails, steaming outdoor cedar onsen baths, cedar forest shrines, and late-night noodle stalls.",
-    duration: "11 DAYS",
-    style: "SMALL GROUP",
-    price: "FROM ₹88,000",
-    date: "OCT — NOV 2026",
+    id: "spiti-valley-adventure",
+    title: "Spiti Valley Adventure",
+    destination: "Spiti Valley",
+    location: "Kaza, Chandratal, Hikkim",
+    duration: "6N / 7D",
+    price: "₹39,999",
+    originalPrice: "₹44,999",
+    discount: "₹5,000 Off",
+    dates: "10 Jun, 24 Jun, 08 Jul",
+    badge: "High Altitude 🏔️",
     image:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80",
-    aspectRatio: "aspect-[16/10] lg:aspect-[4/3]",
-    imagePosition: "right",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "meghalaya-explorer",
+    title: "Meghalaya Explorer",
+    destination: "Meghalaya",
+    location: "Shillong, Cherrapunji, Dawki",
+    duration: "6N / 7D",
+    price: "₹34,999",
+    originalPrice: "₹39,999",
+    discount: "₹5,000 Off",
+    dates: "18 Apr, 02 May, 16 May",
+    badge: "Free Goodies ✨",
+    image:
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=800&q=80",
+  },
+  {
+    id: "japan-discovery",
+    title: "Japan Discovery",
+    destination: "Japan",
+    location: "Tokyo, Kyoto, Mt. Fuji",
+    duration: "10N / 11D",
+    price: "₹79,999",
+    originalPrice: "₹89,999",
+    discount: "₹10,000 Off",
+    dates: "20 May, 05 Jun, 20 Jun",
+    badge: "Bucketlist 🌸",
+    image:
+      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80",
   },
 ];
 
+const CATEGORIES = [
+  "All",
+  "Vietnam",
+  "Sri Lanka",
+  "Bali",
+  "Thailand",
+  "Spiti Valley",
+  "Meghalaya",
+  "Ladakh",
+  "Bhutan",
+  "Nepal",
+  "Japan",
+] as const;
+
 export function Journeys() {
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+
+  const filteredTrips =
+    activeCategory === "All"
+      ? TRIPS
+      : TRIPS.filter(
+          (t) =>
+            t.destination.toLowerCase() === activeCategory.toLowerCase()
+        );
+
   return (
     <section
       id="journeys"
-      aria-label="Curated Journeys"
-      className="relative w-full border-t border-border/70 bg-background py-16 sm:py-24 lg:py-32"
+      aria-label="Upcoming Group Trips"
+      className="w-full bg-white py-12 sm:py-16 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Masthead Header */}
-        <div className="mb-14 flex flex-col justify-between gap-6 border-b border-border/70 pb-10 sm:mb-20 sm:pb-14 lg:flex-row lg:items-end">
+        {/* Header with Title and "See All →" */}
+        <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
           <div>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent">
-                MM / JOURNEYS / 2026—27
-              </span>
-              <span className="text-border/80" aria-hidden="true">
-                /
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                Season Archive
-              </span>
-            </div>
-
-            <h2 className="font-heading text-4xl font-normal tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-              THE JOURNEYS
-              <br />
-              WE&apos;D <span className="italic text-brand-accent">PACK FOR</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#014D5B]">
+              Upcoming Group Trips
             </h2>
+            <p className="mt-1 text-xs sm:text-sm text-[#4B6368]">
+              Fixed departure trips for solo travellers, couples &amp; squads.
+            </p>
           </div>
 
-          <div className="max-w-xs text-left lg:text-right">
-            <p className="text-sm font-normal leading-relaxed text-foreground/75 sm:text-base">
-              Curated routes, slow detours, and small group departures worth
-              clearing your calendar for.
-            </p>
-            <div className="mt-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-              04 FEATURED EXPEDITIONS
-            </div>
-          </div>
+          <Link
+            href="#journeys"
+            className="group inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FF6B00] hover:text-[#014D5B] transition-colors whitespace-nowrap"
+          >
+            <span>See All →</span>
+          </Link>
         </div>
 
-        {/* Editorial Trip Rows Archive */}
-        <div className="flex flex-col divide-y divide-border/70">
-          {JOURNEYS.map((trip) => {
-            const isImageLeft = trip.imagePosition === "left";
-
+        {/* Compact Rounded Filter Chips */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat;
             return (
-              <article
-                key={trip.number}
-                className="group py-12 sm:py-16 lg:py-20 transition-colors"
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setActiveCategory(cat)}
+                className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? "bg-[#014D5B] text-white shadow-sm"
+                    : "bg-[#F4F9FA] text-[#333333] hover:bg-[#D7EDF4] hover:text-[#014D5B] border border-[#E2ECEF]"
+                }`}
               >
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14 lg:items-center">
-                  {/* Image Column */}
-                  <div
-                    className={`w-full ${
-                      isImageLeft
-                        ? "lg:col-span-7 lg:order-1"
-                        : "lg:col-span-7 lg:order-2"
-                    }`}
-                  >
-                    <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-muted">
-                      <div className={`relative w-full ${trip.aspectRatio}`}>
-                        <Image
-                          src={trip.image}
-                          alt={`${trip.title} expedition in ${trip.destination}`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 750px"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                        />
-
-                        {/* Subtle Overlay Gradient */}
-                        <div
-                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent"
-                          aria-hidden="true"
-                        />
-
-                        {/* Inset Top Corner Badges */}
-                        <div className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 font-mono text-[10px] tracking-widest text-white backdrop-blur-xs sm:top-5 sm:left-5">
-                          {trip.code}
-                        </div>
-
-                        <div className="absolute top-4 right-4 font-mono text-[11px] tracking-wider text-white/90 sm:top-5 sm:right-5">
-                          {trip.duration}
-                        </div>
-
-                        {/* Inset Bottom Route & Date */}
-                        <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between text-white sm:right-5 sm:bottom-5 sm:left-5">
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-brand-accent font-medium">
-                            {trip.style}
-                          </span>
-                          <span className="font-mono text-[11px] tracking-wider text-white/80">
-                            {trip.date}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Information Column */}
-                  <div
-                    className={`flex flex-col justify-center ${
-                      isImageLeft
-                        ? "lg:col-span-5 lg:order-2 lg:pl-4"
-                        : "lg:col-span-5 lg:order-1 lg:pr-4"
-                    }`}
-                  >
-                    {/* Index & Destination Masthead */}
-                    <div className="mb-3 flex items-center gap-3">
-                      <span className="font-mono text-xs font-semibold text-brand-accent sm:text-sm">
-                        {trip.number}
-                      </span>
-                      <span className="text-border" aria-hidden="true">
-                        /
-                      </span>
-                      <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                        {trip.destination}
-                      </span>
-                    </div>
-
-                    {/* Trip Title */}
-                    <h3 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-foreground transition-colors group-hover:text-brand-accent">
-                      {trip.title}
-                    </h3>
-
-                    {/* Narrative Description */}
-                    <p className="mt-4 text-base font-normal leading-relaxed text-foreground/75 sm:text-lg">
-                      {trip.description}
-                    </p>
-
-                    {/* Trip Technical Metadata Row */}
-                    <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-border/60 pt-5 font-mono text-xs text-muted-foreground sm:gap-6">
-                      <div>
-                        <span className="block text-[10px] uppercase tracking-widest text-muted-foreground/60">
-                          Duration
-                        </span>
-                        <span className="font-medium text-foreground">
-                          {trip.duration}
-                        </span>
-                      </div>
-                      <div className="h-6 w-px bg-border/60" aria-hidden="true" />
-                      <div>
-                        <span className="block text-[10px] uppercase tracking-widest text-muted-foreground/60">
-                          Format
-                        </span>
-                        <span className="font-medium text-foreground">
-                          {trip.style}
-                        </span>
-                      </div>
-                      <div className="h-6 w-px bg-border/60" aria-hidden="true" />
-                      <div>
-                        <span className="block text-[10px] uppercase tracking-widest text-muted-foreground/60">
-                          Starting Price
-                        </span>
-                        <span className="font-medium text-foreground">
-                          {trip.price}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* CTA Link */}
-                    <div className="mt-8 pt-2">
-                      <Link
-                        href="#journey-details"
-                        className="group/cta inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-foreground transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm py-1"
-                      >
-                        <span className="border-b border-foreground/40 pb-0.5 transition-colors group-hover/cta:border-brand-accent">
-                          Explore Journey
-                        </span>
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          className="size-4 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                        />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </article>
+                {cat}
+              </button>
             );
           })}
         </div>
 
-        {/* Section Archive Footer */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-8 sm:flex-row sm:items-center">
-          <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-            Custom dates &amp; private departures available upon request
-          </span>
+        {/* Horizontal Trip Cards Row (4 visible prominently on desktop) */}
+        <div className="mt-6 sm:mt-8 overflow-x-auto pb-6 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex gap-5 sm:gap-6 min-w-max px-1">
+            {filteredTrips.map((trip) => (
+              <div
+                key={trip.id}
+                className="group flex flex-col w-[275px] sm:w-[295px] overflow-hidden rounded-[22px] bg-white border border-[#E2ECEF] shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              >
+                {/* Image Container with Badge */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0F9FA]">
+                  <Image
+                    src={trip.image}
+                    alt={trip.title}
+                    fill
+                    sizes="295px"
+                    className="object-cover transition-all duration-500 group-hover:scale-106 group-hover:brightness-105"
+                  />
 
-          <Link
-            href="#all-journeys"
-            className="group inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-5 py-2.5 font-mono text-xs uppercase tracking-wider text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span>View Full 2026/27 Catalog</span>
-            <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+                  {/* Free Goodies / Highlight Badge */}
+                  <div className="absolute top-3 left-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-extrabold text-[#014D5B] shadow-xs">
+                      <Sparkles className="size-3 text-[#F7931E]" />
+                      {trip.badge}
+                    </span>
+                  </div>
+
+                  {/* Rating Badge */}
+                  <div className="absolute top-3 right-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+                      <Star className="size-2.5 fill-[#FFC247] text-[#FFC247]" />
+                      <span>4.9</span>
+                    </span>
+                  </div>
+
+                  {/* Duration Tag */}
+                  <div className="absolute bottom-3 left-3">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-black/65 backdrop-blur-xs px-2.5 py-1 text-[10px] font-bold text-white tracking-wide">
+                      <Clock className="size-3 text-[#FFC247]" />
+                      {trip.duration}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="flex flex-col flex-1 justify-between p-4 sm:p-5">
+                  <div>
+                    {/* Location */}
+                    <div className="flex items-center gap-1 text-[11px] font-semibold text-[#0A7C86] mb-1">
+                      <MapPin className="size-3 text-[#FF6B00] shrink-0" />
+                      <span className="truncate">{trip.location}</span>
+                    </div>
+
+                    {/* Trip Title */}
+                    <h3 className="text-base font-bold text-[#014D5B] group-hover:text-[#FF6B00] transition-colors line-clamp-1">
+                      {trip.title}
+                    </h3>
+
+                    {/* Departure Dates */}
+                    <div className="mt-2.5 flex items-center gap-1.5 text-xs text-[#4B6368] bg-[#F4F9FA] px-2.5 py-1.5 rounded-lg border border-[#E2ECEF]/70">
+                      <Calendar className="size-3.5 text-[#0A7C86] shrink-0" />
+                      <span className="truncate text-[11px] font-medium">{trip.dates}</span>
+                    </div>
+                  </div>
+
+                  {/* Pricing and CTA */}
+                  <div className="mt-4 pt-3.5 border-t border-[#F0F6F8]">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="flex items-baseline gap-2">
+                          <span className="text-xl sm:text-2xl font-black text-[#014D5B]">
+                            {trip.price}
+                          </span>
+                          <span className="text-xs text-[#4B6368]/60 line-through">
+                            {trip.originalPrice}
+                          </span>
+                        </div>
+                        <span className="inline-block mt-0.5 rounded-full bg-[#FFF2E6] px-2 py-0.5 text-[10px] font-extrabold text-[#FF6B00] border border-[#FF6B00]/25">
+                          {trip.discount}
+                        </span>
+                      </div>
+
+                      <Link
+                        href="#journeys"
+                        className="inline-flex items-center justify-center size-9 rounded-full bg-[#014D5B] group-hover:bg-[#FF6B00] text-white transition-all shadow-xs group-hover:scale-105"
+                        aria-label={`View details for ${trip.title}`}
+                      >
+                        <ArrowRight className="size-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

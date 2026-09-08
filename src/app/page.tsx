@@ -1,31 +1,45 @@
 import { Hero } from "@/components/sections/hero";
+import { TrustStrip } from "@/components/sections/trust-strip";
 import { Destinations } from "@/components/sections/destinations";
 import { TravelStyles } from "@/components/sections/travel-styles";
 import { Journeys } from "@/components/sections/journeys";
-import { MovingRoute } from "@/components/sections/moving-route";
-import { TravellerStories } from "@/components/sections/traveller-stories";
-import { Manifesto } from "@/components/sections/manifesto";
-import { Playground } from "@/components/sections/playground";
-import { Planning } from "@/components/sections/planning";
+import { PromoBanner } from "@/components/sections/promo-banner";
+import { BookWithConfidence } from "@/components/sections/book-with-confidence";
+import { VibeWithUs } from "@/components/sections/vibe-with-us";
+import { ReasonsToChooseUs } from "@/components/sections/reasons-to-choose-us";
+import { TrendingDestinations } from "@/components/sections/trending-destinations";
+import { FeaturedPromo } from "@/components/sections/featured-promo";
+import { TravellerReviews } from "@/components/sections/traveller-reviews";
 import { FAQ } from "@/components/sections/faq";
+import { CommunitySection } from "@/components/sections/community-section";
+import { RelatedBlogs } from "@/components/sections/related-blogs";
+import { FinalCTA } from "@/components/sections/final-cta";
+import { DestinationDirectory } from "@/components/sections/destination-directory";
 import { ClosingFooter } from "@/components/sections/closing-footer";
+import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
 export default function Home() {
   return (
     <main className="flex min-h-full flex-col">
       <Hero />
+      <TrustStrip />
       <Destinations />
       <TravelStyles />
       <Journeys />
-      <MovingRoute />
-      <TravellerStories />
-      <Manifesto />
-      <Playground />
-      <Planning />
+      <PromoBanner />
+      <BookWithConfidence />
+      <VibeWithUs />
+      <ReasonsToChooseUs />
+      <TrendingDestinations />
+      <FeaturedPromo />
+      <TravellerReviews />
       <FAQ />
+      <CommunitySection />
+      <RelatedBlogs />
+      <FinalCTA />
+      <DestinationDirectory />
       <ClosingFooter />
+      <FloatingWhatsApp />
     </main>
   );
 }
-
-

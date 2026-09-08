@@ -3,309 +3,200 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
-interface Destination {
+interface DestinationItem {
   id: string;
   name: string;
-  region: string;
-  country: string;
-  coordinates: string;
+  startingPrice: string;
+  category: "all" | "international" | "domestic" | "weekend";
   image: string;
-  season: string;
 }
 
-const DESTINATIONS: Destination[] = [
+const DESTINATIONS: DestinationItem[] = [
   {
-    id: "01",
+    id: "bali",
     name: "Bali",
-    country: "Indonesia",
-    region: "Southeast Asia",
-    coordinates: "08.3405° S, 115.0920° E",
-    season: "Apr — Oct",
+    startingPrice: "From ₹46,999",
+    category: "international",
     image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80",
   },
   {
-    id: "02",
+    id: "vietnam",
     name: "Vietnam",
-    country: "Vietnam",
-    region: "Southeast Asia",
-    coordinates: "20.9101° N, 107.1839° E",
-    season: "Oct — Apr",
+    startingPrice: "From ₹49,999",
+    category: "international",
     image:
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80",
   },
   {
-    id: "03",
+    id: "thailand",
+    name: "Thailand",
+    startingPrice: "From ₹39,999",
+    category: "international",
+    image:
+      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "georgia",
+    name: "Georgia",
+    startingPrice: "From ₹52,999",
+    category: "international",
+    image:
+      "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "bhutan",
+    name: "Bhutan",
+    startingPrice: "From ₹35,999",
+    category: "international",
+    image:
+      "https://images.unsplash.com/photo-1578556723325-1e35d1fcfbb0?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "japan",
     name: "Japan",
-    country: "Japan",
-    region: "East Asia",
-    coordinates: "35.0116° N, 135.7681° E",
-    season: "Mar — May / Oct — Nov",
+    startingPrice: "From ₹79,999",
+    category: "international",
     image:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80",
   },
   {
-    id: "04",
-    name: "Nepal",
-    country: "Nepal",
-    region: "Himalayas",
-    coordinates: "28.3949° N, 84.1240° E",
-    season: "Sep — Nov",
+    id: "ladakh",
+    name: "Ladakh",
+    startingPrice: "From ₹19,499",
+    category: "domestic",
     image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80",
   },
   {
-    id: "05",
-    name: "Italy",
-    country: "Italy",
-    region: "Southern Europe",
-    coordinates: "44.1461° N, 09.6439° E",
-    season: "May — Sep",
+    id: "meghalaya",
+    name: "Meghalaya",
+    startingPrice: "From ₹22,999",
+    category: "domestic",
     image:
-      "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=600&q=80",
   },
   {
-    id: "06",
-    name: "Rajasthan",
-    country: "India",
-    region: "South Asia",
-    coordinates: "26.9124° N, 75.7873° E",
-    season: "Oct — Mar",
+    id: "spiti",
+    name: "Spiti",
+    startingPrice: "From ₹15,999",
+    category: "domestic",
     image:
-      "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "kashmir",
+    name: "Kashmir",
+    startingPrice: "From ₹18,999",
+    category: "domestic",
+    image:
+      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "kerala",
+    name: "Kerala",
+    startingPrice: "From ₹14,999",
+    category: "weekend",
+    image:
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80",
+  },
+  {
+    id: "andaman",
+    name: "Andaman",
+    startingPrice: "From ₹24,999",
+    category: "domestic",
+    image:
+      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80",
   },
 ];
 
-const CATEGORIES = ["ALL", "ASIA", "EUROPE", "INDIA", "BEYOND"] as const;
+const FILTERS = [
+  { id: "all", label: "All" },
+  { id: "international", label: "International" },
+  { id: "domestic", label: "Domestic" },
+  { id: "weekend", label: "Weekend" },
+] as const;
 
 export function Destinations() {
-  const [activeCategory, setActiveCategory] = useState<string>("ALL");
-  const [activeIndex, setActiveIndex] = useState<number>(0);
-  const activeDest = DESTINATIONS[activeIndex];
+  const [activeFilter, setActiveFilter] = useState<string>("all");
+
+  const filteredDestinations =
+    activeFilter === "all"
+      ? DESTINATIONS
+      : DESTINATIONS.filter((d) => d.category === activeFilter);
 
   return (
     <section
       id="destinations"
-      aria-label="Destinations"
-      className="relative w-full border-t border-border/70 bg-background py-16 sm:py-24 lg:py-32"
+      aria-label="Explore Destinations"
+      className="w-full bg-white py-12 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-8 border-b border-border/70 pb-10 sm:pb-14 lg:flex-row lg:items-end">
-          <div>
-            <div className="mb-3 flex items-center gap-3">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent">
-                MM / ATLAS
-              </span>
-              <span className="text-border/80" aria-hidden="true">
-                /
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-                Season 2026—27
-              </span>
-            </div>
-
-            <h2 className="font-heading text-4xl font-normal tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-              WHERE ARE YOU{" "}
-              <span className="italic text-brand-accent">GOING?</span>
-            </h2>
-          </div>
-
-          <div className="flex flex-col items-start gap-4 lg:items-end lg:text-right">
-            <p className="max-w-xs text-sm font-normal leading-relaxed text-foreground/75 sm:text-base">
-              Pick a direction. We&apos;ll take care of the rest.
-            </p>
-
-            {/* Category Filter Chips */}
-            <div
-              role="tablist"
-              aria-label="Destination region filter"
-              className="flex flex-wrap gap-2"
-            >
-              {CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat;
-                return (
-                  <button
-                    key={cat}
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveCategory(cat)}
-                    className={`rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                      isActive
-                        ? "bg-foreground text-background"
-                        : "border border-border/80 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        {/* Section Heading & Subtitle */}
+        <div className="flex flex-col items-center sm:items-start mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#014D5B]">
+            Explore Destinations
+          </h2>
+          <p className="mt-1 text-xs sm:text-sm font-medium text-[#4B6368]">
+            Pick a place. We&apos;ll handle the rest.
+          </p>
         </div>
 
-        {/* Editorial Exploration Area */}
-        <div className="grid grid-cols-1 gap-12 pt-10 lg:grid-cols-12 lg:gap-16 lg:pt-14">
-          {/* Left Column: Interactive Destination List */}
-          <div className="flex flex-col lg:col-span-7">
-            <div
-              className="group/list divide-y divide-border/60 border-b border-border/60"
-              onMouseLeave={() => setActiveIndex(0)}
-            >
-              {DESTINATIONS.map((dest, index) => {
-                const isCurrent = activeIndex === index;
-
-                return (
-                  <Link
-                    key={dest.id}
-                    href={`#destination-${dest.name.toLowerCase()}`}
-                    onMouseEnter={() => setActiveIndex(index)}
-                    onFocus={() => setActiveIndex(index)}
-                    className="group/item flex flex-col py-6 transition-all sm:py-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      {/* Left: Index & Destination Name */}
-                      <div className="flex items-baseline gap-4 sm:gap-6">
-                        <span className="font-mono text-xs text-muted-foreground transition-colors group-hover/item:text-brand-accent sm:text-sm">
-                          {dest.id}
-                        </span>
-
-                        <span
-                          className={`font-heading text-3xl font-normal tracking-tight transition-all duration-300 sm:text-5xl lg:text-6xl ${
-                            isCurrent
-                              ? "text-foreground translate-x-1 sm:translate-x-2"
-                              : "text-foreground/40 group-hover/list:text-foreground/30 hover:!text-foreground"
-                          }`}
-                        >
-                          {dest.name}
-                        </span>
-                      </div>
-
-                      {/* Right: Region & Indicator */}
-                      <div className="flex items-center gap-3 text-right">
-                        <div className="hidden flex-col items-end sm:flex">
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                            {dest.country}
-                          </span>
-                          <span className="font-mono text-[10px] text-muted-foreground/60">
-                            {dest.season}
-                          </span>
-                        </div>
-
-                        <div
-                          className={`flex size-8 items-center justify-center rounded-full border transition-all ${
-                            isCurrent
-                              ? "border-brand-accent bg-brand-accent text-white"
-                              : "border-border/80 text-muted-foreground group-hover/item:border-foreground group-hover/item:text-foreground"
-                          }`}
-                        >
-                          <ArrowUpRight className="size-4" />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Mobile-Only Inline Preview Image */}
-                    <div className="mt-4 overflow-hidden rounded-xl border border-border/80 lg:hidden">
-                      <div className="relative aspect-[16/9] w-full">
-                        <Image
-                          src={dest.image}
-                          alt={`${dest.name}, ${dest.country} travel expedition`}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 400px"
-                          className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                        <div className="absolute bottom-3 left-3 text-white">
-                          <p className="font-mono text-[10px] uppercase tracking-widest opacity-80">
-                            {dest.region}
-                          </p>
-                          <p className="font-heading text-lg">{dest.name}</p>
-                        </div>
-                        <div className="absolute bottom-3 right-3 font-mono text-[10px] tracking-wider text-white/80">
-                          {dest.coordinates}
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-
-            {/* List Footer Note */}
-            <div className="mt-8 flex items-center justify-between text-muted-foreground sm:mt-10">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em]">
-                SHOWING 06 OF 24 CURATED DESTINATIONS
-              </span>
-              <Link
-                href="#all-destinations"
-                className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-foreground transition-colors hover:text-brand-accent"
+        {/* Modern Rounded Filter Pills */}
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {FILTERS.map((filter) => {
+            const isActive = activeFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                onClick={() => setActiveFilter(filter.id)}
+                className={`rounded-full px-5 py-2 text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? "bg-[#014D5B] text-white shadow-md"
+                    : "bg-[#F4F9FA] text-[#333333] hover:bg-[#D7EDF4] hover:text-[#014D5B] border border-[#E2ECEF]"
+                }`}
               >
-                <span>View Full Atlas</span>
-                <ArrowUpRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </Link>
-            </div>
-          </div>
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
 
-          {/* Right Column: Sticky Dominant Preview Frame (Desktop) */}
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="sticky top-28 overflow-hidden rounded-2xl border border-border/80 bg-card p-3 shadow-xs">
-              {/* Image Frame Container */}
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-muted">
-                {DESTINATIONS.map((dest, i) => (
-                  <Image
-                    key={dest.id}
-                    src={dest.image}
-                    alt={`${dest.name}, ${dest.country} travel experience`}
-                    fill
-                    priority={i === 0}
-                    sizes="450px"
-                    className={`object-cover transition-all duration-700 ease-out ${
-                      activeIndex === i
-                        ? "scale-100 opacity-100"
-                        : "scale-105 opacity-0 pointer-events-none"
-                    }`}
-                  />
-                ))}
-
-                {/* Subtle Gradient Overlay */}
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"
-                  aria-hidden="true"
-                />
-
-                {/* Inset Top Badge */}
-                <div className="absolute top-4 left-4 rounded-full border border-white/20 bg-black/40 px-3 py-1 font-mono text-[10px] tracking-widest uppercase text-white backdrop-blur-xs">
-                  EXPEDITION {activeDest.id}
-                </div>
-
-                {/* Inset Bottom Details */}
-                <div className="absolute right-5 bottom-5 left-5 text-white">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-brand-accent">
-                    {activeDest.region}
-                  </p>
-                  <h3 className="font-heading text-3xl font-normal tracking-tight text-white">
-                    {activeDest.name},{" "}
-                    <span className="italic font-light opacity-90">
-                      {activeDest.country}
-                    </span>
-                  </h3>
-                  <div className="mt-2 flex items-center justify-between border-t border-white/20 pt-2 font-mono text-[10px] tracking-wider text-white/80">
-                    <span>{activeDest.coordinates}</span>
-                    <span>BEST: {activeDest.season}</span>
+        {/* Large Circular Destination Images Row */}
+        <div className="mt-8 sm:mt-10 overflow-x-auto pb-6 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+          <div className="flex gap-5 sm:gap-7 min-w-max px-2">
+            {filteredDestinations.map((destination) => (
+              <Link
+                key={destination.id}
+                href="#journeys"
+                className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] rounded-2xl p-1 transition-transform duration-300 hover:-translate-y-1.5 snap-start"
+              >
+                {/* Large Circular Image */}
+                <div className="relative size-28 sm:size-34 md:size-38 rounded-full overflow-hidden border-3 border-[#D7EDF4] p-1 group-hover:border-[#0A7C86] group-hover:shadow-lg transition-all duration-300">
+                  <div className="relative size-full rounded-full overflow-hidden">
+                    <Image
+                      src={destination.image}
+                      alt={destination.name}
+                      fill
+                      sizes="(max-width: 768px) 112px, 152px"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                   </div>
                 </div>
-              </div>
 
-              {/* Card Meta Footer */}
-              <div className="mt-3 flex items-center justify-between px-2 py-1 font-mono text-[11px] text-muted-foreground">
-                <span className="uppercase tracking-wider">
-                  Bespoke Itineraries Available
+                {/* Destination Name */}
+                <span className="mt-3 text-sm sm:text-base font-bold text-[#014D5B] group-hover:text-[#FF6B00] transition-colors text-center">
+                  {destination.name}
                 </span>
-                <span className="text-foreground">Moving Mania Atlas</span>
-              </div>
-            </div>
+
+                {/* Starting Price Label */}
+                <span className="mt-0.5 text-[11px] font-semibold text-[#0A7C86] bg-[#F0F9FA] px-2 py-0.5 rounded-full border border-[#D7EDF4]">
+                  {destination.startingPrice}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </div>

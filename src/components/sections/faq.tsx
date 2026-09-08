@@ -1,210 +1,133 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 
 interface FAQItem {
-  id: string;
   question: string;
   answer: string;
 }
 
-const FAQ_ITEMS: FAQItem[] = [
+const FAQS: FAQItem[] = [
   {
-    id: "01",
-    question: "HOW DOES MOVING MANIA WORK?",
+    question: "What is Moving Mania?",
     answer:
-      "We design small-group and independent journeys around places worth getting lost in. Pick a destination, tell us how you like to travel, and we'll help shape the route.",
+      "Moving Mania is a modern travel community dedicated to curated group expeditions, road trips, and bespoke itineraries designed for mindful explorers who want real stories, not just routine sightseeing.",
   },
   {
-    id: "02",
-    question: "CAN I TRAVEL SOLO?",
+    question: "Who can join Moving Mania trips?",
     answer:
-      "Absolutely. Some journeys are designed specifically for solo travellers, while others make it easy to join a small group and meet people along the way.",
+      "Anyone with a passion for travel and community! Our trips welcome solo travellers, couples, friend groups, and curious explorers looking for genuine connections.",
   },
   {
-    id: "03",
-    question: "ARE TRIPS CUSTOMIZABLE?",
+    question: "Can solo travellers join group trips?",
     answer:
-      "Yes. Think of our journeys as a strong starting point, not a rigid script. Tell us what you want more or less of and we'll help shape the experience around you.",
+      "Absolutely! In fact, over 60% of our community joins as solo travellers. You will be matched with like-minded room partners of the same gender and leave with lifelong friends.",
   },
   {
-    id: "04",
-    question: "WHAT'S INCLUDED?",
+    question: "What is the group size?",
     answer:
-      "It depends on the journey. Each trip clearly outlines accommodation, experiences, transport, meals, and anything else included before you commit.",
+      "We maintain small, intimate groups—typically 10 to 16 travellers. This ensures personalized attention, flexibility, authentic cultural immersion, and zero mass-tourism feel.",
   },
   {
-    id: "05",
-    question: "HOW DO I BOOK?",
+    question: "What is included in the trip package?",
     answer:
-      "Start with the planning form. Tell us where you're thinking of going and roughly when. We'll take it from there and help you figure out the next step.",
+      "Every package clearly details handpicked stays, comfortable internal transport, dedicated Group Captains, curated activities, entry permits, and designated meals. Zero hidden fees.",
+  },
+  {
+    question: "Is it safe to travel with Moving Mania?",
+    answer:
+      "Your safety is non-negotiable. We verify all properties, employ seasoned drivers, provide 24/7 backend operations support, and lead trips with certified first-aid trained captains.",
+  },
+  {
+    question: "Can I customise my trip itinerary?",
+    answer:
+      "Yes! In addition to fixed group departures, our custom travel desk crafts tailored personal itineraries for couples, families, and private friend circles.",
+  },
+  {
+    question: "What are the payment options?",
+    answer:
+      "You can secure your spot with a minimal booking token and pay the remaining balance in easy tranches via UPI, Net Banking, Credit/Debit cards, or no-cost EMIs.",
+  },
+  {
+    question: "How can I contact Moving Mania for help?",
+    answer:
+      "You can reach our travel experts directly via phone at +91 98765 43210, message us on WhatsApp, or email hello@movingmania.com anytime.",
   },
 ];
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
-  const toggleItem = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
-  };
-
-  const scrollToPlanning = () => {
-    const planningEl = document.getElementById("planning");
-    if (planningEl) {
-      planningEl.scrollIntoView({ behavior: "smooth" });
-    }
+  const toggleItem = (idx: number) => {
+    setOpenIndex((prev) => (prev === idx ? null : idx));
   };
 
   return (
     <section
       id="faq"
       aria-label="Frequently Asked Questions"
-      className="relative w-full border-t border-border/70 bg-background py-16 sm:py-24 lg:py-32"
+      className="w-full bg-[#F8FCFD] py-12 sm:py-16 border-y border-[#E2ECEF]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Section Masthead Header */}
-        <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-border/70 pb-4 text-xs sm:mb-16">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-accent">
-              MM / GOOD TO KNOW
-            </span>
-            <span className="text-border/80" aria-hidden="true">
-              /
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Expedition Protocol
-            </span>
+      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="text-center mb-10 sm:mb-12">
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-semibold text-[#0A7C86] border border-[#E2ECEF] mb-2 shadow-xs">
+            <HelpCircle className="size-3.5" />
+            <span>Got Questions?</span>
           </div>
-
-          <div className="flex items-center gap-4 font-mono text-[11px] text-muted-foreground">
-            <span className="uppercase tracking-[0.18em]">
-              ROUTE / QUESTIONS
-            </span>
-            <span
-              className="hidden font-mono text-[11px] text-border/80 sm:inline"
-              aria-hidden="true"
-            >
-              •
-            </span>
-            <span className="hidden uppercase tracking-[0.16em] text-foreground/70 sm:inline">
-              MM / 013
-            </span>
-          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#014D5B]">
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-2 text-xs sm:text-sm text-[#4B6368]">
+            Everything you need to know about packing your bags and moving with us.
+          </p>
         </div>
 
-        {/* Two-Column Asymmetric Layout */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
-          {/* Left Column (5 cols): Metadata and Large Heading */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <h2 className="font-heading text-5xl font-normal leading-[0.92] tracking-tight text-foreground sm:text-7xl lg:text-7xl xl:text-8xl">
-              QUESTIONS
-              <br />
-              YOU MIGHT
-              <br />
-              <span className="italic text-brand-accent">HAVE.</span>
-            </h2>
+        {/* Accordion List with numbers and clean dividers */}
+        <div className="divide-y divide-[#E2ECEF] rounded-[22px] border border-[#E2ECEF] bg-white shadow-xs overflow-hidden">
+          {FAQS.map((faq, idx) => {
+            const isOpen = openIndex === idx;
+            const itemNumber = String(idx + 1).padStart(2, "0");
+            const panelId = `faq-panel-${idx}`;
+            const headerId = `faq-header-${idx}`;
 
-            <p className="mt-6 max-w-sm text-base font-normal leading-relaxed text-foreground/75 sm:text-lg">
-              A few things worth knowing before you start moving.
-            </p>
-
-            <div className="mt-8 hidden lg:block border-l-2 border-brand-accent pl-4 font-mono text-xs text-muted-foreground space-y-1">
-              <p className="uppercase tracking-widest text-foreground font-medium">
-                DISPATCH MM / 013
-              </p>
-              <p>Clarity before every departure</p>
-              <p>Transparent journeys &bull; No rigid scripts</p>
-            </div>
-          </div>
-
-          {/* Right Column (7 cols): Editorial Accordion List */}
-          <div className="lg:col-span-7">
-            <div className="divide-y divide-border/70 border-y border-border/70">
-              {FAQ_ITEMS.map((item, index) => {
-                const isOpen = openIndex === index;
-
-                return (
-                  <div key={item.id} className="group py-6 sm:py-8">
-                    <button
-                      type="button"
-                      onClick={() => toggleItem(index)}
-                      aria-expanded={isOpen}
-                      aria-controls={`faq-answer-${item.id}`}
-                      id={`faq-trigger-${item.id}`}
-                      className="flex w-full items-start justify-between gap-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm cursor-pointer"
-                    >
-                      <div className="flex items-baseline gap-4 sm:gap-6">
-                        <span
-                          className={`font-mono text-xs sm:text-sm transition-colors ${
-                            isOpen
-                              ? "text-brand-accent font-semibold"
-                              : "text-muted-foreground group-hover:text-foreground"
-                          }`}
-                        >
-                          {item.id}
-                        </span>
-
-                        <h3
-                          className={`font-heading text-xl sm:text-2xl font-normal tracking-tight transition-colors duration-200 ${
-                            isOpen
-                              ? "text-brand-accent"
-                              : "text-foreground group-hover:text-brand-accent"
-                          }`}
-                        >
-                          {item.question}
-                        </h3>
-                      </div>
-
-                      {/* Indicator: + when closed, turns into × with rotation when open */}
-                      <span
-                        className={`inline-block font-mono text-2xl font-light leading-none select-none transition-transform duration-300 shrink-0 ${
-                          isOpen
-                            ? "rotate-45 text-brand-accent"
-                            : "text-muted-foreground group-hover:text-foreground"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        +
-                      </span>
-                    </button>
-
-                    {/* Expandable answer panel */}
-                    <div
-                      id={`faq-answer-${item.id}`}
-                      role="region"
-                      aria-labelledby={`faq-trigger-${item.id}`}
-                      className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                        isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                      }`}
-                    >
-                      <div className="overflow-hidden">
-                        <div className="pl-8 sm:pl-11 pt-4 pr-4 sm:pr-8">
-                          <p className="text-base font-normal leading-relaxed text-foreground/75 max-w-xl">
-                            {item.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
+            return (
+              <div key={faq.question} className="transition-colors">
+                <button
+                  type="button"
+                  id={headerId}
+                  onClick={() => toggleItem(idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  className="flex w-full items-center justify-between p-5 sm:p-6 text-left text-sm sm:text-base font-bold text-[#014D5B] hover:text-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
+                >
+                  <div className="flex items-center gap-4 pr-4">
+                    <span className="text-xs sm:text-sm font-extrabold text-[#0A7C86]/70 tabular-nums">
+                      {itemNumber}
+                    </span>
+                    <span>{faq.question}</span>
                   </div>
-                );
-              })}
-            </div>
+                  <ChevronDown
+                    className={`size-4 shrink-0 text-[#0A7C86] transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-[#FF6B00]" : ""
+                    }`}
+                  />
+                </button>
 
-            {/* Bottom Marginalia Action */}
-            <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2 font-mono text-xs text-muted-foreground">
-              <span className="uppercase tracking-[0.16em]">
-                CLEAR ANSWERS &bull; UNRUSHED DISCUSSIONS
-              </span>
-
-              <button
-                type="button"
-                onClick={scrollToPlanning}
-                className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-foreground hover:text-brand-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm py-1 px-1 cursor-pointer"
-              >
-                <span>STILL CURIOUS? / ASK US ↗</span>
-              </button>
-            </div>
-          </div>
+                {isOpen && (
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={headerId}
+                    className="px-5 sm:px-6 pb-6 pt-1 text-xs sm:text-sm text-[#4B6368] leading-relaxed pl-12 sm:pl-14"
+                  >
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

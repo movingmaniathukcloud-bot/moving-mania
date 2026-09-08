@@ -1,32 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Navbar } from "@/components/layout/navbar";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 
-const geistSans = Geist({
-  variable: "--font-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const playfairDisplay = Playfair_Display({
-  variable: "--font-display",
-  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf8f5" },
-    { media: "(prefers-color-scheme: dark)", color: "#191816" },
+    { media: "(prefers-color-scheme: light)", color: "#014D5B" },
+    { media: "(prefers-color-scheme: dark)", color: "#014D5B" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -34,25 +23,25 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Moving Mania — Curated Expeditions & Bespoke Journeys",
+    default: "Moving Mania — Curated Expeditions & Group Trips",
     template: "%s | Moving Mania",
   },
   description:
-    "Curated journeys, expedition routes, and bespoke travel experiences crafted for mindful explorers.",
+    "Curated group trips, adventure journeys, and bespoke travel experiences crafted for modern explorers.",
   metadataBase: new URL("https://movingmania.com"),
   openGraph: {
-    title: "Moving Mania — Curated Expeditions & Bespoke Journeys",
+    title: "Moving Mania — Curated Expeditions & Group Trips",
     description:
-      "Curated journeys, expedition routes, and bespoke travel experiences crafted for mindful explorers.",
+      "Curated group trips, adventure journeys, and bespoke travel experiences crafted for modern explorers.",
     siteName: "Moving Mania",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Moving Mania — Curated Expeditions & Bespoke Journeys",
+    title: "Moving Mania — Curated Expeditions & Group Trips",
     description:
-      "Curated journeys, expedition routes, and bespoke travel experiences crafted for mindful explorers.",
+      "Curated group trips, adventure journeys, and bespoke travel experiences crafted for modern explorers.",
   },
   icons: {
     icon: "/favicon.ico",
@@ -67,7 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
+      className={`${poppins.variable} font-sans h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         <SmoothScroll />
@@ -78,3 +67,4 @@ export default function RootLayout({
     </html>
   );
 }
+
