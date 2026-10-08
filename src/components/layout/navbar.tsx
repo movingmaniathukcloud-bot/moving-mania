@@ -130,7 +130,6 @@ export function Navbar() {
               </span>
             </div>
           </a>
-t
 
           {/* Primary CTA */}
           <Link
