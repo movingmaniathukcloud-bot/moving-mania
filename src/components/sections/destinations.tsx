@@ -3,119 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
-interface DestinationItem {
-  id: string;
-  name: string;
-  startingPrice: string;
-  category: "all" | "international" | "domestic" | "weekend";
-  image: string;
-}
-
-const DESTINATIONS: DestinationItem[] = [
-  {
-    id: "bali",
-    name: "Bali",
-    startingPrice: "From ₹46,999",
-    category: "international",
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "vietnam",
-    name: "Vietnam",
-    startingPrice: "From ₹49,999",
-    category: "international",
-    image:
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "thailand",
-    name: "Thailand",
-    startingPrice: "From ₹39,999",
-    category: "international",
-    image:
-      "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "georgia",
-    name: "Georgia",
-    startingPrice: "From ₹52,999",
-    category: "international",
-    image:
-      "https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "bhutan",
-    name: "Bhutan",
-    startingPrice: "From ₹35,999",
-    category: "international",
-    image:
-      "https://images.unsplash.com/photo-1578556723325-1e35d1fcfbb0?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "japan",
-    name: "Japan",
-    startingPrice: "From ₹79,999",
-    category: "international",
-    image:
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "ladakh",
-    name: "Ladakh",
-    startingPrice: "From ₹19,499",
-    category: "domestic",
-    image:
-      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "meghalaya",
-    name: "Meghalaya",
-    startingPrice: "From ₹22,999",
-    category: "domestic",
-    image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "spiti",
-    name: "Spiti",
-    startingPrice: "From ₹15,999",
-    category: "domestic",
-    image:
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "kashmir",
-    name: "Kashmir",
-    startingPrice: "From ₹18,999",
-    category: "domestic",
-    image:
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "kerala",
-    name: "Kerala",
-    startingPrice: "From ₹14,999",
-    category: "weekend",
-    image:
-      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=600&q=80",
-  },
-  {
-    id: "andaman",
-    name: "Andaman",
-    startingPrice: "From ₹24,999",
-    category: "domestic",
-    image:
-      "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80",
-  },
-];
+import { TOURS } from "@/lib/tours-data";
 
 const FILTERS = [
   { id: "all", label: "All" },
-  { id: "international", label: "International" },
-  { id: "domestic", label: "Domestic" },
-  { id: "weekend", label: "Weekend" },
+  { id: "himalayan", label: "Himalayas & Hills" },
+  { id: "coastal", label: "Beach & Coastal" },
+  { id: "weekend", label: "Weekend Trips" },
+  { id: "heritage", label: "Heritage & Desert" },
 ] as const;
 
 export function Destinations() {
@@ -123,8 +18,8 @@ export function Destinations() {
 
   const filteredDestinations =
     activeFilter === "all"
-      ? DESTINATIONS
-      : DESTINATIONS.filter((d) => d.category === activeFilter);
+      ? TOURS
+      : TOURS.filter((d) => d.category === activeFilter);
 
   return (
     <section
@@ -169,9 +64,10 @@ export function Destinations() {
           <div className="flex gap-5 sm:gap-7 min-w-max px-2">
             {filteredDestinations.map((destination) => (
               <Link
-                key={destination.id}
-                href="#journeys"
-                className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] rounded-2xl p-1 transition-transform duration-300 hover:-translate-y-1.5 snap-start"
+                key={destination.slug}
+                href={`/tours/${destination.slug}`}
+                className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] rounded-2xl p-1 transition-transform duration-300 hover:-translate-y-1.5 snap-start max-w-[150px] sm:max-w-[170px]"
+                aria-label={`Explore ${destination.name} tour`}
               >
                 {/* Large Circular Image */}
                 <div className="relative size-28 sm:size-34 md:size-38 rounded-full overflow-hidden border-3 border-[#D7EDF4] p-1 group-hover:border-[#0A7C86] group-hover:shadow-lg transition-all duration-300">
@@ -187,13 +83,13 @@ export function Destinations() {
                 </div>
 
                 {/* Destination Name */}
-                <span className="mt-3 text-sm sm:text-base font-bold text-[#014D5B] group-hover:text-[#FF6B00] transition-colors text-center">
+                <span className="mt-3 text-sm sm:text-base font-bold text-[#014D5B] group-hover:text-[#FF6B00] transition-colors text-center line-clamp-1">
                   {destination.name}
                 </span>
 
                 {/* Starting Price Label */}
-                <span className="mt-0.5 text-[11px] font-semibold text-[#0A7C86] bg-[#F0F9FA] px-2 py-0.5 rounded-full border border-[#D7EDF4]">
-                  {destination.startingPrice}
+                <span className="mt-0.5 text-[11px] font-semibold text-[#0A7C86] bg-[#F0F9FA] px-2.5 py-0.5 rounded-full border border-[#D7EDF4]">
+                  From {destination.startingPrice}
                 </span>
               </Link>
             ))}

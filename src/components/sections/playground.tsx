@@ -17,43 +17,43 @@ interface PlaygroundDestination {
 const DESTINATIONS: PlaygroundDestination[] = [
   {
     id: "01",
-    name: "BALI",
-    country: "Indonesia",
-    coords: "08.34° S, 115.09° E",
+    name: "LADAKH",
+    country: "India",
+    coords: "34.15° N, 77.57° E",
     style: "font-heading text-4xl sm:text-6xl lg:text-7xl",
-    vibe: "Tropical Salt & Rice Terraces",
+    vibe: "High Passes & Monasteries",
   },
   {
     id: "02",
-    name: "TOKYO",
-    country: "Japan",
-    coords: "35.67° N, 139.65° E",
+    name: "SPITI",
+    country: "India",
+    coords: "32.24° N, 78.03° E",
     style: "font-sans font-bold tracking-tight text-3xl sm:text-5xl lg:text-6xl",
-    vibe: "Neon Alleyways & Midnight Ramen",
+    vibe: "Moonscapes & Starry Skies",
   },
   {
     id: "03",
-    name: "NEPAL",
-    country: "Himalayas",
-    coords: "28.39° N, 84.12° E",
+    name: "MEGHALAYA",
+    country: "India",
+    coords: "25.57° N, 91.89° E",
     style: "font-heading italic font-light text-4xl sm:text-6xl lg:text-7xl",
-    vibe: "High Passes & Prayer Flags",
+    vibe: "Living Root Bridges & Waterfalls",
   },
   {
     id: "04",
-    name: "VIETNAM",
-    country: "Southeast Asia",
-    coords: "16.19° N, 108.13° E",
+    name: "KASHMIR",
+    country: "India",
+    coords: "34.08° N, 74.79° E",
     style: "font-sans font-extrabold uppercase tracking-wide text-3xl sm:text-5xl lg:text-6xl",
-    vibe: "Coast Roads & Lantern Nights",
+    vibe: "Pine Valleys & Alpine Lakes",
   },
   {
     id: "05",
-    name: "ITALY",
-    country: "Southern Europe",
-    coords: "44.14° N, 09.64° E",
+    name: "KERALA",
+    country: "India",
+    coords: "09.93° N, 76.26° E",
     style: "font-heading text-4xl sm:text-6xl lg:text-7xl",
-    vibe: "Cliffside Lemon Groves & Aperitivo",
+    vibe: "Munnar Mist & Coconut Backwaters",
   },
   {
     id: "06",
@@ -65,19 +65,19 @@ const DESTINATIONS: PlaygroundDestination[] = [
   },
   {
     id: "07",
-    name: "LISBON",
-    country: "Portugal",
-    coords: "38.72° N, 09.13° W",
+    name: "ANDAMAN",
+    country: "India",
+    coords: "11.62° N, 92.72° E",
     style: "font-mono font-medium tracking-tight text-3xl sm:text-5xl lg:text-6xl",
-    vibe: "Atlantic Winds & Yellow Trams",
+    vibe: "Turquoise Bays & Coral Reefs",
   },
   {
     id: "08",
-    name: "ICELAND",
-    country: "Nordic Frontier",
-    coords: "64.14° N, 21.94° W",
+    name: "HIMACHAL",
+    country: "India",
+    coords: "32.22° N, 77.18° E",
     style: "font-sans font-black tracking-tighter text-4xl sm:text-6xl lg:text-7xl",
-    vibe: "Volcanic Plains & Glacial Lagoons",
+    vibe: "Cedar Forests & Snow Peaks",
   },
 ];
 
@@ -149,11 +149,11 @@ export function Playground() {
 
         {/* Editorial Collage Composition */}
         <div className="relative group/collage">
-          {/* Row 1: Bali, Floating Landscape Image, Tokyo */}
+          {/* Row 1: Ladakh, Floating Landscape Image, Spiti */}
           <div className="flex flex-wrap items-center justify-between gap-6 sm:gap-8 pb-8 sm:pb-12 border-b border-border/60">
-            {/* 01 BALI */}
+            {/* 01 LADAKH */}
             <Link
-              href="#destination-bali"
+              href="#destination-ladakh"
               onMouseEnter={() => setActiveDest(DESTINATIONS[0])}
               onFocus={() => setActiveDest(DESTINATIONS[0])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -169,24 +169,24 @@ export function Playground() {
               <ArrowUpRight className="size-5 opacity-0 transition-all duration-200 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 text-brand-accent" />
             </Link>
 
-            {/* Floating Image 01: Landscape Coastal Vista */}
+            {/* Floating Image 01: Landscape Mountain Vista */}
             <div className="relative aspect-[16/10] w-64 sm:w-80 lg:w-96 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-sm transition-transform duration-500 -rotate-1 hover:rotate-0 hover:scale-105">
               <Image
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
-                alt="Turquoise ocean and coastal cliffs"
+                src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80"
+                alt="Ladakh high altitude mountain pass"
                 fill
                 sizes="384px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-2.5 left-3 text-white font-mono text-[10px] tracking-widest uppercase">
-                COASTAL HORIZONS &bull; 08° S
+                LADAKH &bull; 34° N
               </div>
             </div>
 
-            {/* 02 TOKYO */}
+            {/* 02 SPITI */}
             <Link
-              href="#destination-tokyo"
+              href="#destination-spiti"
               onMouseEnter={() => setActiveDest(DESTINATIONS[1])}
               onFocus={() => setActiveDest(DESTINATIONS[1])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -203,11 +203,11 @@ export function Playground() {
             </Link>
           </div>
 
-          {/* Row 2: Nepal, Vietnam, Floating Portrait Image, Lisbon */}
+          {/* Row 2: Meghalaya, Kashmir, Floating Portrait Image, Andaman */}
           <div className="flex flex-wrap items-center justify-between gap-6 sm:gap-8 py-8 sm:py-12 border-b border-border/60">
-            {/* 03 NEPAL */}
+            {/* 03 MEGHALAYA */}
             <Link
-              href="#destination-nepal"
+              href="#destination-meghalaya"
               onMouseEnter={() => setActiveDest(DESTINATIONS[2])}
               onFocus={() => setActiveDest(DESTINATIONS[2])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -226,21 +226,21 @@ export function Playground() {
             {/* Floating Image 02: Portrait Atmospheric Street */}
             <div className="relative aspect-[3/4] w-44 sm:w-56 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-sm transition-transform duration-500 rotate-2 hover:rotate-0 hover:scale-105">
               <Image
-                src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=800&q=80"
-                alt="Atmospheric lantern street in Kyoto at dusk"
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                alt="Scenic pine valleys of Himachal"
                 fill
                 sizes="224px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-2.5 left-3 text-white font-mono text-[10px] tracking-widest uppercase">
-                KYOTO &bull; 35° N
+                HIMACHAL &bull; 32° N
               </div>
             </div>
 
-            {/* 04 VIETNAM */}
+            {/* 04 KASHMIR */}
             <Link
-              href="#destination-vietnam"
+              href="#destination-kashmir"
               onMouseEnter={() => setActiveDest(DESTINATIONS[3])}
               onFocus={() => setActiveDest(DESTINATIONS[3])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -256,9 +256,9 @@ export function Playground() {
               <ArrowUpRight className="size-5 opacity-0 transition-all duration-200 group-hover/item:opacity-100 text-brand-accent" />
             </Link>
 
-            {/* 07 LISBON */}
+            {/* 07 ANDAMAN */}
             <Link
-              href="#destination-lisbon"
+              href="#destination-andaman"
               onMouseEnter={() => setActiveDest(DESTINATIONS[6])}
               onFocus={() => setActiveDest(DESTINATIONS[6])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -275,11 +275,11 @@ export function Playground() {
             </Link>
           </div>
 
-          {/* Row 3: Italy, Postcard Square Image, Rajasthan, Iceland */}
+          {/* Row 3: Kerala, Postcard Square Image, Rajasthan, Himachal */}
           <div className="flex flex-wrap items-center justify-between gap-6 sm:gap-8 pt-8 sm:pt-12">
-            {/* 05 ITALY */}
+            {/* 05 KERALA */}
             <Link
-              href="#destination-italy"
+              href="#destination-kerala"
               onMouseEnter={() => setActiveDest(DESTINATIONS[4])}
               onFocus={() => setActiveDest(DESTINATIONS[4])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -298,15 +298,15 @@ export function Playground() {
             {/* Floating Image 03: Postcard Square */}
             <div className="relative aspect-square w-36 sm:w-48 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-sm transition-transform duration-500 -rotate-2 hover:rotate-0 hover:scale-105">
               <Image
-                src="https://images.unsplash.com/photo-1513682125134-86d77c4d9b28?auto=format&fit=crop&w=800&q=80"
-                alt="Lisbon street tram and colorful architecture"
+                src="https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80"
+                alt="Golden fortresses of Rajasthan"
                 fill
                 sizes="192px"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
               <div className="absolute bottom-2 left-2.5 text-white font-mono text-[9px] tracking-widest uppercase">
-                POSTCARD &bull; LISBOA
+                POSTCARD &bull; RAJASTHAN
               </div>
             </div>
 
@@ -328,9 +328,9 @@ export function Playground() {
               <ArrowUpRight className="size-5 opacity-0 transition-all duration-200 group-hover/item:opacity-100 text-brand-accent" />
             </Link>
 
-            {/* 08 ICELAND */}
+            {/* 08 HIMACHAL */}
             <Link
-              href="#destination-iceland"
+              href="#destination-himachal"
               onMouseEnter={() => setActiveDest(DESTINATIONS[7])}
               onFocus={() => setActiveDest(DESTINATIONS[7])}
               className="group/item inline-flex items-baseline gap-3 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"

@@ -12,10 +12,10 @@ const VIBE_ITEMS = [
   },
   {
     title: "Sunset Shore",
-    location: "Bali",
+    location: "Goa",
     tag: "Beach Vibes",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Campfire Evenings",
@@ -26,10 +26,10 @@ const VIBE_ITEMS = [
   },
   {
     title: "Ancient Pathways",
-    location: "Georgia",
+    location: "Hampi",
     tag: "Heritage",
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1600100397608-f010f444f4ac?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Wild Mountain Trek",
@@ -40,10 +40,10 @@ const VIBE_ITEMS = [
   },
   {
     title: "Coastline Cruiser",
-    location: "Vietnam",
+    location: "Kerala",
     tag: "Road Trip",
     image:
-      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80",
   },
 ];
 

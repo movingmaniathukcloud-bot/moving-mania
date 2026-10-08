@@ -5,38 +5,42 @@ import { ArrowRight, BookOpen, Clock, Calendar } from "lucide-react";
 const BLOGS = [
   {
     id: "meghalaya-guide",
-    title: "Top Places to Visit in Meghalaya",
+    title: "Top Places to Visit in Meghalaya & Cherrapunjee",
     date: "12 Mar 2026",
     readTime: "5 min read",
+    href: "/tours/meghalaya-kamakhya-6d",
     image:
       "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=800&q=80",
     category: "Destination Guide",
   },
   {
-    id: "spiti-guide",
-    title: "A Complete Guide to Spiti Valley",
+    id: "rajasthan-guide",
+    title: "A Complete Guide to Rajasthan Forts & Desert Camps",
     date: "28 Feb 2026",
     readTime: "7 min read",
+    href: "/tours/rajasthan-6n-7d",
     image:
-      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80",
-    category: "High Altitude",
+      "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80",
+    category: "Heritage Guide",
   },
   {
-    id: "vietnam-things-to-do",
-    title: "Best Things to Do in Vietnam",
+    id: "adi-kailash-guide",
+    title: "Sacred Yatra Guide to Adi Kailash & Om Parvat",
     date: "15 Feb 2026",
     readTime: "6 min read",
+    href: "/tours/adi-kailash-om-parvat-panchachulli-7d",
     image:
-      "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=800&q=80",
-    category: "Travel Tips",
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+    category: "Sacred Expedition",
   },
   {
-    id: "bali-best-time",
-    title: "Best Time to Visit Bali",
+    id: "kerala-best-time",
+    title: "Best Time to Visit Kerala Backwaters & Kanyakumari",
     date: "02 Feb 2026",
     readTime: "4 min read",
+    href: "/tours/kerala-kanyakumari-9d",
     image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80",
     category: "Seasonal Guide",
   },
 ];
@@ -56,7 +60,7 @@ export function RelatedBlogs() {
               <span>Travel Journal</span>
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#014D5B]">
-              Related Blogs
+              Related Blogs &amp; Guides
             </h2>
           </div>
 
@@ -64,7 +68,7 @@ export function RelatedBlogs() {
             href="#journeys"
             className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6B00] hover:text-[#014D5B] transition-colors whitespace-nowrap"
           >
-            <span>Read All →</span>
+            <span>Explore Tours →</span>
           </Link>
         </div>
 
@@ -72,9 +76,11 @@ export function RelatedBlogs() {
         <div className="overflow-x-auto pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="grid grid-flow-col lg:grid-flow-row lg:grid-cols-4 gap-5 sm:gap-6 min-w-max lg:min-w-0 px-1">
             {BLOGS.map((blog) => (
-              <article
+              <Link
                 key={blog.id}
-                className="group flex flex-col w-[260px] sm:w-[280px] lg:w-auto rounded-[20px] bg-white border border-[#E2ECEF] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                href={blog.href}
+                className="group flex flex-col w-[260px] sm:w-[280px] lg:w-auto rounded-[20px] bg-white border border-[#E2ECEF] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 block"
+                aria-label={`Read guide for ${blog.title}`}
               >
                 {/* Rounded Image */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F0F9FA]">
@@ -116,11 +122,11 @@ export function RelatedBlogs() {
 
                   {/* Arrow CTA */}
                   <div className="mt-4 pt-3 border-t border-[#F0F6F8] flex items-center justify-between text-xs font-bold text-[#0A7C86] group-hover:text-[#FF6B00]">
-                    <span>Read Article</span>
+                    <span>View Itinerary</span>
                     <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
                   </div>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>

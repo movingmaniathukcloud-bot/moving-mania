@@ -4,29 +4,29 @@ import { Star, MapPin } from "lucide-react";
 const REVIEWS = [
   {
     name: "Yash",
-    destination: "Meghalaya Expedition",
-    text: "This was my first group trip and I honestly didn't expect to make so many friends. Everything felt effortless.",
+    destination: "Meghalaya + Kamakhya",
+    text: "This was my first group trip and I honestly didn't expect to make so many friends. Cherrapunjee waterfalls and Dawki boating felt effortless.",
     avatar:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
   },
   {
     name: "Disha",
-    destination: "Spiti Valley Road Trip",
-    text: "As a solo female traveller, safety was my priority. The Group Captains made me feel completely comfortable and looked after.",
+    destination: "Rajasthan Heritage",
+    text: "As a solo female traveller, safety was my priority. The desert camp night in Jaisalmer and palace tours were completely comfortable and looked after.",
     avatar:
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
   },
   {
     name: "Rahul",
-    destination: "Ladakh Circuit",
-    text: "Pangong Lake at sunrise was unreal. Seamless stays, top-tier route coordination, and genuine conversations around the bonfire.",
+    destination: "Adi Kailash & Om Parvat",
+    text: "Seeing Om Parvat and the snow peaks at sunrise was unreal. Seamless stays, top-tier route coordination, and genuine conversations around the bonfire.",
     avatar:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
   },
   {
     name: "Ananya",
-    destination: "Bali Escape",
-    text: "A balanced trip with thrilling surf sessions and peaceful cafe explorations in Ubud. I found my lifelong travel buddies here.",
+    destination: "Kerala – Kanyakumari",
+    text: "A balanced trip with scenic Munnar tea estate walks and peaceful Kanyakumari sunrise. I found my lifelong travel buddies here.",
     avatar:
       "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80",
   },

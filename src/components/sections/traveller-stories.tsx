@@ -20,41 +20,41 @@ const STORIES: Story[] = [
   {
     id: "01",
     author: "MAYA",
-    destination: "VIETNAM",
-    region: "Hai Van Pass & Hoi An",
+    destination: "SPITI VALLEY",
+    region: "Kunzum Pass & Kaza",
     date: "OCT 2026",
-    coordinates: "16.1969° N, 108.1364° E",
+    coordinates: "32.24° N, 78.03° E",
     quote:
-      "The trip I almost didn't take became the story I keep telling everyone. We rode old motorbikes over the pass in the rain, soaked through, and I haven't felt that alive in ten years.",
-    note: "Hai Van Pass coastal overlook",
+      "The road trip across high altitude passes became the story I keep telling everyone. Starry nights at Chandratal and hot chai in Kaza.",
+    note: "Kunzum Pass overlook",
     image:
-      "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=1600&q=80",
   },
   {
     id: "02",
     author: "ARJUN",
-    destination: "NEPAL",
-    region: "Annapurna Base Camp",
+    destination: "LADAKH",
+    region: "Pangong Lake & Nubra",
     date: "NOV 2026",
-    coordinates: "28.5300° N, 83.8780° E",
+    coordinates: "34.15° N, 77.57° E",
     quote:
-      "I went for the mountains. I came back with a completely different idea of time. When you walk eight hours a day, tea at 4,000 metres tastes like the only thing that matters.",
-    note: "Machapuchare sunrise lookout",
+      "I went for the high passes. I came back with a completely different idea of peace. Sunrise over Pangong Lake feels like standing at the edge of the world.",
+    note: "Pangong Lake sunrise lookout",
     image:
-      "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=80",
   },
   {
     id: "03",
     author: "ANIKA",
-    destination: "JAPAN",
-    region: "Kiso Valley & Kyoto",
+    destination: "MEGHALAYA",
+    region: "Cherrapunji & Dawki",
     date: "NOV 2026",
-    coordinates: "35.8342° N, 137.6481° E",
+    coordinates: "25.57° N, 91.89° E",
     quote:
-      "Somewhere between the last sleeper train and the first cedar shrine at dawn, Japan stopped feeling unfamiliar. It felt like a place I had been looking for without knowing it.",
-    note: "Magome-juku stone post path",
+      "Somewhere between the mist-veiled living root bridges and crystal-clear waters of Dawki, Meghalaya felt like pure magic.",
+    note: "Living root bridge trail",
     image:
-      "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1600&q=80",
   },
 ];
 

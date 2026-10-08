@@ -1,35 +1,19 @@
 import Link from "next/link";
-import { Compass, Plane } from "lucide-react";
-
-const DOMESTIC_TRIPS = [
-  "Meghalaya Tour Packages",
-  "Spiti Tour Packages",
-  "Himachal Tour Packages",
-  "Tawang Tour Packages",
-  "Uttarakhand Tour Packages",
-  "Kashmir Tour Packages",
-  "Ladakh Tour Packages",
-  "Rajasthan Tour Packages",
-  "Kedarnath Tour Packages",
-  "Kerala Tour Packages",
-  "Andaman Tour Packages",
-];
-
-const INTERNATIONAL_TRIPS = [
-  "Bali Tour Packages",
-  "Vietnam Tour Packages",
-  "Georgia Tour Packages",
-  "Thailand Tour Packages",
-  "Japan Tour Packages",
-  "Nepal Tour Packages",
-  "Sri Lanka Tour Packages",
-  "Bhutan Tour Packages",
-  "Maldives Tour Packages",
-  "Singapore Tour Packages",
-  "Europe Tour Packages",
-];
+import { Compass, MapPin } from "lucide-react";
+import { TOURS } from "@/lib/tours-data";
 
 export function DestinationDirectory() {
+  const himalayanNorthTrips = TOURS.filter(
+    (t) =>
+      t.category === "himalayan" ||
+      t.slug.includes("darjeeling") ||
+      t.slug.includes("sandakphu") ||
+      t.slug.includes("dooars")
+  );
+  const southWestSpiritualTrips = TOURS.filter(
+    (t) => !himalayanNorthTrips.some((h) => h.slug === t.slug)
+  );
+
   return (
     <section
       aria-label="Destination Directory"
@@ -40,57 +24,63 @@ export function DestinationDirectory() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-[#E2ECEF]">
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF6B00] mb-1">
-              <Plane className="size-3.5" />
+              <Compass className="size-3.5" />
               <span>Explore The Directory</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#014D5B]">
-              We Don&apos;t Do Boring.
+              Real Handcrafted Journeys.
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#4B6368] max-w-md">
-            Handcrafted experiential routes across iconic horizons and uncharted corners.
+            Handcrafted experiential routes across iconic horizons, holy ghats and sacred frontiers of India.
           </p>
         </div>
 
         {/* Directory Columns */}
         <div className="mt-8 space-y-8">
-          {/* Domestic Trips */}
+          {/* Himalayas & North/East India */}
           <div>
             <div className="flex items-center gap-2 mb-4">
               <Compass className="size-4 text-[#0A7C86]" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-[#014D5B]">
-                Domestic Trips
+                Himalayas, North &amp; North East India ({himalayanNorthTrips.length} Tours)
               </h3>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-2.5 gap-x-4">
-              {DOMESTIC_TRIPS.map((item) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-2.5 gap-x-4">
+              {himalayanNorthTrips.map((tour) => (
                 <Link
-                  key={item}
-                  href="#journeys"
-                  className="text-xs text-[#4B6368] hover:text-[#FF6B00] transition-colors line-clamp-1"
+                  key={tour.slug}
+                  href={`/tours/${tour.slug}`}
+                  className="text-xs font-medium text-[#4B6368] hover:text-[#FF6B00] transition-colors line-clamp-1 flex items-center gap-1.5"
                 >
-                  {item}
+                  <span className="size-1.5 rounded-full bg-[#0A7C86] shrink-0" />
+                  <span>
+                    {tour.name} ({tour.durationBadge})
+                  </span>
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* International Trips */}
+          {/* South, West & Spiritual / Heritage India */}
           <div className="pt-6 border-t border-[#E2ECEF]/70">
             <div className="flex items-center gap-2 mb-4">
-              <Plane className="size-4 text-[#FF6B00]" />
+              <MapPin className="size-4 text-[#FF6B00]" />
               <h3 className="text-sm font-bold uppercase tracking-wider text-[#014D5B]">
-                International Trips
+                South, West &amp; Spiritual Circuits ({southWestSpiritualTrips.length} Tours)
               </h3>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-2.5 gap-x-4">
-              {INTERNATIONAL_TRIPS.map((item) => (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-2.5 gap-x-4">
+              {southWestSpiritualTrips.map((tour) => (
                 <Link
-                  key={item}
-                  href="#journeys"
-                  className="text-xs text-[#4B6368] hover:text-[#FF6B00] transition-colors line-clamp-1"
+                  key={tour.slug}
+                  href={`/tours/${tour.slug}`}
+                  className="text-xs font-medium text-[#4B6368] hover:text-[#FF6B00] transition-colors line-clamp-1 flex items-center gap-1.5"
                 >
-                  {item}
+                  <span className="size-1.5 rounded-full bg-[#FF6B00] shrink-0" />
+                  <span>
+                    {tour.name} ({tour.durationBadge})
+                  </span>
                 </Link>
               ))}
             </div>

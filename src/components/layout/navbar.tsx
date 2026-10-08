@@ -26,11 +26,9 @@ interface NavItem {
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Group Trips", href: "#journeys", icon: Users },
+  { label: "Upcoming Group Trips", href: "#journeys", icon: Calendar },
   { label: "Deals", href: "#journeys", icon: Flame, badge: "HOT" },
   { label: "Travel Styles", href: "#travel-styles", icon: Compass },
-  { label: "Upcoming Group Trips", href: "#journeys", icon: Calendar },
-  { label: "Middle Age Trips", href: "#travel-styles", icon: ShieldCheck },
   { label: "Customised Trips", href: "#planning", icon: SlidersHorizontal },
   { label: "More About Us", href: "#manifesto", icon: Info },
 ];
@@ -133,14 +131,6 @@ export function Navbar() {
             </div>
           </a>
 
-          {/* Login / Account */}
-          <Link
-            href="#manifesto"
-            className="hidden xl:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-[#014D5B] hover:bg-[#F0F9FA] hover:text-[#FF6B00] transition-colors"
-          >
-            <User className="size-4 text-[#0A7C86]" />
-            <span>Login</span>
-          </Link>
 
           {/* Primary CTA */}
           <Link

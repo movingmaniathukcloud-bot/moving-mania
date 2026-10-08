@@ -32,8 +32,8 @@ const WAYPOINTS: Waypoint[] = [
   },
   {
     id: "02",
-    name: "DOLOMITES",
-    coords: "46.54° N, 11.87° E",
+    name: "HIMALAYAN PASS",
+    coords: "32.24° N, 78.03° E",
     type: "Alpine Waypoint",
     desktopX: 380,
     desktopY: 100,
@@ -42,8 +42,8 @@ const WAYPOINTS: Waypoint[] = [
   },
   {
     id: "03",
-    name: "COASTAL RIDGE",
-    coords: "44.14° N, 09.64° E",
+    name: "WESTERN GHATS",
+    coords: "14.54° N, 74.31° E",
     type: "Transit Stop",
     desktopX: 680,
     desktopY: 240,
@@ -52,8 +52,8 @@ const WAYPOINTS: Waypoint[] = [
   },
   {
     id: "04",
-    name: "EXPEDITION BASE",
-    coords: "35.67° N, 139.65° E",
+    name: "LADAKH BASE",
+    coords: "34.15° N, 77.57° E",
     type: "Arrival",
     desktopX: 960,
     desktopY: 120,
@@ -428,7 +428,7 @@ export function MovingRoute() {
           <div className="flex items-center gap-4">
             <span>DEPARTURE: 22.5726° N</span>
             <span className="text-border/80">•</span>
-            <span>ARRIVAL: 35.6762° N</span>
+            <span>ARRIVAL: 34.1526° N</span>
           </div>
 
           <span className="uppercase tracking-[0.16em]">
