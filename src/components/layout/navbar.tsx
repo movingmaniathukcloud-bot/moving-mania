@@ -16,6 +16,7 @@ import {
   SlidersHorizontal,
   Info,
   User,
+  ShoppingBag,
 } from "lucide-react";
 
 interface NavItem {
@@ -31,6 +32,7 @@ const NAV_ITEMS: readonly NavItem[] = [
   { label: "Travel Styles", href: "#travel-styles", icon: Compass },
   { label: "Customised Trips", href: "#planning", icon: SlidersHorizontal },
   { label: "More About Us", href: "#manifesto", icon: Info },
+  { label: "Merchandise", href: "/merchandise", icon: ShoppingBag },
 ];
 
 
