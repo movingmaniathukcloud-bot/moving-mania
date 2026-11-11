@@ -29,7 +29,7 @@ const VIBE_ITEMS = [
     location: "Hampi",
     tag: "Heritage",
     image:
-      "https://images.unsplash.com/photo-1600100397608-f010f444f4ac?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80",
   },
   {
     title: "Wild Mountain Trek",
@@ -68,12 +68,12 @@ export function VibeWithUs() {
         </div>
 
         {/* Horizontal Row of Vertical Tall Portrait Cards */}
-        <div className="overflow-x-auto pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
           <div className="flex gap-4 sm:gap-6 min-w-max px-1">
             {VIBE_ITEMS.map((item) => (
               <div
                 key={item.title}
-                className="group relative w-52 sm:w-60 md:w-64 h-[350px] sm:h-[420px] rounded-[22px] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 cursor-pointer"
+                className="group relative w-52 sm:w-60 md:w-64 h-[350px] sm:h-[420px] rounded-[22px] overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 snap-start"
               >
                 {/* Background Image with hover scale and brightness */}
                 <Image

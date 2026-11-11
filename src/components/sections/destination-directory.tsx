@@ -46,15 +46,15 @@ export function DestinationDirectory() {
                 Himalayas, North &amp; North East India ({himalayanNorthTrips.length} Tours)
               </h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-2.5 gap-x-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-2 gap-x-4">
               {himalayanNorthTrips.map((tour) => (
                 <Link
                   key={tour.slug}
                   href={`/tours/${tour.slug}`}
-                  className="text-xs font-medium text-[#4B6368] hover:text-[#FF6B00] transition-colors line-clamp-1 flex items-center gap-1.5"
+                  className="min-w-0 py-0.5 text-xs font-medium text-[#4B6368] hover:text-[#FF6B00] transition-colors flex items-center gap-1.5"
                 >
                   <span className="size-1.5 rounded-full bg-[#0A7C86] shrink-0" />
-                  <span>
+                  <span className="truncate">
                     {tour.name} ({tour.durationBadge})
                   </span>
                 </Link>
@@ -70,15 +70,15 @@ export function DestinationDirectory() {
                 South, West &amp; Spiritual Circuits ({southWestSpiritualTrips.length} Tours)
               </h3>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-2.5 gap-x-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-y-2 gap-x-4">
               {southWestSpiritualTrips.map((tour) => (
                 <Link
                   key={tour.slug}
                   href={`/tours/${tour.slug}`}
-                  className="text-xs font-medium text-[#4B6368] hover:text-[#FF6B00] transition-colors line-clamp-1 flex items-center gap-1.5"
+                  className="min-w-0 py-0.5 text-xs font-medium text-[#4B6368] hover:text-[#FF6B00] transition-colors flex items-center gap-1.5"
                 >
                   <span className="size-1.5 rounded-full bg-[#FF6B00] shrink-0" />
-                  <span>
+                  <span className="truncate">
                     {tour.name} ({tour.durationBadge})
                   </span>
                 </Link>

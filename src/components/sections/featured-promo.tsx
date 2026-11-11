@@ -5,6 +5,7 @@ import { Sparkles } from "lucide-react";
 export function FeaturedPromo() {
   return (
     <section
+      id="manifesto"
       aria-label="Featured Moving Mania Brand Story"
       className="w-full bg-[#FFF7E6] py-12 sm:py-16 border-y border-[#FFC247]/30"
     >
@@ -37,7 +38,7 @@ export function FeaturedPromo() {
               </div>
 
               {/* Bold Poppins Heading (no serif) */}
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#014D5B] leading-[1.1]">
+              <h2 className="text-2xl min-[380px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-[#014D5B] leading-[1.12] sm:leading-[1.1]">
                 Travel More.<br />
                 <span className="text-[#0A7C86]">Experience More.</span><br />
                 <span className="text-[#FF6B00]">Live More.</span>

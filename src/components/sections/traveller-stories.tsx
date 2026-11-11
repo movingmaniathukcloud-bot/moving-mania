@@ -54,7 +54,7 @@ const STORIES: Story[] = [
       "Somewhere between the mist-veiled living root bridges and crystal-clear waters of Dawki, Meghalaya felt like pure magic.",
     note: "Living root bridge trail",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1600&q=80",
   },
 ];
 

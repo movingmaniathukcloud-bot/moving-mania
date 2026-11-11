@@ -34,34 +34,34 @@ export function CommunitySection() {
           </p>
 
           {/* 3 Compact Statistics */}
-          <div className="mt-8 grid grid-cols-3 gap-4 sm:gap-8 w-full max-w-md py-4 px-6 rounded-2xl bg-white border border-[#E2ECEF] shadow-xs">
+          <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-8 w-full max-w-md py-4 px-3 sm:px-6 rounded-2xl bg-white border border-[#E2ECEF] shadow-xs">
             <div>
               <div className="flex items-center justify-center gap-1 text-[#014D5B] mb-0.5">
-                <Users className="size-4 text-[#0A7C86]" />
-                <span className="text-base sm:text-lg font-bold">50K+</span>
+                <Users className="size-3.5 sm:size-4 text-[#0A7C86] shrink-0" />
+                <span className="text-sm sm:text-lg font-bold">50K+</span>
               </div>
               <span className="text-[11px] text-[#4B6368]">Travellers</span>
             </div>
 
-            <div className="border-x border-[#E2ECEF]">
+            <div className="border-x border-[#E2ECEF] px-1">
               <div className="flex items-center justify-center gap-1 text-[#014D5B] mb-0.5">
-                <Star className="size-4 fill-[#FFC247] text-[#FFC247]" />
-                <span className="text-base sm:text-lg font-bold">4.9/5</span>
+                <Star className="size-3.5 sm:size-4 fill-[#FFC247] text-[#FFC247] shrink-0" />
+                <span className="text-sm sm:text-lg font-bold">4.9/5</span>
               </div>
               <span className="text-[11px] text-[#4B6368]">Rating</span>
             </div>
 
             <div>
               <div className="flex items-center justify-center gap-1 text-[#014D5B] mb-0.5">
-                <Camera className="size-4 text-[#FF6B00]" />
-                <span className="text-base sm:text-lg font-bold">100+</span>
+                <Camera className="size-3.5 sm:size-4 text-[#FF6B00] shrink-0" />
+                <span className="text-sm sm:text-lg font-bold">100+</span>
               </div>
               <span className="text-[11px] text-[#4B6368]">Moments</span>
             </div>
           </div>
 
           {/* Social Icons */}
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {[
               { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com" },
               { icon: FacebookIcon, label: "Facebook", href: "https://facebook.com" },

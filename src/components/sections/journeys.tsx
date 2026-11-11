@@ -51,7 +51,7 @@ export function Journeys() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header with Title and Subtitle */}
-        <div className="flex items-center justify-between gap-4 mb-5 sm:mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4 mb-5 sm:mb-6">
           <div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#014D5B]">
               Upcoming Group Trips
@@ -61,13 +61,13 @@ export function Journeys() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FF6B00] whitespace-nowrap">
+          <div className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#FF6B00] whitespace-nowrap self-start sm:self-auto">
             <span>{TOURS.length} Curated Packages</span>
           </div>
         </div>
 
         {/* Compact Rounded Filter Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat;
             return (
@@ -88,13 +88,13 @@ export function Journeys() {
         </div>
 
         {/* Horizontal Trip Cards Row */}
-        <div className="mt-6 sm:mt-8 overflow-x-auto pb-6 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div className="flex gap-5 sm:gap-6 min-w-max px-1">
+        <div className="mt-6 sm:mt-8 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-6 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+          <div className="flex gap-4 sm:gap-6 min-w-max px-1">
             {filteredTrips.map((trip) => (
               <Link
                 key={trip.slug}
                 href={`/tours/${trip.slug}`}
-                className="group flex flex-col w-[280px] sm:w-[310px] overflow-hidden rounded-[22px] bg-white border border-[#E2ECEF] shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block"
+                className="group flex flex-col w-[265px] sm:w-[300px] lg:w-[310px] overflow-hidden rounded-[22px] bg-white border border-[#E2ECEF] shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start"
                 aria-label={`View ${trip.name} tour package`}
               >
                 {/* Image Container with Badge */}
@@ -103,15 +103,15 @@ export function Journeys() {
                     src={trip.image}
                     alt={trip.name}
                     fill
-                    sizes="310px"
-                    className="object-cover transition-all duration-500 group-hover:scale-106 group-hover:brightness-105"
+                    sizes="(max-width: 640px) 265px, 310px"
+                    className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:brightness-105"
                   />
 
                   {/* Free Goodies / Highlight Badge */}
-                  <div className="absolute top-3 left-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-extrabold text-[#014D5B] shadow-xs">
-                      <Sparkles className="size-3 text-[#F7931E]" />
-                      {trip.badge}
+                  <div className="absolute top-3 left-3 max-w-[calc(100%-78px)]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-extrabold text-[#014D5B] shadow-xs max-w-full">
+                      <Sparkles className="size-3 text-[#F7931E] shrink-0" />
+                      <span className="truncate">{trip.badge}</span>
                     </span>
                   </div>
 

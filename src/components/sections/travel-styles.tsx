@@ -50,7 +50,7 @@ export function TravelStyles() {
             <span>FIND YOUR TRAVEL VIBE</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#014D5B] leading-[1.12]">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#014D5B] leading-[1.15] sm:leading-[1.12]">
             Solo, Couple or Friends —<br />
             <span className="text-[#FF6B00]">We Have Trips for All</span>
           </h2>
@@ -61,12 +61,12 @@ export function TravelStyles() {
         </div>
 
         {/* 3 Large Rounded Travel Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
           {TRAVEL_CATEGORIES.map((item) => (
             <Link
               key={item.title}
               href="#journeys"
-              className="group relative flex flex-col h-[420px] sm:h-[460px] rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5"
+              className="group relative flex flex-col h-[360px] sm:h-[390px] lg:h-[460px] rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5"
             >
               {/* Background Travel Image */}
               <Image
@@ -74,7 +74,7 @@ export function TravelStyles() {
                 alt={item.title}
                 fill
                 sizes="(max-width: 768px) 100vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-108"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
 
               {/* Gradient Overlay for Contrast */}
@@ -94,8 +94,8 @@ export function TravelStyles() {
               </div>
 
               {/* Bottom Card Content */}
-              <div className="absolute bottom-0 inset-x-0 p-6 z-10 text-white flex flex-col justify-end">
-                <span className="text-xl sm:text-2xl font-black text-white group-hover:text-[#FFC247] transition-colors leading-tight">
+              <div className="absolute bottom-0 inset-x-0 p-5 lg:p-6 z-10 text-white flex flex-col justify-end">
+                <span className="text-lg lg:text-2xl font-black text-white group-hover:text-[#FFC247] transition-colors leading-tight">
                   {item.tagline}
                 </span>
 

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  Calendar,
   Clock,
   MapPin,
   CheckCircle2,
@@ -14,13 +13,11 @@ import {
   ArrowRight,
   ArrowLeft,
   ChevronRight,
-  Share2,
   AlertCircle,
-  HelpCircle,
   Users,
   Compass,
 } from "lucide-react";
-import { TOURS, getAllTours, getTourBySlug } from "@/lib/tours-data";
+import { getAllTours, getTourBySlug } from "@/lib/tours-data";
 import { ClosingFooter } from "@/components/sections/closing-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
@@ -119,7 +116,7 @@ export default async function TourDetailPage({ params }: PageProps) {
 
       {/* Large Hero Section */}
       <section className="relative w-full overflow-hidden bg-[#014D5B] text-white">
-        <div className="relative h-[380px] sm:h-[460px] md:h-[500px] w-full">
+        <div className="relative min-h-[380px] sm:min-h-[460px] md:min-h-[500px] w-full flex flex-col justify-end pt-14 sm:pt-20 pb-8 sm:pb-12">
           <Image
             src={tour.image}
             alt={tour.name}
@@ -135,7 +132,7 @@ export default async function TourDetailPage({ params }: PageProps) {
           />
 
           {/* Hero Content Overlay */}
-          <div className="relative z-10 mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-8 sm:pb-12">
+          <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 flex flex-col justify-end">
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6B00] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
@@ -179,8 +176,8 @@ export default async function TourDetailPage({ params }: PageProps) {
           {/* Main Left Editorial Section (8 columns) */}
           <div className="lg:col-span-8 space-y-10">
             {/* Quick Metrics Bar */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 sm:p-5 rounded-2xl bg-white border border-[#E2ECEF] shadow-xs">
-              <div className="border-r border-[#E2ECEF]/80 last:border-0 pr-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 sm:divide-x sm:divide-[#E2ECEF]/80 p-4 sm:p-5 rounded-2xl bg-white border border-[#E2ECEF] shadow-xs">
+              <div className="sm:pr-4">
                 <span className="text-[11px] font-semibold text-[#4B6368] uppercase tracking-wider block">
                   Duration
                 </span>
@@ -188,7 +185,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                   {tour.durationBadge}
                 </span>
               </div>
-              <div className="border-r border-[#E2ECEF]/80 last:border-0 pr-3">
+              <div className="sm:px-4">
                 <span className="text-[11px] font-semibold text-[#4B6368] uppercase tracking-wider block">
                   Starting Price
                 </span>
@@ -196,7 +193,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                   {tour.startingPrice}
                 </span>
               </div>
-              <div className="border-r border-[#E2ECEF]/80 last:border-0 pr-3">
+              <div className="sm:px-4">
                 <span className="text-[11px] font-semibold text-[#4B6368] uppercase tracking-wider block">
                   Group Type
                 </span>
@@ -204,7 +201,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                   Solo / Squad / Couple
                 </span>
               </div>
-              <div>
+              <div className="sm:pl-4">
                 <span className="text-[11px] font-semibold text-[#4B6368] uppercase tracking-wider block">
                   Category
                 </span>
@@ -249,7 +246,7 @@ export default async function TourDetailPage({ params }: PageProps) {
 
             {/* Full Day-by-Day Itinerary */}
             <section aria-labelledby="itinerary-heading" className="space-y-6">
-              <div className="flex items-center justify-between pb-3 border-b border-[#E2ECEF]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2ECEF]">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#0A7C86]">
                     Complete Roadmap
@@ -258,7 +255,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                     Day-by-Day Itinerary
                   </h2>
                 </div>
-                <span className="text-xs font-semibold text-[#4B6368] bg-[#F4F9FA] px-3 py-1.5 rounded-full border border-[#E2ECEF]">
+                <span className="text-xs font-semibold text-[#4B6368] bg-[#F4F9FA] px-3 py-1.5 rounded-full border border-[#E2ECEF] whitespace-nowrap shrink-0">
                   {tour.itinerary.length} Days Planned
                 </span>
               </div>
@@ -362,7 +359,7 @@ export default async function TourDetailPage({ params }: PageProps) {
           </div>
 
           {/* Sticky Booking Sidebar (4 columns) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          <aside className="lg:col-span-4 lg:sticky lg:top-36 space-y-6">
             <div className="rounded-[24px] bg-white border-2 border-[#D7EDF4] p-6 sm:p-7 shadow-lg">
               {/* Price Block */}
               <div className="pb-5 border-b border-[#E2ECEF]">

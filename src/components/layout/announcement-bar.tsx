@@ -19,16 +19,29 @@ export function AnnouncementBar() {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
     const interval = setInterval(() => {
+      if (prefersReducedMotion) {
+        setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
+        return;
+      }
+
       setIsVisible(false);
 
-      setTimeout(() => {
+      timeoutId = setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % ANNOUNCEMENTS.length);
         setIsVisible(true);
       }, 300);
     }, 3500);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, []);
 
   return (
@@ -44,10 +57,10 @@ export function AnnouncementBar() {
         <div className="h-full w-1/3 bg-gradient-to-r from-transparent via-white to-transparent animate-subtle-shine" />
       </div>
 
-      <div className="mx-auto flex h-10 sm:h-11 max-w-7xl items-center justify-center px-4 text-center sm:px-6">
+      <div className="mx-auto flex min-h-10 py-1.5 sm:py-0 sm:h-11 max-w-7xl items-center justify-center px-3 text-center sm:px-6">
         <Link
-          href="#journeys"
-          className="group inline-flex items-center gap-2 text-xs sm:text-sm font-medium tracking-normal text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          href="/#journeys"
+          className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-medium leading-tight tracking-normal text-white transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-sm"
         >
           <span
             className={`inline-block transition-all duration-300 ease-in-out ${
@@ -60,7 +73,7 @@ export function AnnouncementBar() {
           </span>
           <ArrowRight
             aria-hidden="true"
-            className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+            className="size-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
           />
         </Link>
       </div>

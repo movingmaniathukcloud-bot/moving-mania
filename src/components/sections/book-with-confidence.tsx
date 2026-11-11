@@ -89,11 +89,11 @@ export function BookWithConfidence() {
         </div>
 
         {/* 5 Clean Benefits: Responsive 5-column grid without heavy card borders */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 sm:gap-6">
           {CONFIDENCE_BENEFITS.map((benefit) => (
             <div
               key={benefit.title}
-              className="flex flex-col items-center sm:items-start text-center sm:text-left rounded-2xl bg-white/70 backdrop-blur-xs p-5 sm:p-6 border border-[#E8DFC9]/70 shadow-xs hover:bg-white hover:shadow-sm transition-all"
+              className="flex flex-col items-center sm:items-start text-center sm:text-left rounded-2xl bg-white/70 backdrop-blur-xs p-5 sm:p-6 border border-[#E8DFC9]/70 shadow-xs hover:bg-white hover:shadow-sm transition-all sm:last:col-span-2 lg:last:col-span-1"
             >
               <div
                 className={`size-12 rounded-xl flex items-center justify-center ${benefit.iconBg} ${benefit.iconColor} mb-4 shrink-0 shadow-xs`}

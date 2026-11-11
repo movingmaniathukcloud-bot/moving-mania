@@ -127,7 +127,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground font-sans overflow-x-hidden selection:bg-[#F7931E]/20 selection:text-foreground;
+    @apply bg-background text-foreground font-sans overflow-x-clip selection:bg-[#F7931E]/20 selection:text-foreground;
   }
 
   html {

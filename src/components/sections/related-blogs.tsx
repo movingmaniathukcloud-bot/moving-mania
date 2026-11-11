@@ -10,7 +10,7 @@ const BLOGS = [
     readTime: "5 min read",
     href: "/tours/meghalaya-kamakhya-6d",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80",
     category: "Destination Guide",
   },
   {
@@ -48,12 +48,13 @@ const BLOGS = [
 export function RelatedBlogs() {
   return (
     <section
+      id="stories"
       aria-label="Related Blogs and Travel Guides"
       className="w-full bg-white py-12 sm:py-16 overflow-hidden"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 sm:mb-8">
           <div>
             <div className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#0A7C86] mb-1">
               <BookOpen className="size-3.5" />
@@ -66,20 +67,20 @@ export function RelatedBlogs() {
 
           <Link
             href="#journeys"
-            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6B00] hover:text-[#014D5B] transition-colors whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6B00] hover:text-[#014D5B] transition-colors whitespace-nowrap self-start sm:self-auto"
           >
             <span>Explore Tours →</span>
           </Link>
         </div>
 
-        {/* 4 Cards: 4 columns on lg desktop, horizontal swipe on mobile */}
-        <div className="overflow-x-auto pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div className="grid grid-flow-col lg:grid-flow-row lg:grid-cols-4 gap-5 sm:gap-6 min-w-max lg:min-w-0 px-1">
+        {/* 4 Cards: 4 columns on lg desktop, 2x2 grid on md tablet, horizontal swipe on mobile */}
+        <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory md:overflow-visible">
+          <div className="grid grid-flow-col md:grid-flow-row md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 min-w-max md:min-w-0 px-1 md:px-0">
             {BLOGS.map((blog) => (
               <Link
                 key={blog.id}
                 href={blog.href}
-                className="group flex flex-col w-[260px] sm:w-[280px] lg:w-auto rounded-[20px] bg-white border border-[#E2ECEF] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 block"
+                className="group flex flex-col w-[260px] sm:w-[280px] md:w-auto rounded-[20px] bg-white border border-[#E2ECEF] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 hover:-translate-y-1 snap-start"
                 aria-label={`Read guide for ${blog.title}`}
               >
                 {/* Rounded Image */}

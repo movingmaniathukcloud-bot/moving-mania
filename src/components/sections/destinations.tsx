@@ -39,7 +39,7 @@ export function Destinations() {
         </div>
 
         {/* Modern Rounded Filter Pills */}
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="flex items-center gap-2.5 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {FILTERS.map((filter) => {
             const isActive = activeFilter === filter.id;
             return (
@@ -60,13 +60,13 @@ export function Destinations() {
         </div>
 
         {/* Large Circular Destination Images Row */}
-        <div className="mt-8 sm:mt-10 overflow-x-auto pb-6 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
-          <div className="flex gap-5 sm:gap-7 min-w-max px-2">
+        <div className="mt-8 sm:mt-10 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-6 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+          <div className="flex gap-4 sm:gap-7 min-w-max px-1 sm:px-2">
             {filteredDestinations.map((destination) => (
               <Link
                 key={destination.slug}
                 href={`/tours/${destination.slug}`}
-                className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] rounded-2xl p-1 transition-transform duration-300 hover:-translate-y-1.5 snap-start max-w-[150px] sm:max-w-[170px]"
+                className="group flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] rounded-2xl p-1 transition-transform duration-300 hover:-translate-y-1.5 snap-start w-[132px] sm:w-[155px] md:w-[170px]"
                 aria-label={`Explore ${destination.name} tour`}
               >
                 {/* Large Circular Image */}
@@ -83,12 +83,12 @@ export function Destinations() {
                 </div>
 
                 {/* Destination Name */}
-                <span className="mt-3 text-sm sm:text-base font-bold text-[#014D5B] group-hover:text-[#FF6B00] transition-colors text-center line-clamp-1">
+                <span className="mt-3 text-xs sm:text-sm font-bold text-[#014D5B] group-hover:text-[#FF6B00] transition-colors text-center line-clamp-2 leading-snug">
                   {destination.name}
                 </span>
 
                 {/* Starting Price Label */}
-                <span className="mt-0.5 text-[11px] font-semibold text-[#0A7C86] bg-[#F0F9FA] px-2.5 py-0.5 rounded-full border border-[#D7EDF4]">
+                <span className="mt-1 text-[11px] font-semibold text-[#0A7C86] bg-[#F0F9FA] px-2.5 py-0.5 rounded-full border border-[#D7EDF4] whitespace-nowrap">
                   From {destination.startingPrice}
                 </span>
               </Link>

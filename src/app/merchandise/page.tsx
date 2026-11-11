@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Sparkles,
   MessageCircle,
   ShoppingBag,
-  ShieldCheck,
   Truck,
   CheckCircle2,
-  ArrowRight,
 } from "lucide-react";
 import {
   MERCHANDISE_PRODUCTS,
@@ -99,7 +96,7 @@ export default function MerchandisePage() {
         className="w-full border-b border-[#E2ECEF] bg-white py-6"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 lg:gap-8">
             <div className="flex items-center gap-3 p-3 rounded-xl bg-[#F0F9FA]">
               <div className="size-10 rounded-full bg-[#014D5B] text-white flex items-center justify-center shrink-0">
                 <ShoppingBag className="size-5" />
@@ -216,7 +213,7 @@ export default function MerchandisePage() {
 
                   {/* Card Footer: Price & Buy Now */}
                   <div className="p-4 sm:p-5 pt-0">
-                    <div className="pt-3.5 border-t border-[#F0F6F8] flex items-center justify-between gap-3 mb-3">
+                    <div className="pt-3.5 border-t border-[#F0F6F8] flex flex-wrap items-baseline justify-between gap-2 mb-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wider text-[#4B6368]/70 leading-none">
                           Price

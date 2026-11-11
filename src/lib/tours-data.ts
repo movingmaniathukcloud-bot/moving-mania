@@ -524,7 +524,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "The quintessential Himalayan getaway to the Queen of the Hills. Catch the legendary early morning dawn illuminating Mount Kanchenjunga from Tiger Hill, explore historic monasteries, Himalayan mountaineering heritage, and aromatic tea estates. Conclude your mountain holiday winding past pine-forested Lepchajagat, Pashupati Market, and tranquil Mirik Lake.",
     image:
-      "https://images.unsplash.com/photo-1544634076-a90160ddf44e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 110,
     highlights: [
@@ -675,7 +675,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Immerse yourself in the Abode of Clouds on this spellbinding North East India adventure. Marvel at the dramatic cascades of Nohkalikai, Wei Sawdong, and Krangsuri, trek across mystical single living root bridges in Mawlynnong (Asia's cleanest village), glide over the transparent waters of Dawki River, gaze into the dizzying depths of Laitlum Canyon, and receive sacred blessings at Kamakhya Temple.",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
     rating: 4.9,
     reviewsCount: 153,
     highlights: [
@@ -1447,7 +1447,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Experience the breathtaking beauty of Meghalaya on this compact 4-day group journey. From sacred hill temples and tranquil Umiam Lake in Shillong, to the crystal-clear waters of Dawki River and the living root bridges of Asia's cleanest village Mawlynnong, before immersing in the majestic waterfalls and limestone caves of Cherrapunji.",
     image:
-      "https://images.unsplash.com/photo-1605649487212-47bdab064df8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 89,
     highlights: [
@@ -1961,7 +1961,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "A sacred pilgrimage uniting two of India's most venerated holy cities. Experience the ancient riverfront spirituality, evening Aarti, and Kashi Vishwanath corridors in Varanasi, followed by the newly consecrated Ram Janmabhoomi, Hanuman Garhi, Kanak Bhavan, and the serene evening waters of Saryu River and Ram Ki Paidi in Ayodhya.",
     image:
-      "https://images.unsplash.com/photo-1600100397608-f010f444f4ac?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
     rating: 4.9,
     reviewsCount: 145,
     highlights: [

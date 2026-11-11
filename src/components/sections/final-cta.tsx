@@ -4,6 +4,7 @@ import { PhoneCall, Plane } from "lucide-react";
 export function FinalCTA() {
   return (
     <section
+      id="planning"
       aria-label="Ready to Move CTA"
       className="relative w-full bg-[#014D5B] text-white py-16 sm:py-24 overflow-hidden"
     >
@@ -53,17 +54,17 @@ export function FinalCTA() {
         </p>
 
         {/* Action Buttons: Primary #FF6B00, Secondary transparent/light outline, rounded-full */}
-        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link
             href="#journeys"
-            className="inline-flex items-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-8 py-3.5 sm:px-9 sm:py-4 text-sm sm:text-base font-bold shadow-lg transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-6 py-3.5 sm:px-9 sm:py-4 text-sm sm:text-base font-bold shadow-lg transition-all hover:scale-105 active:scale-95"
           >
             <span>Explore Trips →</span>
           </Link>
 
           <a
             href="tel:+919876543210"
-            className="inline-flex items-center gap-2 rounded-full bg-transparent hover:bg-white/10 text-white border-2 border-white/40 hover:border-white px-8 py-3.5 sm:px-9 sm:py-4 text-sm sm:text-base font-bold transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-transparent hover:bg-white/10 text-white border-2 border-white/40 hover:border-white px-6 py-3.5 sm:px-9 sm:py-4 text-sm sm:text-base font-bold transition-all hover:scale-105 active:scale-95"
           >
             <PhoneCall className="size-4 text-[#B9E6EA]" />
             <span>Talk to Us</span>

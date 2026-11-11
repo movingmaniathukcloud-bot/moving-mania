@@ -11,7 +11,7 @@ export function TrendingDestinations() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Header with "View All →" */}
-        <div className="flex items-center justify-between gap-4 mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4 mb-6 sm:mb-8">
           <div>
             <div className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#FF6B00] mb-1">
               <Flame className="size-3.5" />
@@ -24,20 +24,20 @@ export function TrendingDestinations() {
 
           <Link
             href="#journeys"
-            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6B00] hover:text-[#014D5B] transition-colors whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF6B00] hover:text-[#014D5B] transition-colors whitespace-nowrap self-start sm:self-auto"
           >
             <span>View All ({TOURS.length}) →</span>
           </Link>
         </div>
 
         {/* Real Destination Cards from Centralized Inventory */}
-        <div className="overflow-x-auto pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div className="flex gap-5 sm:gap-6 min-w-max px-1">
+        <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pb-4 scrollbar-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden snap-x snap-mandatory">
+          <div className="flex gap-4 sm:gap-6 min-w-max px-1">
             {TOURS.map((item) => (
               <Link
                 key={item.slug}
                 href={`/tours/${item.slug}`}
-                className="group relative w-[260px] sm:w-[285px] lg:w-[290px] h-[320px] sm:h-[360px] rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 block"
+                className="group relative w-[255px] sm:w-[285px] lg:w-[290px] h-[320px] sm:h-[360px] rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start"
                 aria-label={`View ${item.name} tour package`}
               >
                 {/* Landscape-oriented cover image */}
@@ -46,7 +46,7 @@ export function TrendingDestinations() {
                   alt={item.name}
                   fill
                   sizes="(max-width: 768px) 260px, 300px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-108"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
 
                 {/* Dark image overlay */}
@@ -56,8 +56,8 @@ export function TrendingDestinations() {
                 />
 
                 {/* Top Badge */}
-                <div className="absolute top-4 left-4 z-10">
-                  <span className="rounded-full bg-white/95 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-[#014D5B] shadow-xs">
+                <div className="absolute top-4 left-4 right-4 z-10">
+                  <span className="inline-block max-w-full truncate rounded-full bg-white/95 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-[#014D5B] shadow-xs">
                     {item.badge}
                   </span>
                 </div>

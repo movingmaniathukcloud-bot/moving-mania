@@ -63,24 +63,32 @@ export function ClosingFooter() {
             </h3>
             <ul className="space-y-2 text-xs">
               {[
-                { label: "About Us", href: "#manifesto" },
-                { label: "Trips", href: "#journeys" },
-                { label: "Destinations", href: "#destinations" },
-                { label: "Blogs", href: "#stories" },
-                { label: "Contact Us", href: "tel:+919876543210" },
-                { label: "Privacy Policy", href: "#" },
-                { label: "Cancellation Policy", href: "#" },
-                { label: "Terms & Conditions", href: "#" },
+                { label: "About Us", href: "/#manifesto" },
+                { label: "Trips", href: "/#journeys" },
+                { label: "Destinations", href: "/#destinations" },
+                { label: "Blogs", href: "/#stories" },
+                { label: "Merchandise", href: "/merchandise" },
+                { label: "Privacy Policy", href: "/#faq" },
+                { label: "Cancellation Policy", href: "/#faq" },
+                { label: "Terms & Conditions", href: "/#faq" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-[#4B6368] hover:text-[#FF6B00] transition-colors"
+                    className="inline-block py-0.5 text-[#4B6368] hover:text-[#FF6B00] transition-colors"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="tel:+919876543210"
+                  className="inline-block py-0.5 text-[#4B6368] hover:text-[#FF6B00] transition-colors"
+                >
+                  Contact Us
+                </a>
+              </li>
             </ul>
           </div>
 

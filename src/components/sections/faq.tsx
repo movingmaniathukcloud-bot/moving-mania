@@ -100,16 +100,16 @@ export function FAQ() {
                   onClick={() => toggleItem(idx)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="flex w-full items-center justify-between p-5 sm:p-6 text-left text-sm sm:text-base font-bold text-[#014D5B] hover:text-[#FF6B00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
+                  className="flex w-full items-start sm:items-center justify-between p-4 sm:p-6 text-left text-sm sm:text-base font-bold text-[#014D5B] hover:text-[#FF6B00] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
                 >
-                  <div className="flex items-center gap-4 pr-4">
-                    <span className="text-xs sm:text-sm font-extrabold text-[#0A7C86]/70 tabular-nums">
+                  <div className="flex items-start sm:items-center gap-3 sm:gap-4 pr-3 sm:pr-4">
+                    <span className="text-xs sm:text-sm font-extrabold text-[#0A7C86]/70 tabular-nums pt-0.5 sm:pt-0">
                       {itemNumber}
                     </span>
                     <span>{faq.question}</span>
                   </div>
                   <ChevronDown
-                    className={`size-4 shrink-0 text-[#0A7C86] transition-transform duration-200 ${
+                    className={`size-4 shrink-0 mt-1 sm:mt-0 text-[#0A7C86] transition-transform duration-200 ${
                       isOpen ? "rotate-180 text-[#FF6B00]" : ""
                     }`}
                   />

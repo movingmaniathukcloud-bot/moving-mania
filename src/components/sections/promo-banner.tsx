@@ -58,7 +58,7 @@ export function PromoBanner() {
               </div>
 
               {/* Main Offer */}
-              <h2 className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-none mt-1">
+              <h2 className="text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-none mt-1">
                 <span className="text-[#FFC247] drop-shadow-sm">₹10,000 OFF</span>
               </h2>
 
@@ -71,7 +71,7 @@ export function PromoBanner() {
               <div className="mt-6 sm:mt-8">
                 <Link
                   href="#journeys"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold shadow-md transition-all hover:scale-105 active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-md transition-all hover:scale-105 active:scale-95"
                 >
                   <Sparkles className="size-4 text-[#FFC247]" />
                   <span>Explore Offers →</span>
