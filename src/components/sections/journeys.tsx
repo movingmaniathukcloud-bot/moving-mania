@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Sparkles, MapPin, Star } from "lucide-react";
+import { ArrowRight, Clock, Sparkles, MapPin, Star, UserCheck } from "lucide-react";
 import { TOURS } from "@/lib/tours-data";
 
 const CATEGORIES = [
@@ -150,15 +150,26 @@ export function Journeys() {
                     <p className="mt-1.5 text-xs text-[#4B6368] line-clamp-2 leading-relaxed">
                       {trip.shortDescription}
                     </p>
+
+                    {/* 24/7 Ground Coordinator feature */}
+                    <div className="mt-2.5 flex items-center">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#F0F9FA] px-2 py-0.5 text-[10px] font-bold text-[#0A7C86] border border-[#D7EDF4]">
+                        <UserCheck className="size-3 text-[#FF6B00] shrink-0" />
+                        <span>24/7 On-Ground Coordinator(not applicable for customised trips)</span>
+                      </span>
+                    </div>
                   </div>
 
                   {/* Pricing and CTA */}
-                  <div className="mt-4 pt-3.5 border-t border-[#F0F6F8]">
+                  <div className="mt-3.5 pt-3 border-t border-[#F0F6F8]">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="flex items-baseline gap-2">
+                        <div className="flex items-baseline gap-1.5 flex-wrap">
                           <span className="text-xl sm:text-2xl font-black text-[#014D5B]">
                             {trip.startingPrice}
+                          </span>
+                          <span className="text-[11px] font-bold text-[#0A7C86]">
+                            + 5% GST
                           </span>
                           <span className="text-xs text-[#4B6368]/60 line-through">
                             {trip.originalPrice}

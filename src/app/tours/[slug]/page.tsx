@@ -14,8 +14,8 @@ import {
   ArrowLeft,
   ChevronRight,
   AlertCircle,
-  Users,
   Compass,
+  UserCheck,
 } from "lucide-react";
 import { getAllTours, getTourBySlug } from "@/lib/tours-data";
 import { ClosingFooter } from "@/components/sections/closing-footer";
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${tour.name} (${tour.duration}) — Starting at ${tour.startingPrice}`,
+    title: `${tour.name} (${tour.duration}) — Starting at ${tour.startingPrice} + 5% GST`,
     description: tour.shortDescription,
     openGraph: {
       title: `${tour.name} (${tour.duration}) | Moving Mania`,
@@ -145,6 +145,11 @@ export default async function TourDetailPage({ params }: PageProps) {
                 {tour.duration}
               </span>
 
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-xs font-bold text-white border border-white/30">
+                <UserCheck className="size-3 text-[#FFC247]" />
+                24/7 On-Ground Coordinator(not applicable for customised trips)
+              </span>
+
               <span className="inline-flex items-center gap-1 rounded-full bg-black/40 backdrop-blur-md px-2.5 py-1 text-xs font-bold text-white">
                 <Star className="size-3 fill-[#FFC247] text-[#FFC247]" />
                 <span>{tour.rating}</span>
@@ -190,7 +195,8 @@ export default async function TourDetailPage({ params }: PageProps) {
                   Starting Price
                 </span>
                 <span className="text-sm sm:text-base font-extrabold text-[#FF6B00] mt-0.5 block">
-                  {tour.startingPrice}
+                  {tour.startingPrice}{" "}
+                  <span className="text-[11px] font-bold text-[#0A7C86]">+ 5% GST</span>
                 </span>
               </div>
               <div className="sm:px-4">
@@ -337,11 +343,11 @@ export default async function TourDetailPage({ params }: PageProps) {
 
                 <div className="flex items-start gap-3">
                   <div className="size-9 rounded-xl bg-[#F0F9FA] flex items-center justify-center text-[#0A7C86] shrink-0">
-                    <Users className="size-5" />
+                    <UserCheck className="size-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#014D5B]">Curated Small Squads</h4>
-                    <p className="text-[11px] text-[#4B6368] mt-0.5">Travel with like-minded explorers your vibe.</p>
+                    <h4 className="text-xs sm:text-sm font-bold text-[#014D5B]">24/7 On-Ground Coordinator(not applicable for customised trips)</h4>
+                    <p className="text-[11px] text-[#4B6368] mt-0.5">Dedicated leader with your squad from start to finish.</p>
                   </div>
                 </div>
 
@@ -372,9 +378,12 @@ export default async function TourDetailPage({ params }: PageProps) {
                   </span>
                 </div>
 
-                <div className="mt-2 flex items-baseline gap-2.5">
+                <div className="mt-2 flex items-baseline gap-2 flex-wrap">
                   <span className="text-3xl sm:text-4xl font-black text-[#014D5B]">
                     {tour.startingPrice}
+                  </span>
+                  <span className="text-xs sm:text-sm font-bold text-[#0A7C86]">
+                    + 5% GST
                   </span>
                   <span className="text-sm font-medium text-[#4B6368]/60 line-through">
                     {tour.originalPrice}
@@ -383,7 +392,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                 </div>
 
                 <p className="mt-1 text-[11px] text-[#0A7C86] font-medium">
-                  Triple/Quad sharing basis · Taxes included
+                  Triple/Quad sharing basis · 5% GST applicable
                 </p>
               </div>
 
@@ -403,7 +412,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="size-4 text-[#0A7C86] shrink-0" />
-                  <span>24/7 dedicated on-ground coordinator</span>
+                  <span>24/7 On-Ground Coordinator(not applicable for customised trips)</span>
                 </div>
               </div>
 

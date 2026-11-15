@@ -89,7 +89,7 @@ export function Destinations() {
 
                 {/* Starting Price Label */}
                 <span className="mt-1 text-[11px] font-semibold text-[#0A7C86] bg-[#F0F9FA] px-2.5 py-0.5 rounded-full border border-[#D7EDF4] whitespace-nowrap">
-                  From {destination.startingPrice}
+                  From {destination.startingPrice} + 5% GST
                 </span>
               </Link>
             ))}

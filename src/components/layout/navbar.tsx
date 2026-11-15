@@ -17,20 +17,36 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { TOURS } from "@/lib/tours-data";
-import { MERCHANDISE_PRODUCTS } from "@/lib/merchandise-data";
+import { MERCHANDISE_PRODUCTS, WHATSAPP_PHONE_NUMBER } from "@/lib/merchandise-data";
+
+const CUSTOMISED_TRIP_MESSAGE = `Hello Moving Mania! I am interested in planning a customised trip.
+
+I would like to discuss my preferred destination, travel dates, duration, budget and other requirements.
+
+Please help me plan my trip.`;
+
+const CUSTOMISED_TRIP_WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(
+  CUSTOMISED_TRIP_MESSAGE
+)}`;
 
 interface NavItem {
   label: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
   badge?: string;
+  isExternal?: boolean;
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "Upcoming Group Trips", href: "/#journeys", icon: Calendar },
   { label: "Deals", href: "/#journeys", icon: Flame, badge: "HOT" },
   { label: "Travel Styles", href: "/#travel-styles", icon: Compass },
-  { label: "Customised Trips", href: "/#planning", icon: SlidersHorizontal },
+  {
+    label: "Customised Trips",
+    href: CUSTOMISED_TRIP_WHATSAPP_URL,
+    icon: SlidersHorizontal,
+    isExternal: true,
+  },
   { label: "More About Us", href: "/#manifesto", icon: Info },
   { label: "Merchandise", href: "/merchandise", icon: ShoppingBag },
 ];
@@ -55,7 +71,7 @@ function getSearchResults(query: string): SearchResult[] {
     .slice(0, 5)
     .map((t) => ({
       title: t.name,
-      subtitle: `${t.durationBadge} · ${t.startingPrice}`,
+      subtitle: `${t.durationBadge} · ${t.startingPrice} + 5% GST`,
       href: `/tours/${t.slug}`,
       type: "Tour",
     }));
@@ -302,6 +318,8 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  target={item.isExternal ? "_blank" : undefined}
+                  rel={item.isExternal ? "noopener noreferrer" : undefined}
                   className={`group inline-flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-3 py-1.5 rounded-full text-[11px] lg:text-[13px] font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] ${
                     isActive
                       ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
@@ -393,6 +411,8 @@ export function Navbar() {
                 <Link
                   key={item.label}
                   href={item.href}
+                  target={item.isExternal ? "_blank" : undefined}
+                  rel={item.isExternal ? "noopener noreferrer" : undefined}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive
@@ -424,13 +444,15 @@ export function Navbar() {
               <span>Call Expert: +91 98765 43210</span>
             </a>
 
-            <Link
-              href="/#planning"
+            <a
+              href={CUSTOMISED_TRIP_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}
               className="w-full text-center rounded-full bg-[#014D5B] text-white py-2.5 text-xs font-semibold hover:bg-[#0A7C86] transition-colors"
             >
               Plan Custom Trip
-            </Link>
+            </a>
           </div>
         </div>
       )}
