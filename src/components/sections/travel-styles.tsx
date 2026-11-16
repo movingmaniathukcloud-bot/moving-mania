@@ -4,9 +4,9 @@ import { ArrowRight, Compass, Heart, Users, Sparkles } from "lucide-react";
 
 const TRAVEL_CATEGORIES = [
   {
-    title: "SOLO",
-    tagline: "Meet people. Make memories.",
-    description: "Break out of your comfort zone, find your tribe, and explore the wild with total freedom.",
+    title: "GROUP TOURS",
+    tagline: "Curated squads. Lifelong bonds.",
+    description: "Handcrafted group departures with like-minded explorers, verified stays, and on-ground coordinators.",
     image:
       "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=800&q=80",
     icon: Compass,
@@ -51,7 +51,7 @@ export function TravelStyles() {
           </div>
 
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#014D5B] leading-[1.15] sm:leading-[1.12]">
-            Solo, Couple or Friends —<br />
+            Couples, Friends or Groups —<br />
             <span className="text-[#FF6B00]">We Have Trips for All</span>
           </h2>
 

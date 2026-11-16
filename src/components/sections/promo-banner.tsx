@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Plane, Sparkles, Tag } from "lucide-react";
+import { Plane, Sparkles } from "lucide-react";
 
 export function PromoBanner() {
   return (
     <section
-      aria-label="Promotional Early Bird Offer"
+      aria-label="Birthday Special Offer"
       className="w-full bg-white py-8 sm:py-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -51,20 +51,20 @@ export function PromoBanner() {
           <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-center p-6 sm:p-10 lg:p-14">
             {/* Left Content (7 cols) */}
             <div className="lg:col-span-7 flex flex-col items-start">
-              {/* Early Bird Pill */}
+              {/* Birthday Special Pill */}
               <div className="inline-flex items-center gap-2 rounded-full bg-[#FFF7E6] px-4 py-1.5 text-xs font-black uppercase tracking-wider text-[#014D5B] shadow-xs mb-3">
-                <Tag className="size-3.5 text-[#FF6B00]" />
-                <span>EARLY BIRD OFFER</span>
+                <Sparkles className="size-3.5 text-[#FF6B00]" />
+                <span>LIMITED TIME CELEBRATION</span>
               </div>
 
-              {/* Main Offer */}
-              <h2 className="text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-none mt-1">
-                <span className="text-[#FFC247] drop-shadow-sm">₹10,000 OFF</span>
+              {/* Main Offer Heading */}
+              <h2 className="text-3xl min-[380px]:text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mt-1">
+                Birthday Special Offer 🎂
               </h2>
 
               {/* Supporting Text */}
-              <p className="mt-4 text-sm sm:text-base md:text-lg text-white/90 max-w-lg leading-relaxed font-medium">
-                Book your next adventure before the best dates are gone.
+              <p className="mt-4 text-sm sm:text-base md:text-lg text-white/95 max-w-lg leading-relaxed font-medium">
+                Celebrate with a getaway! Enjoy exclusive birthday-special prices on our upcoming group trips.
               </p>
 
               {/* CTA Button */}
@@ -74,7 +74,7 @@ export function PromoBanner() {
                   className="inline-flex items-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-6 py-3 sm:px-8 sm:py-4 text-sm sm:text-base font-bold shadow-md transition-all hover:scale-105 active:scale-95"
                 >
                   <Sparkles className="size-4 text-[#FFC247]" />
-                  <span>Explore Offers →</span>
+                  <span>Explore Birthday Trips →</span>
                 </Link>
               </div>
             </div>

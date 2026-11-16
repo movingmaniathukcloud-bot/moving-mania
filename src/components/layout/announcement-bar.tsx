@@ -8,10 +8,10 @@ const ANNOUNCEMENTS = [
   "New Adventures Await — Explore More with Moving Mania",
   "Plan your next getaway — Explore India's best destinations",
   "Group trips are filling fast — Reserve your seat today",
-  "Early Bird Offer — Save more when you book in advance",
+  "Birthday Special Offer — Exclusive prices on upcoming group trips 🎂",
   "Travel more, worry less — Explore our latest trips",
   "Weekend escapes are here — Find your perfect getaway",
-  "Solo, Couple or Friends — We have a trip for every vibe",
+  "Couple, Friends or Group — We have a trip for every vibe",
 ];
 
 export function AnnouncementBar() {

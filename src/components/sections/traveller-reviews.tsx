@@ -12,7 +12,7 @@ const REVIEWS = [
   {
     name: "Disha",
     destination: "Rajasthan Heritage",
-    text: "As a solo female traveller, safety was my priority. The desert camp night in Jaisalmer and palace tours were completely comfortable and looked after.",
+    text: "Travelling with Moving Mania, safety was our top priority. The desert camp night in Jaisalmer and palace tours were completely comfortable and looked after.",
     avatar:
       "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
   },

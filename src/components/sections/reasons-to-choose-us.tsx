@@ -11,7 +11,7 @@ import {
 const REASONS = [
   {
     icon: ShieldCheck,
-    title: "Solo is safe.",
+    title: "Safety comes first.",
     description:
       "Travel confidently with verified stays, reliable transport and certified captains.",
     iconColor: "text-[#014D5B]",

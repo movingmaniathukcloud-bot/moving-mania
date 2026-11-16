@@ -2034,3 +2034,177 @@ export function getAllTours(): TourPackage[] {
 export function getTourBySlug(slug: string): TourPackage | undefined {
   return TOURS.find((tour) => tour.slug === slug);
 }
+
+export interface BirthdayOffer {
+  originalPrice: string;
+  birthdayPrice: string;
+}
+
+export const BIRTHDAY_OFFERS: Record<string, BirthdayOffer> = {
+  "kashmir-5n-6d": { originalPrice: "₹13,999", birthdayPrice: "₹8,890" },
+  "shimla-manali-kasol-5n-6d": { originalPrice: "₹14,990", birthdayPrice: "₹8,890" },
+  "east-sikkim-gangtok-4d": { originalPrice: "₹8,990", birthdayPrice: "₹6,490" },
+};
+
+export interface ConfirmedDeparture {
+  id: string;
+  tourSlug: string;
+  tripName: string;
+  destination: string;
+  location: string;
+  duration: string;
+  durationBadge: string;
+  dates: string;
+  shortDates: string;
+  month: "January" | "February" | "March";
+  year: number;
+  originalPrice: string;
+  birthdayPrice: string;
+  image: string;
+  badge: string;
+  shortDescription: string;
+  rating: number;
+}
+
+export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
+  // January
+  {
+    id: "shimla-jan-24",
+    tourSlug: "shimla-manali-kasol-5n-6d",
+    tripName: "Shimla – Kullu – Manali – Kasol",
+    destination: "Himachal",
+    location: "Shimla, Kullu, Manali, Kasol & Manikaran",
+    duration: "5 Nights / 6 Days",
+    durationBadge: "5N / 6D",
+    dates: "24th–29th January 2027",
+    shortDates: "24th–29th Jan 2027",
+    month: "January",
+    year: 2027,
+    originalPrice: "₹14,990",
+    birthdayPrice: "₹8,890",
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Experience snow-clad pine ridges, Solang Valley, hot sulphur springs of Manikaran, and vibrant cafes of Old Manali & Kasol.",
+    rating: 4.9,
+  },
+  // February
+  {
+    id: "sikkim-feb-05",
+    tourSlug: "east-sikkim-gangtok-4d",
+    tripName: "East Sikkim with Gangtok",
+    destination: "Sikkim",
+    location: "Gangtok, Tsomgo Lake, Baba Mandir & MG Marg",
+    duration: "3 Nights / 4 Days",
+    durationBadge: "3N / 4D",
+    dates: "5th–8th February 2027",
+    shortDates: "5th–8th Feb 2027",
+    month: "February",
+    year: 2027,
+    originalPrice: "₹8,990",
+    birthdayPrice: "₹6,490",
+    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Explore glacial Tsomgo Lake, sacred Baba Mandir shrine at 13,123 ft, and the scenic Himalayan charm of Gangtok.",
+    rating: 4.8,
+  },
+  {
+    id: "kashmir-feb-14",
+    tourSlug: "kashmir-5n-6d",
+    tripName: "Kashmir",
+    destination: "Kashmir",
+    location: "Pahalgam, Srinagar, Sonmarg & Gulmarg",
+    duration: "5 Nights / 6 Days",
+    durationBadge: "5N / 6D",
+    dates: "14th–19th February 2027",
+    shortDates: "14th–19th Feb 2027",
+    month: "February",
+    year: 2027,
+    originalPrice: "₹13,999",
+    birthdayPrice: "₹8,890",
+    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Immerse in winter paradise across Srinagar Dal Lake shikara rides, snowfields of Gulmarg, and scenic pine valleys of Pahalgam.",
+    rating: 4.9,
+  },
+  {
+    id: "shimla-feb-26",
+    tourSlug: "shimla-manali-kasol-5n-6d",
+    tripName: "Shimla – Kullu – Manali – Kasol",
+    destination: "Himachal",
+    location: "Shimla, Kullu, Manali, Kasol & Manikaran",
+    duration: "5 Nights / 6 Days",
+    durationBadge: "5N / 6D",
+    dates: "26th February–3rd March 2027",
+    shortDates: "26th Feb–3rd Mar 2027",
+    month: "February",
+    year: 2027,
+    originalPrice: "₹14,990",
+    birthdayPrice: "₹8,890",
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Experience snow-clad pine ridges, Solang Valley, hot sulphur springs of Manikaran, and vibrant cafes of Old Manali & Kasol.",
+    rating: 4.9,
+  },
+  // March
+  {
+    id: "shimla-mar-13",
+    tourSlug: "shimla-manali-kasol-5n-6d",
+    tripName: "Shimla – Kullu – Manali – Kasol",
+    destination: "Himachal",
+    location: "Shimla, Kullu, Manali, Kasol & Manikaran",
+    duration: "5 Nights / 6 Days",
+    durationBadge: "5N / 6D",
+    dates: "13th–18th March 2027",
+    shortDates: "13th–18th Mar 2027",
+    month: "March",
+    year: 2027,
+    originalPrice: "₹14,990",
+    birthdayPrice: "₹8,890",
+    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Experience snow-clad pine ridges, Solang Valley, hot sulphur springs of Manikaran, and vibrant cafes of Old Manali & Kasol.",
+    rating: 4.9,
+  },
+  {
+    id: "sikkim-mar-20",
+    tourSlug: "east-sikkim-gangtok-4d",
+    tripName: "East Sikkim with Gangtok",
+    destination: "Sikkim",
+    location: "Gangtok, Tsomgo Lake, Baba Mandir & MG Marg",
+    duration: "3 Nights / 4 Days",
+    durationBadge: "3N / 4D",
+    dates: "20th–23rd March 2027",
+    shortDates: "20th–23rd Mar 2027",
+    month: "March",
+    year: 2027,
+    originalPrice: "₹8,990",
+    birthdayPrice: "₹6,490",
+    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Explore glacial Tsomgo Lake, sacred Baba Mandir shrine at 13,123 ft, and the scenic Himalayan charm of Gangtok.",
+    rating: 4.8,
+  },
+  {
+    id: "kashmir-mar-28",
+    tourSlug: "kashmir-5n-6d",
+    tripName: "Kashmir Tulip Festival",
+    destination: "Kashmir",
+    location: "Srinagar, Asia's Largest Tulip Garden, Gulmarg & Pahalgam",
+    duration: "5 Nights / 6 Days",
+    durationBadge: "5N / 6D",
+    dates: "28th March–2nd April 2027",
+    shortDates: "28th Mar–2nd Apr 2027",
+    month: "March",
+    year: 2027,
+    originalPrice: "₹13,999",
+    birthdayPrice: "₹8,890",
+    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80",
+    badge: "🎂 Birthday Special Offer",
+    shortDescription: "Witness millions of blooming tulips at the foothills of Zabarwan range alongside Srinagar, Gulmarg, and Pahalgam.",
+    rating: 4.9,
+  },
+];
+
+export function getDeparturesForTour(slug: string): ConfirmedDeparture[] {
+  return UPCOMING_DEPARTURES.filter((d) => d.tourSlug === slug);
+}

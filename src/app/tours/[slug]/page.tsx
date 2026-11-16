@@ -16,8 +16,14 @@ import {
   AlertCircle,
   Compass,
   UserCheck,
+  Calendar,
 } from "lucide-react";
-import { getAllTours, getTourBySlug } from "@/lib/tours-data";
+import {
+  getAllTours,
+  getTourBySlug,
+  BIRTHDAY_OFFERS,
+  getDeparturesForTour,
+} from "@/lib/tours-data";
 import { ClosingFooter } from "@/components/sections/closing-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
@@ -74,8 +80,22 @@ export default async function TourDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const birthdayOffer = BIRTHDAY_OFFERS[tour.slug];
+  const tourDepartures = getDeparturesForTour(tour.slug);
+
+  const displayPrice = birthdayOffer
+    ? birthdayOffer.birthdayPrice
+    : tour.startingPrice;
+
+  const datesText =
+    tourDepartures.length > 0
+      ? tourDepartures.map((d) => d.dates).join(", ")
+      : "";
+
   const encodedWhatsAppMsg = encodeURIComponent(
-    `Hi Moving Mania! I'm interested in booking the ${tour.name} tour (${tour.duration}) starting at ${tour.startingPrice}. Please share available dates and itinerary details.`
+    birthdayOffer
+      ? `Hi Moving Mania! I'm interested in booking the ${tour.name} group tour (${tour.duration}) under the Birthday Special Offer at ${birthdayOffer.birthdayPrice} + 5% GST. Preferred departures: ${datesText}. Please share available batch slots and details.`
+      : `Hi Moving Mania! I'm interested in booking the ${tour.name} tour (${tour.duration}) starting at ${tour.startingPrice} + 5% GST. Please share available dates and itinerary details.`
   );
 
   return (
@@ -135,10 +155,12 @@ export default async function TourDetailPage({ params }: PageProps) {
           <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 flex flex-col justify-end">
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6B00] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
-                <Sparkles className="size-3" />
-                {tour.badge}
-              </span>
+              {birthdayOffer && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#FF6B00] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-sm">
+                  <Sparkles className="size-3 text-[#FFC247]" />
+                  🎂 Birthday Special Offer
+                </span>
+              )}
 
               <span className="inline-flex items-center gap-1 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 text-xs font-bold text-white border border-white/30">
                 <Clock className="size-3 text-[#FFC247]" />
@@ -192,19 +214,31 @@ export default async function TourDetailPage({ params }: PageProps) {
               </div>
               <div className="sm:px-4">
                 <span className="text-[11px] font-semibold text-[#4B6368] uppercase tracking-wider block">
-                  Starting Price
+                  {birthdayOffer ? "Birthday Special" : "Starting Price"}
                 </span>
-                <span className="text-sm sm:text-base font-extrabold text-[#FF6B00] mt-0.5 block">
-                  {tour.startingPrice}{" "}
-                  <span className="text-[11px] font-bold text-[#0A7C86]">+ 5% GST</span>
-                </span>
+                {birthdayOffer ? (
+                  <div className="mt-0.5">
+                    <span className="text-xs text-[#4B6368]/60 line-through block">
+                      {birthdayOffer.originalPrice}
+                    </span>
+                    <span className="text-sm sm:text-base font-extrabold text-[#014D5B] block">
+                      {birthdayOffer.birthdayPrice}{" "}
+                      <span className="text-[11px] font-bold text-[#0A7C86]">+ 5% GST</span>
+                    </span>
+                  </div>
+                ) : (
+                  <span className="text-sm sm:text-base font-extrabold text-[#FF6B00] mt-0.5 block">
+                    {tour.startingPrice}{" "}
+                    <span className="text-[11px] font-bold text-[#0A7C86]">+ 5% GST</span>
+                  </span>
+                )}
               </div>
               <div className="sm:px-4">
                 <span className="text-[11px] font-semibold text-[#4B6368] uppercase tracking-wider block">
                   Group Type
                 </span>
                 <span className="text-sm sm:text-base font-extrabold text-[#014D5B] mt-0.5 block">
-                  Solo / Squad / Couple
+                  Squad / Couple / Friends
                 </span>
               </div>
               <div className="sm:pl-4">
@@ -216,6 +250,61 @@ export default async function TourDetailPage({ params }: PageProps) {
                 </span>
               </div>
             </div>
+
+            {/* Confirmed Upcoming Departures Section */}
+            {tourDepartures.length > 0 && (
+              <section
+                aria-labelledby="departures-heading"
+                className="rounded-2xl bg-[#FFF7E6] border-2 border-[#FFC247]/50 p-5 sm:p-6 shadow-xs"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="size-5 text-[#FF6B00]" />
+                    <h2
+                      id="departures-heading"
+                      className="text-base sm:text-lg font-black text-[#014D5B]"
+                    >
+                      Confirmed Upcoming Departures ({tourDepartures.length})
+                    </h2>
+                  </div>
+                  <span className="rounded-full bg-[#FF6B00] text-white px-2.5 py-0.5 text-xs font-bold shadow-xs">
+                    🎂 Birthday Special Offer
+                  </span>
+                </div>
+                <p className="text-xs text-[#4B6368] mb-3 leading-relaxed">
+                  Celebrate with our Birthday Special Offer! Choose your preferred fixed departure batch with 24/7 on-ground coordinator:
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {tourDepartures.map((dep) => (
+                    <div
+                      key={dep.id}
+                      className="flex flex-col justify-between p-3.5 rounded-xl bg-white border border-[#FFC247]/40 shadow-xs"
+                    >
+                      <div>
+                        <div className="flex items-center gap-1.5 text-xs font-black text-[#014D5B]">
+                          <Calendar className="size-3.5 text-[#FF6B00] shrink-0" />
+                          <span>{dep.dates}</span>
+                        </div>
+                        {dep.tripName !== tour.name && (
+                          <span className="mt-1 text-[11px] font-bold text-[#FF6B00] block">
+                            {dep.tripName}
+                          </span>
+                        )}
+                      </div>
+                      <div className="mt-2.5 pt-2 border-t border-[#F0F6F8] flex items-baseline justify-between">
+                        <span className="text-xs text-[#4B6368]/60 line-through">
+                          {dep.originalPrice}
+                        </span>
+                        <span className="text-xs font-black text-[#014D5B]">
+                          {dep.birthdayPrice}{" "}
+                          <span className="text-[10px] font-bold text-[#0A7C86]">+ 5% GST</span>
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* About This Tour */}
             <section aria-labelledby="about-heading" className="bg-white rounded-2xl p-6 sm:p-8 border border-[#E2ECEF] shadow-xs">
@@ -369,31 +458,58 @@ export default async function TourDetailPage({ params }: PageProps) {
             <div className="rounded-[24px] bg-white border-2 border-[#D7EDF4] p-6 sm:p-7 shadow-lg">
               {/* Price Block */}
               <div className="pb-5 border-b border-[#E2ECEF]">
-                <div className="flex items-baseline justify-between">
+                <div className="flex items-baseline justify-between mb-1">
                   <span className="text-xs font-semibold uppercase tracking-wider text-[#4B6368]">
-                    Starting From
+                    {birthdayOffer ? "Birthday Special Price" : "Starting From"}
                   </span>
                   <span className="rounded-full bg-[#FFF2E6] px-2.5 py-0.5 text-xs font-extrabold text-[#FF6B00] border border-[#FF6B00]/25">
-                    {tour.discount}
+                    {birthdayOffer ? "🎂 Special Deal" : tour.discount}
                   </span>
                 </div>
 
-                <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+                {birthdayOffer && (
+                  <div className="mt-1 flex items-baseline gap-2">
+                    <span className="text-sm font-semibold text-[#4B6368]/60 line-through">
+                      {birthdayOffer.originalPrice}
+                    </span>
+                    <span className="text-xs text-[#4B6368]/70">Regular Price</span>
+                  </div>
+                )}
+
+                <div className="mt-1 flex items-baseline gap-2 flex-wrap">
                   <span className="text-3xl sm:text-4xl font-black text-[#014D5B]">
-                    {tour.startingPrice}
+                    {displayPrice}
                   </span>
                   <span className="text-xs sm:text-sm font-bold text-[#0A7C86]">
                     + 5% GST
                   </span>
-                  <span className="text-sm font-medium text-[#4B6368]/60 line-through">
-                    {tour.originalPrice}
-                  </span>
+                  {!birthdayOffer && (
+                    <span className="text-sm font-medium text-[#4B6368]/60 line-through">
+                      {tour.originalPrice}
+                    </span>
+                  )}
                   <span className="text-xs text-[#4B6368]">/ person</span>
                 </div>
 
                 <p className="mt-1 text-[11px] text-[#0A7C86] font-medium">
                   Triple/Quad sharing basis · 5% GST applicable
                 </p>
+
+                {tourDepartures.length > 0 && (
+                  <div className="mt-3.5 pt-3 border-t border-[#F0F6F8]">
+                    <span className="text-[11px] font-bold text-[#014D5B] block mb-1.5 uppercase tracking-wider">
+                      Confirmed Departures:
+                    </span>
+                    <ul className="space-y-1">
+                      {tourDepartures.map((d) => (
+                        <li key={d.id} className="text-xs font-medium text-[#4B6368] flex items-center gap-1.5">
+                          <span className="size-1.5 rounded-full bg-[#FF6B00] shrink-0" />
+                          <span className="font-semibold text-[#014D5B]">{d.dates}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
 
               {/* Quick Checklist */}

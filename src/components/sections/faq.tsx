@@ -17,12 +17,12 @@ const FAQS: FAQItem[] = [
   {
     question: "Who can join Moving Mania trips?",
     answer:
-      "Anyone with a passion for travel and community! Our trips welcome solo travellers, couples, friend groups, and curious explorers looking for genuine connections.",
+      "Anyone with a passion for travel and community! Our trips welcome couples, friend groups, and curious explorers looking for genuine connections.",
   },
   {
-    question: "Can solo travellers join group trips?",
+    question: "Can we join as a couple or group of friends?",
     answer:
-      "Absolutely! In fact, over 60% of our community joins as solo travellers. You will be matched with like-minded room partners of the same gender and leave with lifelong friends.",
+      "Absolutely! Our group departures are specially curated for couples, squads, and friend circles. You will share memorable experiences with like-minded travellers and leave with lifelong friends.",
   },
   {
     question: "What is the group size?",
