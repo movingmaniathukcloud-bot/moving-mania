@@ -92,7 +92,7 @@ export function Hero() {
               </Link>
 
               <Link
-                href="#planning"
+                href="/custom-trip"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 px-6 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-bold tracking-wide transition-all hover:scale-105 active:scale-95 shadow-sm"
               >
                 <span>PLAN YOUR TRIP</span>

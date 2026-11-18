@@ -66,6 +66,7 @@ export function ClosingFooter() {
                 { label: "About Us", href: "/#manifesto" },
                 { label: "Trips", href: "/#journeys" },
                 { label: "Destinations", href: "/#destinations" },
+                { label: "Customised Trips", href: "/custom-trip" },
                 { label: "Blogs", href: "/#stories" },
                 { label: "Merchandise", href: "/merchandise" },
                 { label: "Privacy Policy", href: "/#faq" },

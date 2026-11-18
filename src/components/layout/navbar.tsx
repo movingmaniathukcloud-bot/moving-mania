@@ -17,17 +17,7 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { TOURS } from "@/lib/tours-data";
-import { MERCHANDISE_PRODUCTS, WHATSAPP_PHONE_NUMBER } from "@/lib/merchandise-data";
-
-const CUSTOMISED_TRIP_MESSAGE = `Hello Moving Mania! I am interested in planning a customised trip.
-
-I would like to discuss my preferred destination, travel dates, duration, budget and other requirements.
-
-Please help me plan my trip.`;
-
-const CUSTOMISED_TRIP_WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(
-  CUSTOMISED_TRIP_MESSAGE
-)}`;
+import { MERCHANDISE_PRODUCTS } from "@/lib/merchandise-data";
 
 interface NavItem {
   label: string;
@@ -43,9 +33,8 @@ const NAV_ITEMS: readonly NavItem[] = [
   { label: "Travel Styles", href: "/#travel-styles", icon: Compass },
   {
     label: "Customised Trips",
-    href: CUSTOMISED_TRIP_WHATSAPP_URL,
+    href: "/custom-trip",
     icon: SlidersHorizontal,
-    isExternal: true,
   },
   { label: "More About Us", href: "/#manifesto", icon: Info },
   { label: "Merchandise", href: "/merchandise", icon: ShoppingBag },
@@ -55,12 +44,26 @@ interface SearchResult {
   title: string;
   subtitle: string;
   href: string;
-  type: "Tour" | "Merch";
+  type: "Tour" | "Merch" | "Planner";
 }
 
 function getSearchResults(query: string): SearchResult[] {
   const q = query.trim().toLowerCase();
   if (!q) return [];
+
+  const plannerMatches: SearchResult[] =
+    "custom trip planner dream trip customise customize".includes(q) ||
+    q.includes("custom") ||
+    q.includes("plan")
+      ? [
+          {
+            title: "Custom Trip Planner",
+            subtitle: "Plan your personalized dream journey",
+            href: "/custom-trip",
+            type: "Planner",
+          },
+        ]
+      : [];
 
   const tourMatches: SearchResult[] = TOURS.filter(
     (t) =>
@@ -89,7 +92,7 @@ function getSearchResults(query: string): SearchResult[] {
       type: "Merch",
     }));
 
-  return [...tourMatches, ...merchMatches].slice(0, 6);
+  return [...plannerMatches, ...tourMatches, ...merchMatches].slice(0, 6);
 }
 
 export function Navbar() {
@@ -313,7 +316,9 @@ export function Navbar() {
             className="flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-x-0.5 lg:gap-x-1 gap-y-1 py-2"
           >
             {NAV_ITEMS.map((item) => {
-              const isActive = item.href === "/merchandise" && pathname === "/merchandise";
+              const isActive =
+                (item.href === "/merchandise" && pathname === "/merchandise") ||
+                (item.href === "/custom-trip" && pathname === "/custom-trip");
               return (
                 <Link
                   key={item.label}
@@ -406,7 +411,9 @@ export function Navbar() {
               Explore Journeys
             </span>
             {NAV_ITEMS.map((item) => {
-              const isActive = item.href === "/merchandise" && pathname === "/merchandise";
+              const isActive =
+                (item.href === "/merchandise" && pathname === "/merchandise") ||
+                (item.href === "/custom-trip" && pathname === "/custom-trip");
               return (
                 <Link
                   key={item.label}
@@ -444,15 +451,13 @@ export function Navbar() {
               <span>Call Expert: +91 98765 43210</span>
             </a>
 
-            <a
-              href={CUSTOMISED_TRIP_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/custom-trip"
               onClick={() => setIsMobileMenuOpen(false)}
               className="w-full text-center rounded-full bg-[#014D5B] text-white py-2.5 text-xs font-semibold hover:bg-[#0A7C86] transition-colors"
             >
               Plan Custom Trip
-            </a>
+            </Link>
           </div>
         </div>
       )}
