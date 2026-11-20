@@ -62,7 +62,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Discover why Mughal emperors called Kashmir paradise on earth. Traverse the pine forests and roaring rivers of Betaab Valley and Aru Valley in Pahalgam, walk across the golden meadows of Sonmarg, take the world's second-highest cable car Gondola in snow-capped Gulmarg, stroll through historic Shalimar and Nishat Mughal Gardens, and drift away on a dreamy Dal Lake Shikara ride.",
     image:
-      "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80",
+      "https://jumpshare.com/share/DyO6aabsGhMbf7YgFD3B",
     rating: 4.9,
     reviewsCount: 210,
     highlights: [
@@ -168,7 +168,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "The quintessential Himachal backpacker and squad getaway. Stroll the historic colonial Ridge and Mall Road in Shimla, experience the hippie cafe culture, Parvati River vibes, and Manikaran hot springs in Kasol, and plunge into adrenaline adventures in Manali with Solang Valley, Atal Tunnel to Sissu, and ancient Himalayan wooden temples.",
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "https://jumpshare.com/share/qnDnQUO2NElxvRgrsN6k",
     rating: 4.9,
     reviewsCount: 184,
     highlights: [
