@@ -61,8 +61,7 @@ export const TOURS: TourPackage[] = [
       "A Kashmir journey covering Pahalgam, Srinagar, Sonmarg and Gulmarg with valleys, gardens and a Shikara ride.",
     longDescription:
       "Discover why Mughal emperors called Kashmir paradise on earth. Traverse the pine forests and roaring rivers of Betaab Valley and Aru Valley in Pahalgam, walk across the golden meadows of Sonmarg, take the world's second-highest cable car Gondola in snow-capped Gulmarg, stroll through historic Shalimar and Nishat Mughal Gardens, and drift away on a dreamy Dal Lake Shikara ride.",
-    image:
-      "https://jumpshare.com/share/DyO6aabsGhMbf7YgFD3B",
+    image: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/20261106_155715.jpg",
     rating: 4.9,
     reviewsCount: 210,
     highlights: [
@@ -167,8 +166,7 @@ export const TOURS: TourPackage[] = [
       "A Himachal adventure covering Shimla, Kasol and Manali with mountain sightseeing and outdoor experiences.",
     longDescription:
       "The quintessential Himachal backpacker and squad getaway. Stroll the historic colonial Ridge and Mall Road in Shimla, experience the hippie cafe culture, Parvati River vibes, and Manikaran hot springs in Kasol, and plunge into adrenaline adventures in Manali with Solang Valley, Atal Tunnel to Sissu, and ancient Himalayan wooden temples.",
-    image:
-      "https://jumpshare.com/share/qnDnQUO2NElxvRgrsN6k",
+    image: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/20260130_120434_IMG_8638.JPG",
     rating: 4.9,
     reviewsCount: 184,
     highlights: [
@@ -2082,7 +2080,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹14,990",
     birthdayPrice: "₹8,890",
-    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/tours/manali.jpg",
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Experience snow-clad pine ridges, Solang Valley, hot sulphur springs of Manikaran, and vibrant cafes of Old Manali & Kasol.",
     rating: 4.9,
@@ -2121,7 +2119,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹13,999",
     birthdayPrice: "₹8,890",
-    image: "https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/tours/kashmir.jpg",
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Immerse in winter paradise across Srinagar Dal Lake shikara rides, snowfields of Gulmarg, and scenic pine valleys of Pahalgam.",
     rating: 4.9,
@@ -2140,7 +2138,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹14,990",
     birthdayPrice: "₹8,890",
-    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/tours/manali.jpg",
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Experience snow-clad pine ridges, Solang Valley, hot sulphur springs of Manikaran, and vibrant cafes of Old Manali & Kasol.",
     rating: 4.9,
@@ -2160,7 +2158,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹14,990",
     birthdayPrice: "₹8,890",
-    image: "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/tours/manali.jpg",
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Experience snow-clad pine ridges, Solang Valley, hot sulphur springs of Manikaran, and vibrant cafes of Old Manali & Kasol.",
     rating: 4.9,
