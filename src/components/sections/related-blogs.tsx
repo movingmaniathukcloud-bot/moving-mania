@@ -30,7 +30,7 @@ const BLOGS = [
     readTime: "6 min read",
     href: "/tours/adi-kailash-om-parvat-panchachulli-7d",
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1608497582272-627e105265ab?auto=format&fit=crop&w=800&q=80",
     category: "Sacred Expedition",
   },
   {

@@ -527,7 +527,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "The quintessential Himalayan getaway to the Queen of the Hills. Catch the legendary early morning dawn illuminating Mount Kanchenjunga from Tiger Hill, explore historic monasteries, Himalayan mountaineering heritage, and aromatic tea estates. Conclude your mountain holiday winding past pine-forested Lepchajagat, Pashupati Market, and tranquil Mirik Lake.",
     image:
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1671711847762-b8308b444a42?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 110,
     highlights: [
@@ -602,7 +602,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Escape to the lush subtropical foothills of the Eastern Himalayas in the Dooars. Wind through endless emerald tea gardens and dense forest reserves, walk the iconic Suntalekhola suspension bridge over mountain streams, relax by the boulder-strewn banks of Murti River and Rocky Island, and visit the serene riverside border hamlets of Jhalong and Bindu overlooking Bhutan.",
     image:
-      "https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1668007598566-5166fa2073a5?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 94,
     highlights: [
@@ -1250,7 +1250,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "A complete Uttarakhand journey encompassing the spiritual heartlands of Haridwar and Rishikesh with the charming Himalayan hill retreat of Mussoorie. Witness celestial Ganga Aartis, cross the sacred Ram and Laxman Jhulas, explore Beatles Ashram and Dehradun's Robber's Cave, and soak in cascading mountain views at Kempty Falls and Dalai Hills.",
     image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1598609970679-53239f2ede82?auto=format&fit=crop&w=1200&q=80",
     rating: 4.9,
     reviewsCount: 134,
     highlights: [
@@ -1340,7 +1340,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "A once-in-a-lifetime high altitude pilgrimage to the deeply sacred frontiers of the Kumaon Himalayas. Pay homage at Kainchi Dham, gaze in awe at the natural snow-formation of 'Om' on Om Parvat, perform parikrama near sacred Adi Kailash, soak in spiritual peace at Narayan Swami Ashram, and witness the towering majesty of the five peaks of Panchachulli at Duktu Zero Point.",
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1608497582272-627e105265ab?auto=format&fit=crop&w=1200&q=80",
     rating: 5.0,
     reviewsCount: 76,
     highlights: [
@@ -1450,7 +1450,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Experience the breathtaking beauty of Meghalaya on this compact 4-day group journey. From sacred hill temples and tranquil Umiam Lake in Shillong, to the crystal-clear waters of Dawki River and the living root bridges of Asia's cleanest village Mawlynnong, before immersing in the majestic waterfalls and limestone caves of Cherrapunji.",
     image:
-      "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1521437620269-f477f5437820?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 89,
     highlights: [
@@ -1533,7 +1533,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Journey deep into the heart of the Kumaon Himalayas on this 7-day mountain circuit. Experience the serene emerald lakes and colonial charm of Nainital, seek spiritual serenity at Kainchi Dham, gaze upon panoramic Himalayan peaks from Kausani, explore the rugged high-altitude beauty and waterfalls of Munsiyari, and venture into the mystical subterranean caves of Patal Bhuvaneshwar.",
     image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1634455211118-2b06099fb328?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 104,
     highlights: [
@@ -1774,7 +1774,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Traverse the enchanting valleys of Kinnaur on this breathtaking Himachal expedition. From the pine-scented heights of Narkanda and Hatu Peak to the sacred apple orchards of Kalpa with close-up views of the Kinner Kailash range. Explore Chitkul—the last inhabited village near the Indo-Tibetan border in the Baspa Valley, visit centuries-old Bhimakali Temple in Sarahan, and conclude amidst the colonial nostalgia of Shimla.",
     image:
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1713978551196-d8e9e9ad7a1a?auto=format&fit=crop&w=1200&q=80",
     rating: 4.8,
     reviewsCount: 92,
     highlights: [
@@ -1883,7 +1883,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Embark on the iconic Singalila ridge journey to the highest peak in West Bengal. Experience unforgettable panoramic views of the famous Sleeping Buddha formation and four of the world's five highest peaks (Everest, Kanchenjunga, Lhotse, and Makalu). Ride vintage Land Rovers along rugged mountain border tracks through Tungling, Sandakphu, and Phalut.",
     image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1584884789762-7fbb0ecf67c2?auto=format&fit=crop&w=1200&q=80",
     rating: 4.9,
     reviewsCount: 96,
     highlights: [
@@ -1964,7 +1964,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "A sacred pilgrimage uniting two of India's most venerated holy cities. Experience the ancient riverfront spirituality, evening Aarti, and Kashi Vishwanath corridors in Varanasi, followed by the newly consecrated Ram Janmabhoomi, Hanuman Garhi, Kanak Bhavan, and the serene evening waters of Saryu River and Ram Ki Paidi in Ayodhya.",
     image:
-      "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1652059468417-3b44ff25afdf?auto=format&fit=crop&w=1200&q=80",
     rating: 4.9,
     reviewsCount: 145,
     highlights: [
@@ -2105,7 +2105,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹8,990",
     birthdayPrice: "₹6,490",
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1616190419596-e2839e7380d7?auto=format&fit=crop&w=1200&q=80",
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Explore glacial Tsomgo Lake, sacred Baba Mandir shrine at 13,123 ft, and the scenic Himalayan charm of Gangtok.",
     rating: 4.8,
@@ -2182,7 +2182,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹8,990",
     birthdayPrice: "₹6,490",
-    image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=80",
+    image: "https://images.unsplash.com/photo-1616190419596-e2839e7380d7?auto=format&fit=crop&w=1200&q=80",
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Explore glacial Tsomgo Lake, sacred Baba Mandir shrine at 13,123 ft, and the scenic Himalayan charm of Gangtok.",
     rating: 4.8,

@@ -82,7 +82,7 @@ export function PromoBanner() {
             {/* Right Image (5 cols) */}
             <div className="lg:col-span-5 relative w-full h-[220px] sm:h-[260px] lg:h-[300px] rounded-[22px] overflow-hidden shadow-xl border-2 border-white/20">
               <Image
-                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=85"
+                src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=85"
                 alt="Travellers exploring mountain lakes at sunset"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

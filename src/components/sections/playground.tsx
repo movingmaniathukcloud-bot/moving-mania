@@ -226,7 +226,7 @@ export function Playground() {
             {/* Floating Image 02: Portrait Atmospheric Street */}
             <div className="relative aspect-[3/4] w-44 sm:w-56 overflow-hidden rounded-2xl border border-border/80 bg-muted shadow-sm transition-transform duration-500 rotate-2 hover:rotate-0 hover:scale-105">
               <Image
-                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80"
+                src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80"
                 alt="Scenic pine valleys of Himachal"
                 fill
                 sizes="224px"
