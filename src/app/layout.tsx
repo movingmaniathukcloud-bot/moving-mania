@@ -44,7 +44,11 @@ export const metadata: Metadata = {
       "Curated domestic group trips, adventure journeys, and experiential travel across India crafted for modern explorers.",
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 

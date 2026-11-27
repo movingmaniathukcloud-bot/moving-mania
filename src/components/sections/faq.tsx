@@ -52,7 +52,7 @@ const FAQS: FAQItem[] = [
   {
     question: "How can I contact Moving Mania for help?",
     answer:
-      "You can reach our travel experts directly via phone at +91 98765 43210, message us on WhatsApp, or email hello@movingmania.com anytime.",
+      "You can reach our travel experts directly via phone at +91 81004 27407, message us on WhatsApp, or email hello@movingmania.com anytime.",
   },
 ];
 

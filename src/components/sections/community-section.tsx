@@ -2,9 +2,6 @@ import { Users, Star, Camera } from "lucide-react";
 import {
   InstagramIcon,
   FacebookIcon,
-  YoutubeIcon,
-  LinkedinIcon,
-  TwitterIcon,
 } from "@/components/ui/social-icons";
 
 
@@ -63,13 +60,17 @@ export function CommunitySection() {
           {/* Social Icons */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {[
-              { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com" },
-              { icon: FacebookIcon, label: "Facebook", href: "https://facebook.com" },
-              { icon: YoutubeIcon, label: "YouTube", href: "https://youtube.com" },
-              { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com" },
-              { icon: TwitterIcon, label: "X", href: "https://x.com" },
+              {
+                icon: InstagramIcon,
+                label: "Instagram",
+                href: "https://www.instagram.com/movingmania?jplx=bTY2cjkyZjk4aDJ4",
+              },
+              {
+                icon: FacebookIcon,
+                label: "Facebook",
+                href: "https://www.facebook.com/share/1CpoT4JPg1/",
+              },
             ].map((social) => (
-
               <a
                 key={social.label}
                 href={social.href}

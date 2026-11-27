@@ -536,7 +536,7 @@ export default async function TourDetailPage({ params }: PageProps) {
               <div className="pt-5 space-y-3">
                 {/* Primary CTA: Book / Enquire on WhatsApp */}
                 <a
-                  href={`https://wa.me/919876543210?text=${encodedWhatsAppMsg}`}
+                  href={`https://wa.me/918100427407?text=${encodedWhatsAppMsg}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white py-3.5 px-6 text-sm font-extrabold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
@@ -547,7 +547,7 @@ export default async function TourDetailPage({ params }: PageProps) {
 
                 {/* Secondary CTA: Call Expert */}
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918100427407"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#F4F9FA] hover:bg-[#D7EDF4] text-[#014D5B] border border-[#D7EDF4] py-3 px-6 text-xs sm:text-sm font-bold transition-colors"
                 >
                   <PhoneCall className="size-4 text-[#0A7C86]" />
@@ -571,7 +571,7 @@ export default async function TourDetailPage({ params }: PageProps) {
                 We customise this itinerary for college groups, corporate offsites, and private squads.
               </p>
               <a
-                href={`https://wa.me/919876543210?text=${encodeURIComponent(
+                href={`https://wa.me/918100427407?text=${encodeURIComponent(
                   `Hi Moving Mania! I want to customise the ${tour.name} trip for my private group.`
                 )}`}
                 target="_blank"

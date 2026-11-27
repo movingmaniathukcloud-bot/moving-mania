@@ -63,7 +63,7 @@ export function FinalCTA() {
           </Link>
 
           <a
-            href="tel:+919876543210"
+            href="tel:+918100427407"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-transparent hover:bg-white/10 text-white border-2 border-white/40 hover:border-white px-6 py-3.5 sm:px-9 sm:py-4 text-sm sm:text-base font-bold transition-all hover:scale-105 active:scale-95"
           >
             <PhoneCall className="size-4 text-[#B9E6EA]" />

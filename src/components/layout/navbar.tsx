@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Search,
@@ -168,32 +169,23 @@ export function Navbar() {
           className="group flex items-center gap-1.5 sm:gap-2.5 rounded-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
           aria-label="Moving Mania Home"
         >
-          {/* Brand Mountain + Sun Icon */}
-          <svg
-            width="34"
-            height="34"
-            viewBox="0 0 40 40"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="size-6 min-[380px]:size-8 sm:size-9 shrink-0 transition-transform duration-200 group-hover:scale-105"
-            aria-hidden="true"
-          >
-            <circle cx="32" cy="11" r="5" fill="#FF6B00" />
-            <path d="M6 31L16 13L24 25L21 31H6Z" fill="#0A7C86" />
-            <path d="M16 13L19 21L16 25L13 31H6L16 13Z" fill="#014D5B" />
-            <path d="M16 13L18 17L16 19L14 17L16 13Z" fill="#FFFFFF" />
-            <path d="M18 31L26 9L36 31H18Z" fill="#0A7C86" />
-            <path d="M18 31L26 9L28 19L24 31H18Z" fill="#014D5B" />
-            <path d="M26 9L28 14L26 16L24 14L26 9Z" fill="#FFFFFF" />
-          </svg>
+          {/* Brand Circular Emblem */}
+          <Image
+            src="/images/logo-emblem.png"
+            alt="Moving Mania Emblem"
+            width={52}
+            height={52}
+            className="size-8 min-[380px]:size-10 sm:size-12 md:size-13 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+            priority
+          />
 
           <div className="flex flex-col">
-            <div className="flex items-center text-[15px] min-[380px]:text-xl sm:text-2xl font-bold tracking-tight leading-none">
+            <div className="flex items-center text-[15px] min-[380px]:text-xl sm:text-2xl font-black tracking-tight leading-none">
               <span className="text-[#014D5B]">MOVING</span>
               <span className="text-[#FF6B00] ml-0.5 min-[380px]:ml-1">MANIA</span>
             </div>
-            <span className="hidden sm:block text-[9px] tracking-wider uppercase font-medium text-[#0A7C86] mt-0.5">
-              More Than Travel · It&apos;s a Feeling
+            <span className="hidden sm:block text-[8.5px] tracking-wider uppercase font-semibold text-[#0A7C86] mt-0.5">
+              Move Beyond Boundaries
             </span>
           </div>
         </Link>
@@ -268,7 +260,7 @@ export function Navbar() {
         <div className="flex items-center gap-1.5 sm:gap-3 lg:gap-4 shrink-0">
           {/* Helpline */}
           <a
-            href="tel:+919876543210"
+            href="tel:+918100427407"
             className="hidden lg:flex items-center gap-2.5 px-3 py-1.5 rounded-full hover:bg-[#F0F9FA] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
             title="Call Our Travel Experts"
           >
@@ -280,7 +272,7 @@ export function Navbar() {
                 Talk to Expert
               </span>
               <span className="text-xs font-bold text-[#014D5B] tracking-tight">
-                +91 98765 43210
+                +91 81004 27407
               </span>
             </div>
           </a>
@@ -444,11 +436,11 @@ export function Navbar() {
           {/* Contact & CTAs */}
           <div className="mt-5 pt-4 border-t border-[#E2ECEF] flex flex-col gap-3">
             <a
-              href="tel:+919876543210"
+              href="tel:+918100427407"
               className="flex items-center gap-2.5 text-xs text-[#014D5B] font-semibold p-2.5 rounded-lg bg-[#F0F9FA]"
             >
               <PhoneCall className="size-4 text-[#0A7C86] shrink-0" />
-              <span>Call Expert: +91 98765 43210</span>
+              <span>Call Expert: +91 81004 27407</span>
             </a>
 
             <Link

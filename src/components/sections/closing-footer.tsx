@@ -1,11 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
 import {
   InstagramIcon,
   FacebookIcon,
-  LinkedinIcon,
-  TwitterIcon,
-  YoutubeIcon,
 } from "@/components/ui/social-icons";
 
 
@@ -17,33 +15,27 @@ export function ClosingFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-[#E2ECEF]">
           {/* Col 1: Brand & Address (4 cols) */}
           <div className="lg:col-span-4 flex flex-col items-start">
-            <Link href="/" className="flex items-center gap-2 mb-3">
-              {/* Brand Mountain + Sun Icon */}
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 40 40"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-8 w-8"
-                aria-hidden="true"
-              >
-                <circle cx="32" cy="11" r="5" fill="#FF6B00" />
-                <path d="M6 31L16 13L24 25L21 31H6Z" fill="#0A7C86" />
-                <path d="M16 13L19 21L16 25L13 31H6L16 13Z" fill="#014D5B" />
-                <path d="M16 13L18 17L16 19L14 17L16 13Z" fill="#FFFFFF" />
-                <path d="M18 31L26 9L36 31H18Z" fill="#0A7C86" />
-                <path d="M18 31L26 9L28 19L24 31H18Z" fill="#014D5B" />
-                <path d="M26 9L28 14L26 16L24 14L26 9Z" fill="#FFFFFF" />
-              </svg>
-              <div className="text-xl font-bold tracking-tight">
-                <span className="text-[#014D5B]">MOVING</span>
-                <span className="text-[#FF6B00] ml-1">MANIA</span>
+            <Link href="/" className="flex items-center gap-3 mb-3 group">
+              <Image
+                src="/images/logo-emblem.png"
+                alt="Moving Mania"
+                width={52}
+                height={52}
+                className="size-11 sm:size-12 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
+              />
+              <div className="flex flex-col">
+                <div className="text-xl sm:text-2xl font-black tracking-tight leading-none">
+                  <span className="text-[#014D5B]">MOVING</span>
+                  <span className="text-[#FF6B00] ml-1">MANIA</span>
+                </div>
+                <span className="text-[9.5px] tracking-widest uppercase font-bold text-[#0A7C86] mt-1">
+                  Move Beyond Boundaries
+                </span>
               </div>
             </Link>
 
             <p className="text-sm font-medium text-[#0A7C86] mb-4 italic">
-              &ldquo;More Than Travel. It&apos;s a Feeling.&rdquo;
+              &ldquo;Move Beyond Boundaries.&rdquo;
             </p>
 
             <div className="text-xs text-[#4B6368] space-y-1.5 mt-1">
@@ -84,7 +76,7 @@ export function ClosingFooter() {
               ))}
               <li>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918100427407"
                   className="inline-block py-0.5 text-[#4B6368] hover:text-[#FF6B00] transition-colors"
                 >
                   Contact Us
@@ -101,11 +93,11 @@ export function ClosingFooter() {
             <ul className="space-y-3 text-xs">
               <li>
                 <a
-                  href="tel:+919876543210"
+                  href="tel:+918100427407"
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <Phone className="size-3.5 text-[#0A7C86]" />
-                  <span>+91 98765 43210</span>
+                  <span>+91 81004 27407</span>
                 </a>
               </li>
               <li>
@@ -119,13 +111,13 @@ export function ClosingFooter() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/919876543210"
+                  href="https://wa.me/918100427407"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <span className="size-2 rounded-full bg-emerald-500" />
-                  <span>WhatsApp: +91 98765 43210</span>
+                  <span>WhatsApp: +91 81004 27407</span>
                 </a>
               </li>
             </ul>
@@ -138,13 +130,17 @@ export function ClosingFooter() {
             </h3>
             <div className="flex flex-wrap gap-2.5">
               {[
-                { icon: InstagramIcon, label: "Instagram", href: "https://instagram.com" },
-                { icon: FacebookIcon, label: "Facebook", href: "https://facebook.com" },
-                { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com" },
-                { icon: TwitterIcon, label: "X", href: "https://x.com" },
-                { icon: YoutubeIcon, label: "YouTube", href: "https://youtube.com" },
+                {
+                  icon: InstagramIcon,
+                  label: "Instagram",
+                  href: "https://www.instagram.com/movingmania?jplx=bTY2cjkyZjk4aDJ4",
+                },
+                {
+                  icon: FacebookIcon,
+                  label: "Facebook",
+                  href: "https://www.facebook.com/share/1CpoT4JPg1/",
+                },
               ].map((item) => (
-
                 <a
                   key={item.label}
                   href={item.href}

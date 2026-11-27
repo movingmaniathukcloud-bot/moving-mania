@@ -27,7 +27,7 @@ export interface MerchandiseProduct {
  * >>> WHERE TO REPLACE WITH CLIENT'S OFFICIAL NUMBER <<<
  * Update the value of WHATSAPP_PHONE_NUMBER below:
  */
-export const WHATSAPP_PHONE_NUMBER = "919876543210";
+export const WHATSAPP_PHONE_NUMBER = "918100427407";
 
 /**
  * Helper to build the official WhatsApp ordering link for a product.
