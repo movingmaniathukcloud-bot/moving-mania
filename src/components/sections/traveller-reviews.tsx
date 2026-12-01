@@ -3,32 +3,25 @@ import { Star, MapPin } from "lucide-react";
 
 const REVIEWS = [
   {
-    name: "Yash",
-    destination: "Meghalaya + Kamakhya",
-    text: "This was my first group trip and I honestly didn't expect to make so many friends. Cherrapunjee waterfalls and Dawki boating felt effortless.",
-    avatar:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80",
+    name: "Priyanka Barai ",
+    text: "Since 2024 me and my cousins have been planning for a group trip to Darjeeling but we never thought that it would be possible for us to go on a girls trip so far but then we saw a video of @Moving Mania they were organising a budget friendly trip to Darjeeling and so far deep down I was little bit unsecured that  ki kore possible eto ta low budget e darjeeling trip kora adeo safe hobe ki na but then when we reached NJP and met Shubhajit da and Arpita di monei hoyeni je oder ami first meet korchi ora eto ta take care koreche first day to last day just oshadharon amra puro ta trip eto ta safely and relax bhabe enjoy korechi no doubt. And then ashi lodging and fooding seta teo kono komti chilo na everything was up to the mark pahare boshe bangaliana khawar pawa just oshadharon👍🏻💯. And shob sheshe etai bolbo if anyone wants a budget friendly and safest trip please do contact Moving Mania for your upcoming trip I fully recommend them and on my next trip @Moving Mania will be my first choice. Once again thank you so much Arpita di and Shubhajit da eto darun , relaxing and safest trip koranor jonno.🥰❣️"
   },
   {
-    name: "Disha",
-    destination: "Rajasthan Heritage",
-    text: "Travelling with Moving Mania, safety was our top priority. The desert camp night in Jaisalmer and palace tours were completely comfortable and looked after.",
-    avatar:
-      "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80",
+    name: "Chaina Ghosh",
+   
+    text: "Recently amra Darjeeling trip e gechilam with moving mania so as a student ami all time 1st e recommend korbo bcz ekhane eto kom budget e eto darun compact experience dwuyar jonno er trip including darun hotel/resort/rooms ekdom star quality with 3 time's meal they served 😋 just awesome and personally if i plan a trip again I'll always choose to be with moving mania 🥳thanks to movingmaniaaaa to give us such a beautiful experience 💖💝ling with Moving Mania, safety was our top priority. The desert camp night in Jaisalmer and palace tours were completely comfortable and looked after.",
+    
   },
   {
-    name: "Rahul",
-    destination: "Adi Kailash & Om Parvat",
-    text: "Seeing Om Parvat and the snow peaks at sunrise was unreal. Seamless stays, top-tier route coordination, and genuine conversations around the bonfire.",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
+    name: "Rikita Mondal",
+    
+    text: "Recently I went to Darjeeling with #MovingMania. It was my first ever solo trip and it was really very safe and secured journey for me.... where the strangers felt like homies and it was all because of Subhajit da and Arpita di....they were so helpful and friendly..there was no lack of entertainment throughout the trip..I am very lucky to join you guys and I appreciate it again and again 😊 ✨Thank you for organizing such a wonderful trip! The itinerary was well planned, the arrangements and transportations were smooth, and everything was well managed. I really enjoyed the sightseeing and the beauty of monsoon and overall experience. Your support throughout the trip made everything much easier. Would definitely recommend your service to others✨🤗",
+    
   },
   {
-    name: "Ananya",
-    destination: "Kerala – Kanyakumari",
-    text: "A balanced trip with scenic Munnar tea estate walks and peaceful Kanyakumari sunrise. I found my lifelong travel buddies here.",
-    avatar:
-      "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80",
+    name: "Shekhar Patra",
+   text: "recently went with them during the Monsoon Darjeeling trip ... I would strongly recommend them because they are not like the old school trip planner they enjoy with us, stay with us, they travel with us . Secondly talking about the food hospitality and hotels everything was up to the mark . Literally no complaints and for me the best trip I have ever been to ...  Thank you Team Moving mania , Arpita di and Suvojit da for making our first trip to Darjeeling a memorable one foreverA balanced trip with scenic Munnar tea estate walks and peaceful Kanyakumari sunrise. I found my lifelong travel buddies here.",
+    
   },
 ];
 
@@ -60,27 +53,6 @@ export function TravellerReviews() {
               key={review.name}
               className="flex flex-col sm:flex-row gap-5 rounded-[20px] bg-white p-6 sm:p-7 border border-[#E2ECEF] shadow-xs hover:shadow-md transition-all"
             >
-              {/* Traveller Image */}
-              <div className="shrink-0 flex items-center sm:items-start gap-3">
-                <div className="relative size-14 sm:size-16 rounded-full overflow-hidden border-2 border-[#B9E6EA] shadow-xs">
-                  <Image
-                    src={review.avatar}
-                    alt={review.name}
-                    fill
-                    sizes="64px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="sm:hidden">
-                  <h3 className="text-base font-bold text-[#014D5B]">
-                    {review.name}
-                  </h3>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F0F9FA] px-2.5 py-0.5 text-[11px] font-semibold text-[#0A7C86] mt-0.5">
-                    <MapPin className="size-3 text-[#FF6B00]" />
-                    {review.destination}
-                  </span>
-                </div>
-              </div>
 
               {/* Review Body */}
               <div className="flex flex-col flex-1 justify-between">
@@ -106,10 +78,7 @@ export function TravellerReviews() {
                   <span className="font-bold text-sm text-[#014D5B]">
                     {review.name}
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#F0F9FA] px-3 py-1 text-xs font-semibold text-[#0A7C86] border border-[#D7EDF4]">
-                    <MapPin className="size-3 text-[#FF6B00]" />
-                    {review.destination}
-                  </span>
+                
                 </div>
               </div>
             </div>

@@ -47,12 +47,12 @@ const FAQS: FAQItem[] = [
   {
     question: "What are the payment options?",
     answer:
-      "You can secure your spot with a minimal booking token and pay the remaining balance in easy tranches via UPI, Net Banking, Credit/Debit cards, or no-cost EMIs.",
+      "You can secure your spot via Cash, UPI, Net Banking, ",
   },
   {
     question: "How can I contact Moving Mania for help?",
     answer:
-      "You can reach our travel experts directly via phone at +91 81004 27407, message us on WhatsApp, or email hello@movingmania.com anytime.",
+      "You can reach our travel experts directly via phone at +91 81004 27407/8100433161, message us on WhatsApp, or email yourhost.movingmania@gmail.com anytime.",
   },
 ];
 

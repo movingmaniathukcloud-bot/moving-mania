@@ -369,7 +369,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "Immerse yourself in the eternal city of Light. Walk along the historic stone ghats of the Holy Ganga, witness the mesmerizing evening Ganga Aarti with thousands of floating lamps, glide across the river on a dawn boat ride, offer prayers at the sacred Kashi Vishwanath and Sankat Mochan temples, and savor legendary street flavors like Banarasi paan and Kashi chaat.",
     image:
-      "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=1200&q=80",
     rating: 4.9,
     reviewsCount: 172,
     highlights: [
@@ -664,8 +664,8 @@ export const TOURS: TourPackage[] = [
     name: "Meghalaya + Kamakhya",
     duration: "5 Nights / 6 Days",
     durationBadge: "5N / 6D",
-    startingPrice: "₹11,990",
-    originalPrice: "₹15,990",
+    startingPrice: "₹14,000",
+    originalPrice: "₹18,000",
     discount: "₹4,000 Off",
     category: "himalayan",
     categoryLabel: "North East & Waterfalls",
@@ -867,7 +867,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "A legendary expedition uniting the mystical Buddhist heights of Arunachal Pradesh with the untamed wilderness of Kaziranga National Park. Cross towering Sela Pass at 13,700 feet, seek solace at India's largest monastery in Tawang, visit high-altitude Madhuri Lake and Bum La Pass near the border, marvel at Nuranang Falls, and conclude with a morning wildlife safari in Kaziranga tracking the endangered one-horned rhinoceros.",
     image:
-      "https://images.unsplash.com/photo-1571536802807-30451e3955d8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1736732392912-9b5d312f4c5b?q=80&w=1149&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     rating: 4.9,
     reviewsCount: 126,
     highlights: [

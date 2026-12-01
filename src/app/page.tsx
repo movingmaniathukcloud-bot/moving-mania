@@ -6,6 +6,7 @@ import { Journeys } from "@/components/sections/journeys";
 import { PromoBanner } from "@/components/sections/promo-banner";
 import { BookWithConfidence } from "@/components/sections/book-with-confidence";
 import { VibeWithUs } from "@/components/sections/vibe-with-us";
+import { PhotoStoryCarousel } from "@/components/sections/photo-story-carousel";
 import { ReasonsToChooseUs } from "@/components/sections/reasons-to-choose-us";
 import { TrendingDestinations } from "@/components/sections/trending-destinations";
 import { FeaturedPromo } from "@/components/sections/featured-promo";
@@ -24,11 +25,12 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <Destinations />
+      <PromoBanner />
       <TravelStyles />
       <Journeys />
-      <PromoBanner />
       <BookWithConfidence />
       <VibeWithUs />
+      <PhotoStoryCarousel />
       <ReasonsToChooseUs />
       <TrendingDestinations />
       <FeaturedPromo />
