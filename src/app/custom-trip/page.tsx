@@ -6,11 +6,11 @@ import { ClosingFooter } from "@/components/sections/closing-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
 export const metadata: Metadata = {
-  title: "Plan Your Dream Trip — Custom Trip Planner | Moving Mania",
+  title: "Plan Your Dream Trip — Custom Trip Planner | movingmania",
   description:
     "Every journey is different. Tell us what you have in mind, and we'll help you plan a trip that matches your vibe, budget and preferences with bespoke itineraries.",
   openGraph: {
-    title: "Plan Your Dream Trip — Custom Trip Planner | Moving Mania",
+    title: "Plan Your Dream Trip — Custom Trip Planner | movingmania",
     description:
       "Every journey is different. Tell us what you have in mind, and we'll help you plan a trip that matches your vibe, budget and preferences with bespoke itineraries.",
     type: "website",

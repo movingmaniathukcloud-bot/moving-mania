@@ -15,7 +15,7 @@ export function TrustStrip() {
             </div>
             <div>
               <span className="block text-xl sm:text-2xl font-black text-[#014D5B] tracking-tight leading-none">
-                50K+
+                1000+
               </span>
               <span className="block text-xs font-semibold text-[#0A7C86] uppercase tracking-wider mt-0.5">
                 Travellers Moved

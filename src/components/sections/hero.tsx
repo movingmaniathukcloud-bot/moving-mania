@@ -65,7 +65,7 @@ export function Hero() {
             <div className="hero-content mb-3 sm:mb-4">
               <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] min-[380px]:text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white border border-white/35 shadow-sm whitespace-nowrap">
                 <Sparkles className="size-3 sm:size-3.5 text-[#FFC247] shrink-0" />
-                <span>EXPLORE WITH MOVING MANIA ✈</span>
+                <span>EXPLORE WITH movingmania ✈</span>
               </span>
             </div>
 

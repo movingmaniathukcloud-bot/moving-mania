@@ -54,16 +54,16 @@ function getSearchResults(query: string): SearchResult[] {
 
   const plannerMatches: SearchResult[] =
     "custom trip planner dream trip customise customize".includes(q) ||
-    q.includes("custom") ||
-    q.includes("plan")
+      q.includes("custom") ||
+      q.includes("plan")
       ? [
-          {
-            title: "Custom Trip Planner",
-            subtitle: "Plan your personalized dream journey",
-            href: "/custom-trip",
-            type: "Planner",
-          },
-        ]
+        {
+          title: "Custom Trip Planner",
+          subtitle: "Plan your personalized dream journey",
+          href: "/custom-trip",
+          type: "Planner",
+        },
+      ]
       : [];
 
   const tourMatches: SearchResult[] = TOURS.filter(
@@ -156,23 +156,22 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-200 ${
-        isScrolled ? "shadow-md" : "border-b border-[#E2ECEF]"
-      }`}
+      className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-200 ${isScrolled ? "shadow-md" : "border-b border-[#E2ECEF]"
+        }`}
     >
       {/* Top Main Row */}
       <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-1.5 sm:gap-3 px-2.5 min-[380px]:px-4 sm:px-6 lg:px-8">
-        {/* Left: Moving Mania Brand & Logo */}
+        {/* Left: movingmania Brand & Logo */}
         <Link
           href="/"
           onClick={() => setIsMobileMenuOpen(false)}
           className="group flex items-center gap-1.5 sm:gap-2.5 rounded-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
-          aria-label="Moving Mania Home"
+          aria-label="movingmania Home"
         >
           {/* Brand Circular Emblem */}
           <Image
             src="/images/logo-emblem.png"
-            alt="Moving Mania Emblem"
+            alt="movingmania Emblem"
             width={52}
             height={52}
             className="size-8 min-[380px]:size-10 sm:size-12 md:size-13 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
@@ -317,11 +316,10 @@ export function Navbar() {
                   href={item.href}
                   target={item.isExternal ? "_blank" : undefined}
                   rel={item.isExternal ? "noopener noreferrer" : undefined}
-                  className={`group inline-flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-3 py-1.5 rounded-full text-[11px] lg:text-[13px] font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] ${
-                    isActive
+                  className={`group inline-flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-3 py-1.5 rounded-full text-[11px] lg:text-[13px] font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] ${isActive
                       ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
                       : "text-[#333333] hover:text-[#014D5B] hover:bg-[#F0F9FA]"
-                  }`}
+                    }`}
                 >
                   <item.icon className="size-3.5 text-[#0A7C86] group-hover:scale-110 transition-transform shrink-0" />
                   <span>{item.label}</span>
@@ -413,11 +411,10 @@ export function Navbar() {
                   target={item.isExternal ? "_blank" : undefined}
                   rel={item.isExternal ? "noopener noreferrer" : undefined}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
+                  className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${isActive
                       ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
                       : "text-[#333333] hover:bg-[#F0F9FA] hover:text-[#014D5B]"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center gap-2.5">
                     <item.icon className="size-4 text-[#0A7C86] shrink-0" />

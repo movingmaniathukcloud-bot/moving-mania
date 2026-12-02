@@ -206,7 +206,7 @@ export function CustomTripForm() {
 
     // Build the dynamic WhatsApp message matching exact rules
     const lines: string[] = [
-      "Hello Moving Mania! 👋",
+      "Hello movingmania! 👋",
       "",
       "I would like to plan a customised trip. Here are my preferences:",
       "",
@@ -341,11 +341,10 @@ export function CustomTripForm() {
                   }
                 }}
                 placeholder="e.g. Kolkata, Delhi, Mumbai, Bengaluru"
-                className={`w-full h-11 pl-10 pr-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] placeholder:text-[#4B6368]/60 focus:bg-white focus:outline-none transition-all ${
-                  errors.pickupLocation
+                className={`w-full h-11 pl-10 pr-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] placeholder:text-[#4B6368]/60 focus:bg-white focus:outline-none transition-all ${errors.pickupLocation
                     ? "border-red-500 focus:ring-2 focus:ring-red-400"
                     : "border-[#D7EDF4] focus:border-[#0A7C86] focus:ring-2 focus:ring-[#0A7C86]/20"
-                }`}
+                  }`}
               />
             </div>
             {errors.pickupLocation && (
@@ -376,11 +375,10 @@ export function CustomTripForm() {
                   }
                 }}
                 placeholder="e.g. Sikkim, Kashmir, Manali, Kerala, Goa"
-                className={`w-full h-11 pl-10 pr-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] placeholder:text-[#4B6368]/60 focus:bg-white focus:outline-none transition-all ${
-                  errors.destination
+                className={`w-full h-11 pl-10 pr-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] placeholder:text-[#4B6368]/60 focus:bg-white focus:outline-none transition-all ${errors.destination
                     ? "border-red-500 focus:ring-2 focus:ring-red-400"
                     : "border-[#D7EDF4] focus:border-[#0A7C86] focus:ring-2 focus:ring-[#0A7C86]/20"
-                }`}
+                  }`}
               />
             </div>
             {errors.destination && (
@@ -423,11 +421,10 @@ export function CustomTripForm() {
               min={todayStr}
               value={pickupDate}
               onChange={(e) => handlePickupDateChange(e.target.value)}
-              className={`w-full h-11 px-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] focus:bg-white focus:outline-none transition-all ${
-                errors.pickupDate
+              className={`w-full h-11 px-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] focus:bg-white focus:outline-none transition-all ${errors.pickupDate
                   ? "border-red-500 focus:ring-2 focus:ring-red-400"
                   : "border-[#D7EDF4] focus:border-[#0A7C86] focus:ring-2 focus:ring-[#0A7C86]/20"
-              }`}
+                }`}
             />
             {pickupDate && (
               <p className="mt-1 text-[11px] font-semibold text-[#0A7C86]">
@@ -455,11 +452,10 @@ export function CustomTripForm() {
               min={pickupDate || todayStr}
               value={dropDate}
               onChange={(e) => handleDropDateChange(e.target.value)}
-              className={`w-full h-11 px-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] focus:bg-white focus:outline-none transition-all ${
-                errors.dropDate
+              className={`w-full h-11 px-4 rounded-xl bg-[#F4F9FA] border text-xs sm:text-sm text-[#333333] focus:bg-white focus:outline-none transition-all ${errors.dropDate
                   ? "border-red-500 focus:ring-2 focus:ring-red-400"
                   : "border-[#D7EDF4] focus:border-[#0A7C86] focus:ring-2 focus:ring-[#0A7C86]/20"
-              }`}
+                }`}
             />
             {dropDate && (
               <p className="mt-1 text-[11px] font-semibold text-[#0A7C86]">
@@ -529,11 +525,10 @@ export function CustomTripForm() {
                   key={num}
                   type="button"
                   onClick={() => setTravellers(num)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                    travellers === num
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${travellers === num
                       ? "bg-[#014D5B] text-white shadow-xs"
                       : "bg-[#F4F9FA] text-[#4B6368] hover:bg-[#D7EDF4] hover:text-[#014D5B] border border-[#D7EDF4]"
-                  }`}
+                    }`}
                 >
                   {num} {num === 1 ? "person" : "pax"}
                 </button>
@@ -571,22 +566,20 @@ export function CustomTripForm() {
                       setErrors((prev) => ({ ...prev, budget: "" }));
                     }
                   }}
-                  className={`p-3 rounded-xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer ${
-                    isSelected
+                  className={`p-3 rounded-xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer ${isSelected
                       ? "border-[#014D5B] bg-[#F0F9FA] shadow-xs"
                       : "border-[#E2ECEF] bg-white hover:border-[#0A7C86]/50 hover:bg-[#F4F9FA]"
-                  }`}
+                    }`}
                 >
                   <div className="flex items-center justify-between w-full mb-1">
                     <span className="text-xs sm:text-sm font-extrabold text-[#014D5B]">
                       {opt.label}
                     </span>
                     <span
-                      className={`size-4 rounded-full border flex items-center justify-center shrink-0 ${
-                        isSelected
+                      className={`size-4 rounded-full border flex items-center justify-center shrink-0 ${isSelected
                           ? "border-[#014D5B] bg-[#014D5B] text-white"
                           : "border-[#D7EDF4]"
-                      }`}
+                        }`}
                     >
                       {isSelected && <Check className="size-2.5 stroke-[3]" />}
                     </span>
@@ -621,11 +614,10 @@ export function CustomTripForm() {
                     }
                   }}
                   placeholder="e.g. ₹50,000 per person or ₹30,000–₹35,000"
-                  className={`w-full h-10 pl-10 pr-4 rounded-xl bg-white border text-xs sm:text-sm text-[#333333] focus:outline-none ${
-                    errors.customBudget
+                  className={`w-full h-10 pl-10 pr-4 rounded-xl bg-white border text-xs sm:text-sm text-[#333333] focus:outline-none ${errors.customBudget
                       ? "border-red-500 focus:ring-2 focus:ring-red-400"
                       : "border-[#D7EDF4] focus:border-[#0A7C86]"
-                  }`}
+                    }`}
                 />
               </div>
               {errors.customBudget && (
@@ -668,28 +660,25 @@ export function CustomTripForm() {
                 key={stay.id}
                 type="button"
                 onClick={() => toggleStay(stay.id)}
-                className={`p-3 sm:p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer ${
-                  isSelected
+                className={`p-3 sm:p-4 rounded-2xl text-left border-2 transition-all flex flex-col justify-between cursor-pointer ${isSelected
                     ? "border-[#014D5B] bg-[#F0F9FA] shadow-xs"
                     : "border-[#E2ECEF] bg-white hover:border-[#0A7C86]/40 hover:bg-[#F4F9FA]"
-                }`}
+                  }`}
               >
                 <div className="flex items-center justify-between w-full mb-2">
                   <div
-                    className={`size-8 rounded-xl flex items-center justify-center transition-colors ${
-                      isSelected
+                    className={`size-8 rounded-xl flex items-center justify-center transition-colors ${isSelected
                         ? "bg-[#014D5B] text-white"
                         : "bg-[#F4F9FA] text-[#0A7C86]"
-                    }`}
+                      }`}
                   >
                     <Icon className="size-4" />
                   </div>
                   <span
-                    className={`size-4 rounded-full border flex items-center justify-center shrink-0 ${
-                      isSelected
+                    className={`size-4 rounded-full border flex items-center justify-center shrink-0 ${isSelected
                         ? "border-[#014D5B] bg-[#014D5B] text-white"
                         : "border-[#D7EDF4]"
-                    }`}
+                      }`}
                   >
                     {isSelected && <Check className="size-2.5 stroke-[3]" />}
                   </span>
@@ -738,18 +727,16 @@ export function CustomTripForm() {
                 key={exp.id}
                 type="button"
                 onClick={() => toggleExperience(exp.id)}
-                className={`p-3 rounded-xl text-left border-2 transition-all flex items-center gap-2.5 cursor-pointer ${
-                  isSelected
+                className={`p-3 rounded-xl text-left border-2 transition-all flex items-center gap-2.5 cursor-pointer ${isSelected
                     ? "border-[#014D5B] bg-[#014D5B] text-white shadow-xs"
                     : "border-[#E2ECEF] bg-white text-[#333333] hover:border-[#0A7C86]/50 hover:bg-[#F4F9FA]"
-                }`}
+                  }`}
               >
                 <div
-                  className={`size-7 rounded-lg flex items-center justify-center shrink-0 ${
-                    isSelected
+                  className={`size-7 rounded-lg flex items-center justify-center shrink-0 ${isSelected
                       ? "bg-white/20 text-[#FFC247]"
                       : "bg-[#F0F9FA] text-[#0A7C86]"
-                  }`}
+                    }`}
                 >
                   <Icon className="size-3.5" />
                 </div>
@@ -849,7 +836,7 @@ export function CustomTripForm() {
           Ready to Bring Your Trip to Life?
         </h3>
         <p className="mt-1.5 text-xs sm:text-sm text-[#4B6368] max-w-xl mx-auto leading-relaxed">
-          Submit your preferences to generate your custom trip enquiry and discuss details directly with Moving Mania experts on WhatsApp.
+          Submit your preferences to generate your custom trip enquiry and discuss details directly with movingmania experts on WhatsApp.
         </p>
 
         <div className="mt-6 flex flex-col items-center">

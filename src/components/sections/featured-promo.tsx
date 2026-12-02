@@ -6,7 +6,7 @@ export function FeaturedPromo() {
   return (
     <section
       id="manifesto"
-      aria-label="Featured Moving Mania Brand Story"
+      aria-label="Featured movingmania Brand Story"
       className="w-full bg-[#FFF7E6] py-12 sm:py-16 border-y border-[#FFC247]/30"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -34,7 +34,7 @@ export function FeaturedPromo() {
             <div className="lg:col-span-7 flex flex-col items-start">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF7E6] px-3.5 py-1 text-xs font-bold text-[#014D5B] border border-[#FFC247] shadow-xs mb-4">
                 <Sparkles className="size-3.5 text-[#FF6B00]" />
-                <span>The Moving Mania Philosophy</span>
+                <span>The movingmania Philosophy</span>
               </div>
 
               {/* Bold Poppins Heading (no serif) */}
@@ -49,13 +49,13 @@ export function FeaturedPromo() {
                 Step into spontaneous road trips, hidden mountain homestays, and genuine human connections.
               </p>
 
-              {/* CTA Button: "Explore Moving Mania →" */}
+              {/* CTA Button: "Explore movingmania →" */}
               <div className="mt-6 sm:mt-8">
                 <Link
                   href="#journeys"
                   className="inline-flex items-center gap-2 rounded-full bg-[#014D5B] hover:bg-[#0A7C86] text-white px-8 py-3.5 sm:py-4 text-sm sm:text-base font-bold shadow-md transition-all hover:scale-105 active:scale-95"
                 >
-                  <span>Explore Moving Mania →</span>
+                  <span>Explore movingmania →</span>
                 </Link>
               </div>
             </div>

@@ -8,18 +8,18 @@ import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 export const metadata: Metadata = {
   title: "Merchandise — Coming Soon",
   description:
-    "Official Moving Mania travel apparel, explorer packs, and adventure essentials are launching soon.",
+    "Official movingmania travel apparel, explorer packs, and adventure essentials are launching soon.",
   openGraph: {
-    title: "Moving Mania Merchandise — Coming Soon",
+    title: "movingmania Merchandise — Coming Soon",
     description:
-      "Official Moving Mania travel apparel, explorer packs, and adventure essentials are launching soon.",
+      "Official movingmania travel apparel, explorer packs, and adventure essentials are launching soon.",
     type: "website",
   },
 };
 
 export default function MerchandisePage() {
   const notifyWhatsAppUrl = `https://wa.me/${WHATSAPP_PHONE_NUMBER}?text=${encodeURIComponent(
-    "Hi Moving Mania! Please notify me when official Moving Mania merchandise launches."
+    "Hi movingmania! Please notify me when official movingmania merchandise launches."
   )}`;
 
   return (
@@ -50,7 +50,7 @@ export default function MerchandisePage() {
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight text-white">
-                Moving Mania <span className="text-[#FF6B00]">Merchandise</span>
+                movingmania <span className="text-[#FF6B00]">Merchandise</span>
               </h1>
 
               <p className="mt-4 text-base sm:text-lg text-[#B9E6EA] max-w-xl leading-relaxed">

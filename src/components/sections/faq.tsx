@@ -10,12 +10,12 @@ interface FAQItem {
 
 const FAQS: FAQItem[] = [
   {
-    question: "What is Moving Mania?",
+    question: "What is movingmania?",
     answer:
-      "Moving Mania is a modern travel community dedicated to curated group expeditions, road trips, and bespoke itineraries designed for mindful explorers who want real stories, not just routine sightseeing.",
+      "movingmania is a modern travel community dedicated to curated group expeditions, road trips, and bespoke itineraries designed for mindful explorers who want real stories, not just routine sightseeing.",
   },
   {
-    question: "Who can join Moving Mania trips?",
+    question: "Who can join movingmania trips?",
     answer:
       "Anyone with a passion for travel and community! Our trips welcome couples, friend groups, and curious explorers looking for genuine connections.",
   },
@@ -27,15 +27,15 @@ const FAQS: FAQItem[] = [
   {
     question: "What is the group size?",
     answer:
-      "We maintain small, intimate groups—typically 10 to 16 travellers. This ensures personalized attention, flexibility, authentic cultural immersion, and zero mass-tourism feel.",
+      "We maintain small group size This ensures personalized attention, flexibility, authentic cultural immersion, and zero mass-tourism feel.",
   },
   {
     question: "What is included in the trip package?",
     answer:
-      "Every package clearly details handpicked stays, comfortable internal transport, dedicated Group Captains, curated activities, entry permits, and designated meals. Zero hidden fees.",
+      "Every package clearly details stays, food, car, parking for more information contact us.",
   },
   {
-    question: "Is it safe to travel with Moving Mania?",
+    question: "Is it safe to travel with movingmania?",
     answer:
       "Your safety is non-negotiable. We verify all properties, employ seasoned drivers, provide 24/7 backend operations support, and lead trips with certified first-aid trained captains.",
   },
@@ -50,7 +50,7 @@ const FAQS: FAQItem[] = [
       "You can secure your spot via Cash, UPI, Net Banking, ",
   },
   {
-    question: "How can I contact Moving Mania for help?",
+    question: "How can I contact movingmania for help?",
     answer:
       "You can reach our travel experts directly via phone at +91 81004 27407/8100433161, message us on WhatsApp, or email yourhost.movingmania@gmail.com anytime.",
   },
@@ -109,9 +109,8 @@ export function FAQ() {
                     <span>{faq.question}</span>
                   </div>
                   <ChevronDown
-                    className={`size-4 shrink-0 mt-1 sm:mt-0 text-[#0A7C86] transition-transform duration-200 ${
-                      isOpen ? "rotate-180 text-[#FF6B00]" : ""
-                    }`}
+                    className={`size-4 shrink-0 mt-1 sm:mt-0 text-[#0A7C86] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#FF6B00]" : ""
+                      }`}
                   />
                 </button>
 

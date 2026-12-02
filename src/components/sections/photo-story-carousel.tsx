@@ -10,20 +10,41 @@ const EXIT_TRANSITION_MS = 180;
 
 const STORY_PHOTOS = [
   {
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260326-WA0026.jpg",
+    alt: "movingmania travellers group memory 1",
+  },
+  {
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261102_101501.jpg",
+    alt: "movingmania travellers group memory 2",
+  },
+  {
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261031_093012.jpg",
+    alt: "movingmania travellers group memory 3",
+  },
+  {
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261120_160411.jpg",
+    alt: "movingmania travellers group memory 4",
+  },
+  {
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260326-WA0024.jpg",
+    alt: "movingmania travellers group memory 5",
+  },
+  {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260525-WA0065.jpg",
-    alt: "Moving Mania travellers group memory 1",
+    alt: "movingmania travellers group memory 6",
   },
   {
-    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260525-WA0069.jpg",
-    alt: "Moving Mania travellers group memory 2",
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260326-WA0012.jpg",
+    alt: "movingmania travellers group memory 7",
   },
   {
-    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260519-WA0016.jpg",
-    alt: "Moving Mania travellers group memory 3",
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261120_160411.jpg",
+    alt: "movingmania travellers group memory 8",
   },
-  {
-    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20260520_182238.jpg",
-    alt: "Moving Mania travellers group memory 4",
+
+   {
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260525-WA0070.jpg",
+    alt: "movingmania travellers group memory 9",
   },
 ] as const;
 
@@ -503,9 +524,8 @@ export function PhotoStoryCarousel() {
               closeViewer();
             }
           }}
-          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/92 backdrop-blur-md px-2 sm:px-6 py-4 transition-opacity duration-200 motion-reduce:transition-none ${
-            isEntered && !isClosing ? "opacity-100" : "opacity-0"
-          }`}
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/92 backdrop-blur-md px-2 sm:px-6 py-4 transition-opacity duration-200 motion-reduce:transition-none ${isEntered && !isClosing ? "opacity-100" : "opacity-0"
+            }`}
           style={{ overscrollBehavior: "contain" }}
         >
           {/* Top Progress Indicators & Close Button */}
@@ -574,19 +594,17 @@ export function PhotoStoryCarousel() {
             {/* Image Display Stage */}
             <div
               onClick={handleStoryStageClick}
-              className={`relative w-full max-w-4xl aspect-[4/3] max-h-[78vh] transition-transform duration-200 motion-reduce:transition-none cursor-pointer ${
-                isEntered && !isClosing ? "scale-100" : "scale-[0.97]"
-              }`}
+              className={`relative w-full max-w-4xl aspect-[4/3] max-h-[78vh] transition-transform duration-200 motion-reduce:transition-none cursor-pointer ${isEntered && !isClosing ? "scale-100" : "scale-[0.97]"
+                }`}
             >
               {STORY_PHOTOS.map((photo, idx) => (
                 <div
                   key={photo.src}
                   aria-hidden={idx !== activeIndex}
-                  className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${
-                    idx === activeIndex
+                  className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${idx === activeIndex
                       ? "opacity-100 pointer-events-auto"
                       : "opacity-0 pointer-events-none"
-                  }`}
+                    }`}
                 >
                   <Image
                     src={photo.src}

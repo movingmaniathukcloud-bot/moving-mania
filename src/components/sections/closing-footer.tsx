@@ -18,7 +18,7 @@ export function ClosingFooter() {
             <Link href="/" className="flex items-center gap-3 mb-3 group">
               <Image
                 src="/images/logo-emblem.png"
-                alt="Moving Mania"
+                alt="movingmania"
                 width={52}
                 height={52}
                 className="size-11 sm:size-12 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
@@ -43,7 +43,7 @@ export function ClosingFooter() {
                 <MapPin className="size-3.5 text-[#FF6B00]" />
                 <span>Address</span>
               </div>
-              <p>Moving Mania Experiences Pvt. Ltd.</p>
+              <p>movingmania Experiences Pvt. Ltd.</p>
               <p>Kolkata, West Bengal, India</p>
             </div>
           </div>
@@ -158,7 +158,7 @@ export function ClosingFooter() {
 
         {/* Bottom Bar: Copyright & Security Statement */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#4B6368]">
-          <p>© 2026 Moving Mania. All rights reserved.</p>
+          <p>© 2026 movingmania. All rights reserved.</p>
 
           <div className="flex items-center gap-2 text-[11px] font-medium text-[#014D5B]">
             <ShieldCheck className="size-4 text-[#0A7C86]" />
