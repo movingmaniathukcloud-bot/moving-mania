@@ -35,7 +35,7 @@ export function CommunitySection() {
             <div>
               <div className="flex items-center justify-center gap-1 text-[#014D5B] mb-0.5">
                 <Users className="size-3.5 sm:size-4 text-[#0A7C86] shrink-0" />
-                <span className="text-sm sm:text-lg font-bold">50K+</span>
+                <span className="text-sm sm:text-lg font-bold"> 1000+</span>
               </div>
               <span className="text-[11px] text-[#4B6368]">Travellers</span>
             </div>
