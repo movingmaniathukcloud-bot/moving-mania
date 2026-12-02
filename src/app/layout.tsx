@@ -23,23 +23,23 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "movingmania — Curated Domestic Group Trips & Expeditions in India",
-    template: "%s | movingmania",
+    default: "MovingMania — Curated Domestic Group Trips & Expeditions in India",
+    template: "%s | MovingMania",
   },
   description:
     "Curated domestic group trips, adventure journeys, and experiential travel across India crafted for modern explorers.",
-  metadataBase: new URL("https://movingmania.com"),
+  metadataBase: new URL("https://MovingMania.com"),
   openGraph: {
-    title: "movingmania — Curated Domestic Group Trips & Expeditions in India",
+    title: "MovingMania — Curated Domestic Group Trips & Expeditions in India",
     description:
       "Curated domestic group trips, adventure journeys, and experiential travel across India crafted for modern explorers.",
-    siteName: "movingmania",
+    siteName: "MovingMania",
     locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "movingmania — Curated Domestic Group Trips & Expeditions in India",
+    title: "MovingMania — Curated Domestic Group Trips & Expeditions in India",
     description:
       "Curated domestic group trips, adventure journeys, and experiential travel across India crafted for modern explorers.",
   },

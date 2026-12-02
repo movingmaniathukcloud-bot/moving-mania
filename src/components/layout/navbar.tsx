@@ -161,17 +161,17 @@ export function Navbar() {
     >
       {/* Top Main Row */}
       <div className="mx-auto flex h-16 sm:h-20 max-w-7xl items-center justify-between gap-1.5 sm:gap-3 px-2.5 min-[380px]:px-4 sm:px-6 lg:px-8">
-        {/* Left: movingmania Brand & Logo */}
+        {/* Left: MovingMania Brand & Logo */}
         <Link
           href="/"
           onClick={() => setIsMobileMenuOpen(false)}
           className="group flex items-center gap-1.5 sm:gap-2.5 rounded-lg shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86]"
-          aria-label="movingmania Home"
+          aria-label="MovingMania Home"
         >
           {/* Brand Circular Emblem */}
           <Image
             src="/images/logo-emblem.png"
-            alt="movingmania Emblem"
+            alt="MovingMania Emblem"
             width={52}
             height={52}
             className="size-8 min-[380px]:size-10 sm:size-12 md:size-13 shrink-0 object-contain transition-transform duration-200 group-hover:scale-105"
@@ -317,8 +317,8 @@ export function Navbar() {
                   target={item.isExternal ? "_blank" : undefined}
                   rel={item.isExternal ? "noopener noreferrer" : undefined}
                   className={`group inline-flex items-center gap-1 lg:gap-1.5 px-1.5 lg:px-3 py-1.5 rounded-full text-[11px] lg:text-[13px] font-medium transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A7C86] ${isActive
-                      ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
-                      : "text-[#333333] hover:text-[#014D5B] hover:bg-[#F0F9FA]"
+                    ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
+                    : "text-[#333333] hover:text-[#014D5B] hover:bg-[#F0F9FA]"
                     }`}
                 >
                   <item.icon className="size-3.5 text-[#0A7C86] group-hover:scale-110 transition-transform shrink-0" />
@@ -412,8 +412,8 @@ export function Navbar() {
                   rel={item.isExternal ? "noopener noreferrer" : undefined}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium transition-colors ${isActive
-                      ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
-                      : "text-[#333333] hover:bg-[#F0F9FA] hover:text-[#014D5B]"
+                    ? "bg-[#F0F9FA] text-[#014D5B] font-semibold"
+                    : "text-[#333333] hover:bg-[#F0F9FA] hover:text-[#014D5B]"
                     }`}
                 >
                   <div className="flex items-center gap-2.5">

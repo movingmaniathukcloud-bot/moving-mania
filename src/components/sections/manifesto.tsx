@@ -186,7 +186,7 @@ export function Manifesto() {
                 <span className="uppercase tracking-wider">
                   Bespoke Slow Expeditions
                 </span>
-                <span className="text-foreground">movingmania</span>
+                <span className="text-foreground">MovingMania</span>
               </div>
             </div>
           </div>

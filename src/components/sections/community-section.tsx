@@ -8,7 +8,7 @@ import {
 export function CommunitySection() {
   return (
     <section
-      aria-label="movingmania Community"
+      aria-label="MovingMania Community"
       className="w-full bg-[#FFF7E6] py-12 sm:py-16 border-y border-[#FFC247]/30"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ export function CommunitySection() {
           {/* Heading */}
           <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#014D5B] leading-tight">
             Thousands of travel moments.<br />
-            <span className="text-[#0A7C86]">One movingmania community.</span>
+            <span className="text-[#0A7C86]">One MovingMania community.</span>
           </h2>
 
           {/* Subtext */}
@@ -63,7 +63,7 @@ export function CommunitySection() {
               {
                 icon: InstagramIcon,
                 label: "Instagram",
-                href: "https://www.instagram.com/movingmania?jplx=bTY2cjkyZjk4aDJ4",
+                href: "https://www.instagram.com/MovingMania?jplx=bTY2cjkyZjk4aDJ4",
               },
               {
                 icon: FacebookIcon,

@@ -32,7 +32,7 @@ export interface TourPackage {
    * Flagged for client confirmation:
    * Client-provided itinerary activities that mention cross-border/border regions
    * (e.g., India-Bangladesh border, Indo-Bhutan border, Pashupati Market, Nepal border).
-   * Note: movingmania remains 100% domestic focused per client brief.
+   * Note: MovingMania remains 100% domestic focused per client brief.
    */
   borderNoticeFlag?: boolean;
 }
@@ -842,7 +842,7 @@ export const TOURS: TourPackage[] = [
       },
     ],
     optionalNotes: [
-      "Pelling + Chayataal is movingmania's official West Sikkim tour package.",
+      "Pelling + Chayataal is MovingMania's official West Sikkim tour package.",
       "Clear mountain views of Kanchenjunga are best experienced in the early morning.",
     ],
   },

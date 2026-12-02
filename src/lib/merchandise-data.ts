@@ -1,7 +1,7 @@
 /**
- * movingmania — Merchandise Data & WhatsApp Ordering Configuration
+ * MovingMania — Merchandise Data & WhatsApp Ordering Configuration
  *
- * Centralized data repository for movingmania merchandise storefront.
+ * Centralized data repository for MovingMania merchandise storefront.
  * To update products or change the WhatsApp ordering number, edit this file.
  */
 
@@ -20,7 +20,7 @@ export interface MerchandiseProduct {
  * ============================================================================
  * WHATSAPP CONFIGURATION
  * ============================================================================
- * Official movingmania WhatsApp Business Number used for orders.
+ * Official MovingMania WhatsApp Business Number used for orders.
  * Format: Country code followed by mobile number with NO '+', spaces, or dashes.
  * Example for India: "919876543210"
  *
@@ -35,7 +35,7 @@ export const WHATSAPP_PHONE_NUMBER = "918100427407";
  */
 export function getWhatsAppOrderUrl(productName: string, price: number): string {
   const formattedPrice = `₹${price.toLocaleString("en-IN")}`;
-  const message = `Hello movingmania! I am interested in ordering:
+  const message = `Hello MovingMania! I am interested in ordering:
 
 Product: ${productName}
 Price: ${formattedPrice}
@@ -55,9 +55,9 @@ Please share the ordering details.`;
 export const MERCHANDISE_PRODUCTS: MerchandiseProduct[] = [
   {
     id: "mm-prod-001",
-    name: "movingmania Classic T-Shirt",
+    name: "MovingMania Classic T-Shirt",
     slug: "moving-mania-classic-t-shirt",
-    description: "Premium breathable 100% combed cotton t-shirt with signature movingmania wanderlust crest.",
+    description: "Premium breathable 100% combed cotton t-shirt with signature MovingMania wanderlust crest.",
     price: 499,
     image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=800&q=80",
     category: "Apparel",
@@ -75,7 +75,7 @@ export const MERCHANDISE_PRODUCTS: MerchandiseProduct[] = [
   },
   {
     id: "mm-prod-003",
-    name: "movingmania Cap",
+    name: "MovingMania Cap",
     slug: "moving-mania-cap",
     description: "Classic 6-panel adjustable cotton twill strapback cap designed for sunny summit treks and road trips.",
     price: 399,
@@ -94,7 +94,7 @@ export const MERCHANDISE_PRODUCTS: MerchandiseProduct[] = [
   },
   {
     id: "mm-prod-005",
-    name: "movingmania Travel Mug",
+    name: "MovingMania Travel Mug",
     slug: "moving-mania-travel-mug",
     description: "Double-walled vacuum-insulated stainless steel tumbler that keeps your chai piping hot for 8 hours on the move.",
     price: 599,

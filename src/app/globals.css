@@ -12,7 +12,7 @@
   --font-heading: var(--font-poppins), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-poppins), system-ui, -apple-system, sans-serif;
 
-  /* movingmania Brand Colors */
+  /* MovingMania Brand Colors */
   --color-brand-deep-teal: #014D5B;
   --color-brand-teal: #0A7C86;
   --color-brand-light-aqua: #B9E6EA;
@@ -126,6 +126,7 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground font-sans overflow-x-clip selection:bg-[#F7931E]/20 selection:text-foreground;
   }
@@ -139,7 +140,9 @@
   0% {
     transform: translateX(-100%);
   }
-  40%, 100% {
+
+  40%,
+  100% {
     transform: translateX(200%);
   }
 }

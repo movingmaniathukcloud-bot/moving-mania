@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const ANNOUNCEMENTS = [
-  "New Adventures Await — Explore More with movingmania",
+  "New Adventures Await — Explore More with MovingMania",
   "Plan your next getaway — Explore India's best destinations",
   "Group trips are filling fast — Reserve your seat today",
   "Birthday Special Offer — Exclusive prices on upcoming group trips 🎂",
@@ -64,8 +64,8 @@ export function AnnouncementBar() {
         >
           <span
             className={`inline-block transition-all duration-300 ease-in-out ${isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-1"
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-1"
               }`}
           >
             {ANNOUNCEMENTS[currentIndex]}

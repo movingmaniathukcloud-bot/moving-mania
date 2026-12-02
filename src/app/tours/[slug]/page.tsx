@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${tour.name} (${tour.duration}) — Starting at ${tour.startingPrice} + 5% GST`,
     description: tour.shortDescription,
     openGraph: {
-      title: `${tour.name} (${tour.duration}) | movingmania`,
+      title: `${tour.name} (${tour.duration}) | MovingMania`,
       description: tour.shortDescription,
       images: [
         {
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: `${tour.name} (${tour.duration}) | movingmania`,
+      title: `${tour.name} (${tour.duration}) | MovingMania`,
       description: tour.shortDescription,
       images: [tour.image],
     },
@@ -94,8 +94,8 @@ export default async function TourDetailPage({ params }: PageProps) {
 
   const encodedWhatsAppMsg = encodeURIComponent(
     birthdayOffer
-      ? `Hi movingmania! I'm interested in booking the ${tour.name} group tour (${tour.duration}) under the Birthday Special Offer at ${birthdayOffer.birthdayPrice} + 5% GST. Preferred departures: ${datesText}. Please share available batch slots and details.`
-      : `Hi movingmania! I'm interested in booking the ${tour.name} tour (${tour.duration}) starting at ${tour.startingPrice} + 5% GST. Please share available dates and itinerary details.`
+      ? `Hi MovingMania! I'm interested in booking the ${tour.name} group tour (${tour.duration}) under the Birthday Special Offer at ${birthdayOffer.birthdayPrice} + 5% GST. Preferred departures: ${datesText}. Please share available batch slots and details.`
+      : `Hi MovingMania! I'm interested in booking the ${tour.name} tour (${tour.duration}) starting at ${tour.startingPrice} + 5% GST. Please share available dates and itinerary details.`
   );
 
   return (
@@ -414,10 +414,10 @@ export default async function TourDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* Why Book With movingmania */}
+            {/* Why Book With MovingMania */}
             <section className="rounded-2xl bg-white border border-[#E2ECEF] p-6 sm:p-8">
               <h3 className="text-lg font-extrabold text-[#014D5B] mb-4">
-                The movingmania Advantage
+                The MovingMania Advantage
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="flex items-start gap-3">
@@ -572,7 +572,7 @@ export default async function TourDetailPage({ params }: PageProps) {
               </p>
               <a
                 href={`https://wa.me/918100427407?text=${encodeURIComponent(
-                  `Hi movingmania! I want to customise the ${tour.name} trip for my private group.`
+                  `Hi MovingMania! I want to customise the ${tour.name} trip for my private group.`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"

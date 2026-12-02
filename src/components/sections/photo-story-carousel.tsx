@@ -11,40 +11,40 @@ const EXIT_TRANSITION_MS = 180;
 const STORY_PHOTOS = [
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260326-WA0026.jpg",
-    alt: "movingmania travellers group memory 1",
+    alt: "MovingMania travellers group memory 1",
   },
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261102_101501.jpg",
-    alt: "movingmania travellers group memory 2",
+    alt: "MovingMania travellers group memory 2",
   },
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261031_093012.jpg",
-    alt: "movingmania travellers group memory 3",
+    alt: "MovingMania travellers group memory 3",
   },
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261120_160411.jpg",
-    alt: "movingmania travellers group memory 4",
+    alt: "MovingMania travellers group memory 4",
   },
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260326-WA0024.jpg",
-    alt: "movingmania travellers group memory 5",
+    alt: "MovingMania travellers group memory 5",
   },
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260525-WA0065.jpg",
-    alt: "movingmania travellers group memory 6",
+    alt: "MovingMania travellers group memory 6",
   },
   {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260326-WA0012.jpg",
-    alt: "movingmania travellers group memory 7",
+    alt: "MovingMania travellers group memory 7",
   },
   {
-    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/20261120_160411.jpg",
-    alt: "movingmania travellers group memory 8",
+    src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260519-WA0017.jpg",
+    alt: "MovingMania travellers group memory 8",
   },
 
-   {
+  {
     src: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Group%20picture/IMG-20260525-WA0070.jpg",
-    alt: "movingmania travellers group memory 9",
+    alt: "MovingMania travellers group memory 9",
   },
 ] as const;
 
@@ -602,8 +602,8 @@ export function PhotoStoryCarousel() {
                   key={photo.src}
                   aria-hidden={idx !== activeIndex}
                   className={`absolute inset-0 transition-opacity duration-300 motion-reduce:transition-none ${idx === activeIndex
-                      ? "opacity-100 pointer-events-auto"
-                      : "opacity-0 pointer-events-none"
+                    ? "opacity-100 pointer-events-auto"
+                    : "opacity-0 pointer-events-none"
                     }`}
                 >
                   <Image
