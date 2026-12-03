@@ -1,124 +1,208 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Volume2, VolumeX } from "lucide-react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
+const HERO_VIDEO_URL =
+  "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/VID_20261202_221203_192_bsl.mp4";
+
+const HERO_FALLBACK_IMAGE =
+  "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2400&q=85";
+
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
+  const [isMuted, setIsMuted] = useState(true);
+  const isMutedRef = useRef(true);
+  const [isVideoReady, setIsVideoReady] = useState(false);
+  const [hasVideoError, setHasVideoError] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  // Detect reduced-motion preference safely on client to avoid hydration mismatches
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  // Ensure muted autoplay initiates reliably and handle playback failures gracefully
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion || hasVideoError) return;
+
+    video.muted = isMutedRef.current;
+    if (video.readyState >= 2) {
+      setIsVideoReady(true);
+    }
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") {
+          return;
+        }
+        setHasVideoError(true);
+      });
+    }
+  }, [prefersReducedMotion, hasVideoError]);
+
+  // Subtle cinematic entrance animation (skipped under prefers-reduced-motion)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        // Reduced motion: no animations
-      });
-
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          defaults: { ease: "power2.out" },
-        });
-
-        tl.from(".hero-content", {
+        gsap.from(".hero-editorial", {
           opacity: 0,
-          y: 24,
-          duration: 0.8,
-          stagger: 0.12,
+          y: 20,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: "power2.out",
+          clearProps: "transform",
         });
       });
     },
     { scope: containerRef }
   );
 
+  const toggleMute = () => {
+    const nextMuted = !isMuted;
+    isMutedRef.current = nextMuted;
+    setIsMuted(nextMuted);
+    if (videoRef.current) {
+      videoRef.current.muted = nextMuted;
+      if (!nextMuted && videoRef.current.paused) {
+        videoRef.current.play().catch(() => {});
+      }
+    }
+  };
+
+  const showVideo = !prefersReducedMotion && !hasVideoError;
+
   return (
     <section
       ref={containerRef}
       aria-label="Hero"
-      className="relative w-full overflow-hidden bg-white py-4 sm:py-6 lg:py-8"
+      className="relative w-full min-h-[max(520px,calc(100svh-6.6rem))] md:min-h-[max(560px,calc(100svh-11rem))] flex items-center overflow-hidden bg-[#014D5B]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Large Travel Hero Banner */}
-        <div className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl min-h-[440px] sm:min-h-[480px] lg:min-h-[540px] flex flex-col justify-end sm:justify-center shadow-sm">
-          {/* Main Travel Imagery */}
-          <Image
-            src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2400&q=85"
-            alt="Travellers on a scenic road trip with mountain background"
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 95vw, 1280px"
-            className="object-cover object-center"
+      {/* Background Media Layer (Fallback Image + Cinematic Video) */}
+      <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+        <Image
+          src={HERO_FALLBACK_IMAGE}
+          alt="MovingMania group travel adventure backdrop"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+
+        {showVideo && (
+          <video
+            ref={videoRef}
+            src={HERO_VIDEO_URL}
+            poster={HERO_FALLBACK_IMAGE}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onLoadedData={() => setIsVideoReady(true)}
+            onCanPlay={() => setIsVideoReady(true)}
+            onPlaying={() => setIsVideoReady(true)}
+            onError={() => setHasVideoError(true)}
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
+              isVideoReady ? "opacity-100" : "opacity-0"
+            }`}
           />
+        )}
+      </div>
 
-          {/* Gradient Overlay for Readability & Travel Feel */}
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#014D5B]/90 via-[#014D5B]/45 to-black/20 sm:bg-gradient-to-r sm:from-[#014D5B]/90 sm:via-[#014D5B]/50 sm:to-transparent"
-            aria-hidden="true"
-          />
+      {/* Dramatic Cinematic Dark Gradient Overlays (left-to-right + bottom) */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/80 via-black/45 to-black/20"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-transparent to-black/30"
+        aria-hidden="true"
+      />
 
-          {/* Hero Content Overlay */}
-          <div className="relative z-10 flex w-full flex-col justify-end p-5 min-[380px]:p-6 sm:p-10 lg:p-16 sm:justify-center">
-            {/* Tag Badge */}
-            <div className="hero-content mb-3 sm:mb-4">
-              <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/20 backdrop-blur-md px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] min-[380px]:text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white border border-white/35 shadow-sm whitespace-nowrap">
-                <Sparkles className="size-3 sm:size-3.5 text-[#FFC247] shrink-0" />
-                <span>EXPLORE WITH MovingMania ✈</span>
-              </span>
-            </div>
+      {/* Main Left-Aligned Editorial Content */}
+      <div className="relative z-10 w-full mx-auto max-w-7xl px-5 min-[380px]:px-6 sm:px-8 lg:px-10 pt-8 pb-24 sm:pt-14 sm:pb-24">
+        <div className="max-w-2xl">
+          {/* Eyebrow Text */}
+          <p className="hero-editorial text-[10.5px] min-[380px]:text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-white/85 mb-3 sm:mb-4">
+            GROUP TRIPS &nbsp;&middot;&nbsp; ROAD TRIPS &nbsp;&middot;&nbsp; EXPERIENCES
+          </p>
 
-            {/* Headline H1: Bold commercial Poppins */}
-            <h1 className="hero-content font-sans text-[28px] min-[380px]:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] sm:leading-[1.06] max-w-2xl">
-              MORE THAN TRAVEL.<br />
-              <span className="text-[#FFC247] drop-shadow-md">IT&apos;S A FEELING.</span>
-            </h1>
+          {/* Editorial Main Heading */}
+          <h1 className="hero-editorial font-sans text-[44px] min-[380px]:text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-[0.98] drop-shadow-md">
+            <span className="text-white">Moving</span>
+            <span className="text-[#F7931E]">Mania</span>
+          </h1>
 
-            {/* Supporting Text */}
-            <p className="hero-content mt-3 sm:mt-4 max-w-xl text-sm sm:text-base md:text-lg font-medium text-white/95 leading-relaxed drop-shadow-sm">
-              Explore unforgettable journeys, meet new people, and make memories
-              that stay with you forever.
-            </p>
+          {/* Supporting Copy */}
+          <p className="hero-editorial mt-4 sm:mt-6 max-w-xl text-sm sm:text-lg md:text-xl font-normal text-white/90 leading-relaxed drop-shadow-sm">
+            Travel with a bunch of like-minded people and create unforgettable
+            memories.
+          </p>
 
-            {/* CTAs */}
-            <div className="hero-content mt-6 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <Link
-                href="#journeys"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-6 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-extrabold shadow-lg tracking-wide transition-all hover:scale-105 active:scale-95"
-              >
-                <span>EXPLORE TRIPS</span>
-                <ArrowRight className="size-4" />
-              </Link>
+          {/* Minimal, Elegant CTA Buttons */}
+          <div className="hero-editorial mt-7 sm:mt-9 flex flex-wrap items-center gap-3 sm:gap-4">
+            <Link
+              href="#journeys"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FF6B00] hover:bg-[#F7931E] text-white px-6 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-sm font-bold tracking-wide shadow-lg transition-all hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span>Explore Tours</span>
+              <ArrowRight className="size-4" />
+            </Link>
 
-              <Link
-                href="/custom-trip"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 px-6 py-3 sm:px-8 sm:py-4 text-xs sm:text-sm font-bold tracking-wide transition-all hover:scale-105 active:scale-95 shadow-sm"
-              >
-                <span>PLAN YOUR TRIP</span>
-              </Link>
-            </div>
+            <Link
+              href="/custom-trip"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/60 bg-black/25 hover:bg-white/15 hover:border-white text-white backdrop-blur-sm px-6 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-sm font-semibold tracking-wide transition-all hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span>Plan Your Trip</span>
+            </Link>
           </div>
+        </div>
+      </div>
 
-          {/* Decorative Flight Route Graphic */}
-          <svg
-            className="pointer-events-none absolute top-4 right-6 size-48 opacity-25 text-white hidden md:block"
-            viewBox="0 0 200 120"
-            fill="none"
-            aria-hidden="true"
+      {/* Bottom Bar: Centered Scroll Indicator + Sound Toggle */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-4 sm:bottom-7 z-20 px-4 sm:px-8 lg:px-10">
+        <div className="relative mx-auto max-w-7xl flex items-center justify-center">
+          <a
+            href="#destinations"
+            aria-label="Scroll to explore MovingMania destinations"
+            className="pointer-events-auto inline-flex flex-col items-center gap-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md px-2 py-1"
           >
-            <path
-              d="M 10 110 Q 90 20 180 30"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeDasharray="5 5"
-            />
-            <circle cx="180" cy="30" r="4" fill="#FFC247" />
-          </svg>
+            <span>Scroll to Explore</span>
+            <ChevronDown className="size-4 animate-bounce motion-reduce:animate-none" />
+          </a>
 
+          {showVideo && (
+            <button
+              type="button"
+              onClick={toggleMute}
+              aria-label={isMuted ? "Unmute hero video" : "Mute hero video"}
+              aria-pressed={!isMuted}
+              className="pointer-events-auto absolute left-0 inline-flex size-9 sm:size-10 items-center justify-center rounded-full bg-black/50 hover:bg-black/75 text-white border border-white/25 backdrop-blur-md transition-all hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+            >
+              {isMuted ? (
+                <VolumeX className="size-4" />
+              ) : (
+                <Volume2 className="size-4" />
+              )}
+            </button>
+          )}
         </div>
       </div>
     </section>
   );
 }
-
