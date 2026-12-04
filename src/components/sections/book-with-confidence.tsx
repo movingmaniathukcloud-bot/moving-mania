@@ -18,7 +18,7 @@ const CONFIDENCE_BENEFITS = [
   {
     icon: CreditCard,
     title: "Easy Payment Options",
-    description: "Zero-stress flexible installments and zero-cost EMI plans.",
+    description:  "Payments are accepted through cash,online,upi",
     iconColor: "text-[#FF6B00]",
     iconBg: "bg-[#FFF2E6]",
   },

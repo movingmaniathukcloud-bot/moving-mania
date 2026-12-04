@@ -40,7 +40,9 @@ export interface TourPackage {
 export const KASHMIR_IMAGE_URL =
   "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/20261106_155715.jpg";
 export const MANALI_IMAGE_URL =
-  "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/20260130_120434_IMG_8638.JPG";
+  "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/20261022_094206.jpg.jpeg";
+export const EAST_SIKKIM_IMAGE_URL =
+  "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Screenshot_20261204_183056_Gallery(1).jpg.jpeg";
 
 export const TOURS: TourPackage[] = [
   // =========================================================================
@@ -2105,7 +2107,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹8,990",
     birthdayPrice: "₹6,490",
-    image: "https://images.unsplash.com/photo-1616190419596-e2839e7380d7?auto=format&fit=crop&w=1200&q=80",
+    image: EAST_SIKKIM_IMAGE_URL,
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Explore glacial Tsomgo Lake, sacred Baba Mandir shrine at 13,123 ft, and the scenic Himalayan charm of Gangtok.",
     rating: 4.8,
@@ -2182,7 +2184,7 @@ export const UPCOMING_DEPARTURES: ConfirmedDeparture[] = [
     year: 2027,
     originalPrice: "₹8,990",
     birthdayPrice: "₹6,490",
-    image: "https://images.unsplash.com/photo-1616190419596-e2839e7380d7?auto=format&fit=crop&w=1200&q=80",
+    image: EAST_SIKKIM_IMAGE_URL,
     badge: "🎂 Birthday Special Offer",
     shortDescription: "Explore glacial Tsomgo Lake, sacred Baba Mandir shrine at 13,123 ft, and the scenic Himalayan charm of Gangtok.",
     rating: 4.8,
