@@ -171,7 +171,7 @@ export const TOURS: TourPackage[] = [
       "A Himachal adventure covering Shimla, Kasol and Manali with mountain sightseeing and outdoor experiences.",
     longDescription:
       "The quintessential Himachal backpacker and squad getaway. Stroll the historic colonial Ridge and Mall Road in Shimla, experience the hippie cafe culture, Parvati River vibes, and Manikaran hot springs in Kasol, and plunge into adrenaline adventures in Manali with Solang Valley, Atal Tunnel to Sissu, and ancient Himalayan wooden temples.",
-    image: MANALI_IMAGE_URL,
+    image: "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/20261022_094206.jpg.jpeg",
     rating: 4.9,
     reviewsCount: 184,
     highlights: [
@@ -446,7 +446,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "An offbeat Himalayan expedition along the ancient trade paths of the Old Silk Route. Discover the emerald waters of Lampokhri Lake in Aritar, brave the breathtaking hairpin bends of Zuluk and Thambi View Point, pass through Nathang Valley, witness high-altitude Changu Lake (Tsomgo Lake) and Baba Mandir, before soaking in the vibrant pedestrian vibe of Gangtok's MG Marg.",
     image:
-      "https://images.unsplash.com/photo-1616190419596-e2839e7380d7?auto=format&fit=crop&w=1200&q=80",
+      "https://ik.imagekit.io/2fzy1jvk1/Tour%20Location%20images%20/Screenshot_20261204_183056_Gallery(1).jpg.jpeg",
     rating: 4.9,
     reviewsCount: 88,
     highlights: [
@@ -785,7 +785,7 @@ export const TOURS: TourPackage[] = [
     longDescription:
       "The client's official West Sikkim package connecting the majestic viewpoints of Pelling with the tranquil offbeat hamlet of Chayataal. Marvel at cascading Kanchenjunga Falls, make a wish at sacred Khecheopalri Lake, walk the thrilling glass-bottom Pelling Sky Walk, cross India's second-highest suspension bridge at Singshore, and absorb silent mountain views amidst the heritage monasteries of Kaluk and Rinchenpong.",
     image:
-      "https://images.unsplash.com/photo-1588714477688-cf28a50e94f7?auto=format&fit=crop&w=1200&q=80",
+      "https://images.pexels.com/photos/19864968/pexels-photo-19864968.jpeg",
     rating: 4.8,
     reviewsCount: 78,
     highlights: [

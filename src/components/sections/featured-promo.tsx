@@ -45,8 +45,13 @@ export function FeaturedPromo() {
               </h2>
 
               <p className="mt-5 text-sm sm:text-base md:text-lg text-[#333333]/85 max-w-xl leading-relaxed font-normal">
-                Journeys designed for people who want more than just another vacation.
-                Step into spontaneous road trips, hidden mountain homestays, and genuine human connections.
+                MovingMania was born from a passion for travel and a dream to turn journeys into unforgettable experiences.Team MovingMania started  with a simple belief: travel is not just about destinations, but about the stories, friendships, and memories we create along the way.
+
+                From the mountains to the beaches, we bring people together through thoughtfully planned group tours,  and customised travel experiences across India.
+
+                Our mission is to make every journey comfortable, meaningful, and memorable, while helping travellers discover the beauty of exploring together.
+
+                At MovingMania, every journey has a story, and we are here to help you create yours
               </p>
 
               {/* CTA Button: "Explore MovingMania →" */}
