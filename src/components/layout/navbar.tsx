@@ -271,7 +271,7 @@ export function Navbar() {
                 Talk to Expert
               </span>
               <span className="text-xs font-bold text-[#014D5B] tracking-tight">
-                +91 81004 27407
+                +91 81004 33161
               </span>
             </div>
           </a>
@@ -433,11 +433,11 @@ export function Navbar() {
           {/* Contact & CTAs */}
           <div className="mt-5 pt-4 border-t border-[#E2ECEF] flex flex-col gap-3">
             <a
-              href="tel:+918100427407"
+              href="tel:+918100433161"
               className="flex items-center gap-2.5 text-xs text-[#014D5B] font-semibold p-2.5 rounded-lg bg-[#F0F9FA]"
             >
               <PhoneCall className="size-4 text-[#0A7C86] shrink-0" />
-              <span>Call Expert: +91 81004 27407</span>
+              <span>Call Expert: +91 81004 33161</span>
             </a>
 
             <Link

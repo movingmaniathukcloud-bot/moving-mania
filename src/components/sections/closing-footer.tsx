@@ -43,7 +43,7 @@ export function ClosingFooter() {
                 <MapPin className="size-3.5 text-[#FF6B00]" />
                 <span>Address</span>
               </div>
-              <p>MovingMania Experiences Pvt. Ltd.</p>
+              <p>MovingMania</p>
               <p>Kolkata, West Bengal, India</p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export function ClosingFooter() {
               ))}
               <li>
                 <a
-                  href="tel:+918100427407"
+                  href="tel:+918100433161"
                   className="inline-block py-0.5 text-[#4B6368] hover:text-[#FF6B00] transition-colors"
                 >
                   Contact Us
@@ -94,7 +94,7 @@ export function ClosingFooter() {
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <Phone className="size-3.5 text-[#0A7C86]" />
-                  <span>+91 81004 27407</span>
+                  <span>+91 81004 33161</span>
                 </a>
               </li>
               <li>
@@ -114,7 +114,7 @@ export function ClosingFooter() {
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <span className="size-2 rounded-full bg-emerald-500" />
-                  <span>WhatsApp: +91 81004 27407</span>
+                  <span>WhatsApp: +91 81004 33161</span>
                 </a>
               </li>
             </ul>
