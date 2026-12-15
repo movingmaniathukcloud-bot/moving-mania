@@ -30,7 +30,7 @@ interface NavItem {
 
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "Upcoming Group Trips", href: "/#journeys", icon: Calendar },
-  { label: "Deals", href: "/#journeys", icon: Flame, badge: "HOT" },
+  { label: "Deals", href: "/#deals", icon: Flame, badge: "HOT" },
   { label: "Travel Styles", href: "/#travel-styles", icon: Compass },
   {
     label: "Customised Trips",

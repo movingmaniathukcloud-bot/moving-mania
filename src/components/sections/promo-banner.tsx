@@ -5,6 +5,7 @@ import { Plane, Sparkles } from "lucide-react";
 export function PromoBanner() {
   return (
     <section
+      id="deals"
       aria-label="Birthday Special Offer"
       className="w-full bg-white py-8 sm:py-12"
     >

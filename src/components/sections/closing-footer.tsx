@@ -61,9 +61,6 @@ export function ClosingFooter() {
                 { label: "Customised Trips", href: "/custom-trip" },
                 { label: "Blogs", href: "/#stories" },
                 { label: "Merchandise", href: "/merchandise" },
-                { label: "Privacy Policy", href: "/#faq" },
-                { label: "Cancellation Policy", href: "/#faq" },
-                { label: "Terms & Conditions", href: "/#faq" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link
@@ -102,11 +99,11 @@ export function ClosingFooter() {
               </li>
               <li>
                 <a
-                  href="mailto:hello@MovingMania.com"
+                  href="mailto: yourhost.movingmania@gmail.com"
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <Mail className="size-3.5 text-[#0A7C86]" />
-                  <span>hello@MovingMania.com</span>
+                  <span>yourhost.movingmania@gmail.com</span>
                 </a>
               </li>
               <li>
