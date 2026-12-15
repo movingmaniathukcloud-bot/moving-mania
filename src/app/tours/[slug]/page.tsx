@@ -24,6 +24,7 @@ import {
   BIRTHDAY_OFFERS,
   getDeparturesForTour,
 } from "@/lib/tours-data";
+import { BLOG_POSTS } from "@/lib/blogs-data";
 import { ClosingFooter } from "@/components/sections/closing-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
@@ -51,9 +52,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${tour.name} (${tour.duration}) — Starting at ${tour.startingPrice} + 5% GST`,
     description: tour.shortDescription,
+    alternates: {
+      canonical: `/tours/${tour.slug}`,
+    },
     openGraph: {
       title: `${tour.name} (${tour.duration}) | MovingMania`,
       description: tour.shortDescription,
+      url: `/tours/${tour.slug}`,
+      type: "website",
       images: [
         {
           url: tour.image,
@@ -98,8 +104,66 @@ export default async function TourDetailPage({ params }: PageProps) {
       : `Hi MovingMania! I'm interested in booking the ${tour.name} tour (${tour.duration}) starting at ${tour.startingPrice} + 5% GST. Please share available dates and itinerary details.`
   );
 
+  const numericPrice = displayPrice.replace(/[^0-9]/g, "");
+  const relatedBlog = BLOG_POSTS.find(
+    (b) => b.packageHref === `/tours/${tour.slug}`
+  );
+
+  const tourJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TouristTrip",
+        name: `${tour.name} (${tour.duration})`,
+        description: tour.shortDescription,
+        image: tour.image,
+        url: `https://movingmania.in/tours/${tour.slug}`,
+        touristType: ["Group Travel", "Adventure", "Experiential"],
+        provider: {
+          "@type": "TravelAgency",
+          name: "MovingMania",
+          url: "https://movingmania.in",
+        },
+        offers: {
+          "@type": "Offer",
+          price: numericPrice,
+          priceCurrency: "INR",
+          availability: "https://schema.org/InStock",
+          url: `https://movingmania.in/tours/${tour.slug}`,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://movingmania.in/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Tours",
+            item: "https://movingmania.in/#journeys",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: tour.name,
+            item: `https://movingmania.in/tours/${tour.slug}`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-[#FDFCFB] text-[#333333]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(tourJsonLd) }}
+      />
       {/* Breadcrumb Navigation Strip */}
       <nav
         aria-label="Breadcrumb"
@@ -139,7 +203,7 @@ export default async function TourDetailPage({ params }: PageProps) {
         <div className="relative min-h-[380px] sm:min-h-[460px] md:min-h-[500px] w-full flex flex-col justify-end pt-14 sm:pt-20 pb-8 sm:pb-12">
           <Image
             src={tour.image}
-            alt={tour.name}
+            alt={`${tour.name} (${tour.duration}) — ${tour.location}`}
             fill
             priority
             sizes="100vw"
@@ -314,6 +378,17 @@ export default async function TourDetailPage({ params }: PageProps) {
               <p className="text-sm sm:text-base text-[#4B6368] leading-relaxed font-normal">
                 {tour.longDescription}
               </p>
+              {relatedBlog && (
+                <div className="mt-4 pt-4 border-t border-[#F0F6F8]">
+                  <Link
+                    href={`/blogs/${relatedBlog.slug}`}
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0A7C86] hover:text-[#FF6B00] transition-colors"
+                  >
+                    <span>Read full travel guide: {relatedBlog.title}</span>
+                    <ArrowRight className="size-3.5 shrink-0" />
+                  </Link>
+                </div>
+              )}
             </section>
 
             {/* Highlights Grid */}

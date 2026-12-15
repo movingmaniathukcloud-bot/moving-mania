@@ -2,59 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
-
-interface FAQItem {
-  question: string;
-  answer: string;
-}
-
-const FAQS: FAQItem[] = [
-  {
-    question: "What is MovingMania?",
-    answer:
-      "MovingMania is a modern travel community dedicated to curated group expeditions, road trips, and bespoke itineraries designed for mindful explorers who want real stories, not just routine sightseeing.",
-  },
-  {
-    question: "Who can join MovingMania trips?",
-    answer:
-      "Anyone with a passion for travel and community! Our trips welcome couples, friend groups, and curious explorers looking for genuine connections.",
-  },
-  {
-    question: "Can we join as a couple or group of friends?",
-    answer:
-      "Absolutely! Our group departures are specially curated for couples, squads, and friend circles. You will share memorable experiences with like-minded travellers and leave with lifelong friends.",
-  },
-  {
-    question: "What is the group size?",
-    answer:
-      "We maintain small group size This ensures personalized attention, flexibility, authentic cultural immersion, and zero mass-tourism feel.",
-  },
-  {
-    question: "What is included in the trip package?",
-    answer:
-      "Every package clearly details stays, food, car, parking for more information contact us.",
-  },
-  {
-    question: "Is it safe to travel with MovingMania?",
-    answer:
-      "Your safety is non-negotiable. We verify all properties, employ seasoned drivers, provide 24/7 backend operations support, and lead trips with certified first-aid trained captains.",
-  },
-  {
-    question: "Can I customise my trip itinerary?",
-    answer:
-      "Yes! In addition to fixed group departures, our custom travel desk crafts tailored personal itineraries for couples, families, and private friend circles.",
-  },
-  {
-    question: "What are the payment options?",
-    answer:
-      "You can secure your spot via Cash, UPI, Net Banking, ",
-  },
-  {
-    question: "How can I contact MovingMania for help?",
-    answer:
-      "You can reach our travel experts directly via phone at +91 81004 27407/8100433161, message us on WhatsApp, or email yourhost.MovingMania@gmail.com anytime.",
-  },
-];
+import { FAQS } from "@/lib/faqs-data";
 
 export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

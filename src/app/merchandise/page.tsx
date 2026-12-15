@@ -9,11 +9,29 @@ export const metadata: Metadata = {
   title: "Merchandise — Coming Soon",
   description:
     "Official MovingMania travel apparel, explorer packs, and adventure essentials are launching soon.",
+  alternates: {
+    canonical: "/merchandise",
+  },
   openGraph: {
     title: "MovingMania Merchandise — Coming Soon",
     description:
       "Official MovingMania travel apparel, explorer packs, and adventure essentials are launching soon.",
+    url: "/merchandise",
     type: "website",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
+        width: 1200,
+        height: 630,
+        alt: "MovingMania Merchandise Coming Soon",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MovingMania Merchandise — Coming Soon",
+    description:
+      "Official MovingMania travel apparel, explorer packs, and adventure essentials are launching soon.",
   },
 };
 

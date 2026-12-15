@@ -96,9 +96,10 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <Image
           src={HERO_FALLBACK_IMAGE}
-          alt="MovingMania group travel adventure backdrop"
+          alt="Scenic road trip across Himalayan mountain valleys in India with MovingMania"
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -112,7 +113,7 @@ export function Hero() {
             muted
             loop
             playsInline
-            preload="auto"
+            preload="metadata"
             onLoadedData={() => setIsVideoReady(true)}
             onCanPlay={() => setIsVideoReady(true)}
             onPlaying={() => setIsVideoReady(true)}

@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { Star, MapPin } from "lucide-react";
+import { Star } from "lucide-react";
 
 const REVIEWS = [
   {

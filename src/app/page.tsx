@@ -12,6 +12,7 @@ import { TrendingDestinations } from "@/components/sections/trending-destination
 import { FeaturedPromo } from "@/components/sections/featured-promo";
 import { TravellerReviews } from "@/components/sections/traveller-reviews";
 import { FAQ } from "@/components/sections/faq";
+import { FAQS } from "@/lib/faqs-data";
 import { CommunitySection } from "@/components/sections/community-section";
 import { RelatedBlogs } from "@/components/sections/related-blogs";
 import { FinalCTA } from "@/components/sections/final-cta";
@@ -20,8 +21,25 @@ import { ClosingFooter } from "@/components/sections/closing-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
 export default function Home() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer.trim(),
+      },
+    })),
+  };
+
   return (
     <main className="flex min-h-full flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <Hero />
       <TrustStrip />
       <Destinations />

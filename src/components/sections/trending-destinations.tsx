@@ -43,7 +43,7 @@ export function TrendingDestinations() {
                 {/* Landscape-oriented cover image */}
                 <Image
                   src={item.image}
-                  alt={item.name}
+                  alt={`${item.name} group trip — ${item.location}`}
                   fill
                   sizes="(max-width: 768px) 260px, 300px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"

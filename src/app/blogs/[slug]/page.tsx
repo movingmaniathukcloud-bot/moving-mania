@@ -38,12 +38,18 @@ export async function generateMetadata({
     };
   }
 
+  const cleanTitle = blog.seoTitle.replace(/\s*\|\s*Movingmania$/i, "");
+
   return {
-    title: blog.seoTitle,
+    title: cleanTitle,
     description: blog.metaDescription,
+    alternates: {
+      canonical: `/blogs/${blog.slug}`,
+    },
     openGraph: {
-      title: blog.seoTitle,
+      title: `${cleanTitle} | MovingMania`,
       description: blog.metaDescription,
+      url: `/blogs/${blog.slug}`,
       type: "article",
       images: [
         {
@@ -56,7 +62,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: blog.seoTitle,
+      title: `${cleanTitle} | MovingMania`,
       description: blog.metaDescription,
       images: [blog.image],
     },
@@ -73,9 +79,77 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
   const tocSections = blog.sections.filter((s) => Boolean(s.heading));
   const otherBlogs = BLOG_POSTS.filter((p) => p.slug !== blog.slug);
+  const faqItems = blog.sections.flatMap((s) => s.faqs ?? []);
+
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        headline: blog.title,
+        description: blog.metaDescription,
+        image: blog.image,
+        url: `https://movingmania.in/blogs/${blog.slug}`,
+        author: {
+          "@type": "Organization",
+          name: "MovingMania",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "MovingMania",
+          logo: {
+            "@type": "ImageObject",
+            url: "https://movingmania.in/images/logo.png",
+          },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://movingmania.in/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blogs",
+            item: "https://movingmania.in/blogs",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: blog.title,
+            item: `https://movingmania.in/blogs/${blog.slug}`,
+          },
+        ],
+      },
+      ...(faqItems.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqItems.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <main className="flex min-h-full flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+      />
       {/* Top Breadcrumb + Hero Header */}
       <section className="w-full bg-[#F4F9FA] border-b border-[#E2ECEF] pt-6 pb-10 sm:pt-8 sm:pb-12">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -88,7 +162,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
             </Link>
             <ChevronRight className="size-3.5 text-[#0A7C86]" />
             <Link
-              href="/#stories"
+              href="/blogs"
               className="hover:text-[#014D5B] transition-colors"
             >
               Blogs

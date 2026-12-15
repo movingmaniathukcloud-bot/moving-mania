@@ -74,7 +74,7 @@ export function Destinations() {
                   <div className="relative size-full rounded-full overflow-hidden">
                     <Image
                       src={destination.image}
-                      alt={destination.name}
+                      alt={`${destination.name} tour — ${destination.location}`}
                       fill
                       sizes="(max-width: 768px) 112px, 152px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"

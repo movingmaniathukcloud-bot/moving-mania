@@ -90,7 +90,7 @@ export function ClosingFooter() {
             <ul className="space-y-3 text-xs">
               <li>
                 <a
-                  href="tel:+918100427407"
+                  href="tel:+918100433161"
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <Phone className="size-3.5 text-[#0A7C86]" />
@@ -99,7 +99,7 @@ export function ClosingFooter() {
               </li>
               <li>
                 <a
-                  href="mailto: yourhost.movingmania@gmail.com"
+                  href="mailto:yourhost.movingmania@gmail.com"
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"
                 >
                   <Mail className="size-3.5 text-[#0A7C86]" />
@@ -108,7 +108,7 @@ export function ClosingFooter() {
               </li>
               <li>
                 <a
-                  href="https://wa.me/918100427407"
+                  href="https://wa.me/918100433161"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-[#4B6368] hover:text-[#014D5B] transition-colors"

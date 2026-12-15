@@ -10,11 +10,55 @@ export const metadata: Metadata = {
   title: "Travel Journal & Blogs",
   description:
     "In-depth MovingMania travel guides covering Manali & Kasol, Kashmir Valley, and Goa with local insights, food notes, and practical planning tips.",
+  alternates: {
+    canonical: "/blogs",
+  },
+  openGraph: {
+    title: "Travel Journal & Blogs | MovingMania",
+    description:
+      "In-depth MovingMania travel guides covering Manali & Kasol, Kashmir Valley, and Goa with local insights, food notes, and practical planning tips.",
+    url: "/blogs",
+    type: "website",
+    images: BLOG_POSTS[0]?.image
+      ? [{ url: BLOG_POSTS[0].image, width: 1200, height: 750, alt: "MovingMania Travel Blogs" }]
+      : undefined,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Travel Journal & Blogs | MovingMania",
+    description:
+      "In-depth MovingMania travel guides covering Manali & Kasol, Kashmir Valley, and Goa with local insights, food notes, and practical planning tips.",
+  },
+};
+
+const BLOGS_BREADCRUMB_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://movingmania.in/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Blogs",
+      item: "https://movingmania.in/blogs",
+    },
+  ],
 };
 
 export default function BlogsIndexPage() {
   return (
     <main className="flex min-h-full flex-col bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(BLOGS_BREADCRUMB_SCHEMA),
+        }}
+      />
       <section className="w-full bg-[#F4F9FA] border-b border-[#E2ECEF] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">

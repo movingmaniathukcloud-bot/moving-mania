@@ -90,7 +90,7 @@ export function Journeys() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F0F9FA]">
                   <Image
                     src={dep.image}
-                    alt={dep.tripName}
+                    alt={`${dep.tripName} (${dep.durationBadge}) — ${dep.location}`}
                     fill
                     sizes="(max-width: 640px) 280px, 330px"
                     className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:brightness-105"

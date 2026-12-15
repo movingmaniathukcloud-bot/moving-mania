@@ -6,20 +6,63 @@ import { ClosingFooter } from "@/components/sections/closing-footer";
 import { FloatingWhatsApp } from "@/components/layout/floating-whatsapp";
 
 export const metadata: Metadata = {
-  title: "Plan Your Dream Trip — Custom Trip Planner | MovingMania",
+  title: "Plan Your Dream Trip — Custom Trip Planner",
   description:
     "Every journey is different. Tell us what you have in mind, and we'll help you plan a trip that matches your vibe, budget and preferences with bespoke itineraries.",
+  alternates: {
+    canonical: "/custom-trip",
+  },
   openGraph: {
     title: "Plan Your Dream Trip — Custom Trip Planner | MovingMania",
     description:
       "Every journey is different. Tell us what you have in mind, and we'll help you plan a trip that matches your vibe, budget and preferences with bespoke itineraries.",
+    url: "/custom-trip",
     type: "website",
+    images: [
+      {
+        url: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80",
+        width: 1200,
+        height: 630,
+        alt: "Plan Your Dream Trip with MovingMania",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Plan Your Dream Trip — Custom Trip Planner | MovingMania",
+    description:
+      "Every journey is different. Tell us what you have in mind, and we'll help you plan a trip that matches your vibe, budget and preferences with bespoke itineraries.",
+  },
+};
+
+const CUSTOM_TRIP_BREADCRUMB_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Home",
+      item: "https://movingmania.in/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Custom Trip Planner",
+      item: "https://movingmania.in/custom-trip",
+    },
+  ],
 };
 
 export default function CustomTripPage() {
   return (
     <main className="min-h-screen bg-[#FDFCFB] text-[#333333]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(CUSTOM_TRIP_BREADCRUMB_SCHEMA),
+        }}
+      />
       {/* Breadcrumb Navigation Strip */}
       <nav
         aria-label="Breadcrumb"
